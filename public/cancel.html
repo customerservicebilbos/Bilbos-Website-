@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancel Vessel Care | Bilbo&#x27;s Marine</title>
+<meta name="description" content="Cancel your Vessel Care membership online. No penalty.">
+<meta property="og:title" content="Cancel Vessel Care | Bilbo&#x27;s Marine"><meta property="og:description" content="Cancel your Vessel Care membership online. No penalty."><meta property="og:type" content="website">
+<meta name="theme-color" content="#0B2337">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head><body><header class="hdr"><div class="wrap">
+<a class="logo" href="/" aria-label="Bilbo's Marine home"><img src="/assets/logo.png" alt="Bilbo's Marine" width="151" height="38"></a>
+<button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav><a href="/vessel-care">Vessel Care</a><a href="/services">Services</a><a href="/about">About</a><a href="/contact">Contact</a><a class="call" href="tel:+15618109890">(561) 810-9890</a><a class="btn btn-navy" href="/vessel-care#join">Join Vessel Care</a></nav>
+</div></header><main><style>.doc { max-width: 640px; } .doc form { display: grid; gap: 14px; margin-top: 22px; } .doc label span { display: block; font-weight: 600; margin-bottom: 6px; } .doc input, .doc textarea, .doc select { width: 100%; font: inherit; padding: 12px 14px; border: 1px solid var(--line, #D9E2EA); border-radius: 12px; background: #fff; } .ok { display: none; background: #EAF5FF; border-radius: 14px; padding: 18px; font-weight: 600; } .err { color: #B42318; min-height: 1em; }</style>
+<section class="band"><div class="wrap doc">
+<span class="kicker">Vessel Care</span><h1 style="font-size:40px">Cancel your membership</h1>
+<p class="lead">No penalty and no questions you have to answer. Cancel before your next renewal on the 1st and you won't be billed again. We'll confirm by email right away.</p>
+<form id="cx" novalidate>
+  <label><span>Your name</span><input name="name" autocomplete="name" required></label>
+  <label><span>Mobile number on your membership</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+  <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+  <label><span>Anything you'd like to tell us? (optional)</span><select name="reason"><option value="">Prefer not to say</option><option>Selling the boat</option><option>Moving the boat out of the area</option><option>Price</option><option>Service quality</option><option>Using the boat less</option><option>Doing it myself</option><option>Other</option></select></label>
+  <label><span>Comments (optional)</span><textarea name="comments" rows="3" maxlength="300"></textarea></label>
+  <input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+  <div class="err" id="cxErr"></div>
+  <button class="btn btn-navy" type="submit" id="cxBtn">Cancel my membership</button>
+</form>
+<div class="ok" id="cxOk">We've received your cancellation request. You won't be billed again, and we'll confirm the details by email shortly. Thank you for letting us take care of your boat.</div>
+<p class="muted sm" style="margin-top:22px">You can also text Customer Care or call <a href="tel:+15618109890">(561) 810-9890</a>.</p>
+</div></section>
+<form name="vessel-care-cancel" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="name"><input name="phone"><input name="email"><input name="reason"><input name="submitted_at"><textarea name="payload"></textarea></form>
+</main><footer class="ftr"><div class="wrap">
+<div class="cols">
+<div><img src="/assets/logo-white.png" alt="Bilbo's Marine" width="160" height="40"><p>Your boat. Always taken care of.<br>Serving boats from Fort Lauderdale to Jupiter.</p></div>
+<div><h4>Services</h4><ul><li><a href="/vessel-care">Vessel Care membership</a></li><li><a href="/services#detailing">Detailing</a></li><li><a href="/services#bottom-painting">Bottom painting</a></li><li><a href="/services#engines">Outboard engine service</a></li><li><a href="/services">All services</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="tel:+15618109890">(561) 810-9890</a></li><li><a href="mailto:customerservice@bilbosmarine.com">customerservice@bilbosmarine.com</a></li><li>555 W Ocean Ave, Unit 5<br>Boynton Beach, FL 33426</li><li><a href="https://www.facebook.com/bilbosboatdetailing" rel="noopener">Facebook</a></li></ul></div>
+</div>
+<div class="legal"><span>&copy; <span data-year>2026</span> Bilbo's Marine</span><span><a href="/terms">Membership terms</a> &nbsp;·&nbsp; <a href="/cancel">Cancel membership</a> &nbsp;·&nbsp; <a href="/privacy">Privacy and text messaging</a></span></div>
+</div></footer><script src="/js/site.js"></script>
+<script>{
+  const f = document.getElementById('cx'), e = document.getElementById('cxErr'), b = document.getElementById('cxBtn');
+  f.addEventListener('submit', async (ev) => {
+    ev.preventDefault(); if (f['bot-field'].value) return;
+    const name = f.name.value.trim(), phone = f.phone.value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''), email = f.email.value.trim();
+    if (!name) return e.textContent = 'Please add your name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return e.textContent = 'Please enter the email on your membership.';
+    if (phone && phone.length !== 10) return e.textContent = 'Please enter a 10-digit number, or leave it blank.';
+    const reason = [f.reason.value, f.comments.value.trim()].filter(Boolean).join(': ').slice(0, 300);
+    const d = { name, phone, email, reason, submitted_at: new Date().toISOString() };
+    d.payload = JSON.stringify(Object.assign({ v: 'BMVX1' }, d));
+    b.disabled = true; b.textContent = 'Sending…'; e.textContent = '';
+    try { await BM.submit('vessel-care-cancel', d); f.style.display = 'none'; document.getElementById('cxOk').style.display = 'block'; }
+    catch (x) { b.disabled = false; b.textContent = 'Cancel my membership'; e.textContent = 'That didn\'t go through. Please try again, or text or call us.'; }
+  });
+}</script>
+</body></html>

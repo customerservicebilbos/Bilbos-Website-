@@ -6,7 +6,7 @@
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const form = $('#wiz'); if (!form) throw new Error('no form');
-  const TERMS_VERSION = 'VC-TERMS-2026-12';
+  const TERMS_VERSION = 'VC-TERMS-2026-12B';
   const SMS_TEXT = "Yes, text me about my Vessel Care service: scheduling, reminders and service updates from Bilbo's Marine Customer Care. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.";
   const st = { step: 1, tier: null, kept: null, dates: [], invite: null, editContact: false, startedAt: new Date().toISOString(), progressSent: false };
 
@@ -30,13 +30,13 @@
   /* pricing table above the form */
   const tierCard = (t, ft, opts = {}) => {
     const p = BM.price(t, ft || 0); const rec = st.invite && st.invite.tier === t.id;
-    const perFt = '$' + t.perFt + ' per foot per wash';
+    const monthFt = '$' + (Math.round(t.monthFt * 100) / 100) + ' per foot a month';
     return (opts.button ? '<button type="button" class="tier' + (t.pop ? ' pop' : '') + (rec ? ' recd' : '') + '" data-tier="' + t.id + '" aria-pressed="' + (st.tier === t.id) + '">' : '<div class="tier' + (t.pop ? ' pop' : '') + '">') +
       (t.pop ? '<span class="tag">Most popular</span>' : '') + (opts.button ? '<span class="rec">Recommended for you</span>' : '') +
       '<h3>' + t.name + '</h3><span class="freq">' + t.freq + '</span>' +
-      '<span class="price">' + (ft ? BM.money(p.per) : '$' + t.perFt) + ' <small>' + (ft ? 'per wash' : 'per ft') + '</small></span>' +
-      '<span class="per">' + (ft ? perFt + ' · about ' + BM.money(p.monthly) + '/month' : 'per wash · enter your length to see your price') + '</span>' +
-      (opts.button ? '' : '<ul><li>' + t.short + ' professional maintenance wash</li><li>Reminder the day before</li><li>Text us to move a date</li></ul>') +
+      '<span class="price">' + (ft ? BM.money(p.monthly) : '$' + (Math.round(t.monthFt * 100) / 100)) + ' <small>' + (ft ? '/month' : 'per ft / month') + '</small></span>' +
+      '<span class="per">' + (ft ? t.washesYear / 12 > 1 ? 'Works out to ' + BM.money(p.per) + ' per wash' : 'Includes one maintenance wash' : 'Enter your length to see your monthly price') + '</span>' +
+      (opts.button ? '' : '<ul><li>' + t.short + ' professional maintenance wash</li><li>Billed monthly on the 1st</li><li>Reminder the day before; text us to move a date</li><li>Cancel anytime before your next renewal</li></ul>') +
       (opts.button ? '</button>' : '</div>');
   };
   const len0 = $('#len0');
@@ -62,7 +62,7 @@
   const digits = (s) => String(s || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
 
   function drawPick() {
-    $('#planSub').textContent = 'Prices for your ' + ft() + ' ft boat. Price per wash; month to month.';
+    $('#planSub').textContent = 'Monthly prices for your ' + ft() + ' ft boat. Billed on the 1st; cancel anytime before your next renewal.';
     $('#pick').innerHTML = BM.TIERS.map((t) => tierCard(t, ft(), { button: true })).join('');
   }
   $('#pick').addEventListener('click', (e) => { const b = e.target.closest('[data-tier]'); if (!b) return; st.tier = b.dataset.tier; $$('#pick [data-tier]').forEach((x) => x.setAttribute('aria-pressed', x === b)); err(''); });
@@ -102,7 +102,11 @@
       row('Contact', c.known ? 'On file' + (c.first ? ' for ' + c.first : '') : [c.first + ' ' + c.last, c.phone, c.email].join(' · ')) +
       row('Location', [st.kept, form.address.value, form.city.value, form.slip.value && 'Slip ' + form.slip.value].filter(Boolean).join(', ')) +
       row('First wash, preferred', st.dates.map(nice).join(', ') + (form.flexible.checked ? ' (flexible)' : '')) +
-      row('Price per wash', BM.money(p.per) + ' ($' + t.perFt + '/ft)') + row('About per month', BM.money(p.monthly), 'tot');
+      row('Per-wash equivalent', BM.money(p.per)) + row('Membership', BM.money(p.monthly) + ' / month', 'tot');
+    const fc = BM.firstCharge(t, ft(), st.dates.slice().sort()[0]);
+    $('#firstCharge').innerHTML = '<b>Payment.</b> Nothing is charged today. Your first wash is reserved, then confirmed once your first payment is made through Boatyard, our secure payment provider (we\'ll send you the request). ' +
+      (fc ? 'If your first wash is ' + nice(st.dates.slice().sort()[0]) + ', your first charge is <b>' + BM.money(fc.amount) + '</b>' + (fc.washes > 1 ? ' for the ' + fc.washes + ' washes left in ' + fc.month : ' for that wash') + ' (we confirm the exact amount with your reserved date). ' : 'Your first charge covers the washes left in the month of your first wash, never more than one month\'s fee. ') +
+      'After that, ' + BM.money(p.monthly) + ' is billed in advance on the 1st of each month until you cancel.';
   }
 
   function validate(n) {
@@ -119,6 +123,7 @@
     if (n === 4) { if (!st.kept) return err('Tell us where the boat is kept.'); if (form.address.value.trim().length < 3) return err('Add the marina name or street address.'); }
     if (n === 5 && !st.dates.length && !form.flexible.checked) return err('Pick at least one day, or tick "I\'m flexible".');
     if (n === 6 && !form.terms.checked) return err('Please accept the membership terms to continue.');
+    if (n === 6 && !form.billing_auth.checked) return err('Please authorize the monthly membership billing to continue.');
     return err('');
   }
 
@@ -128,7 +133,7 @@
       invite: st.invite ? st.invite.id : '', tier: t.name, length: String(ft()), per_wash: p.per.toFixed(2), monthly_estimate: p.monthly.toFixed(2),
       first_name: c.known ? (st.invite.first || '') : c.first, last_name: c.known ? '' : c.last, phone: c.known ? '' : digits(c.phone), email: c.known ? '' : c.email, contact_on_file: c.known ? 'yes' : 'no',
       boat_name: form.boat_name.value.trim(), boat_make: form.boat_make.value.trim(), kept: st.kept || '', address: form.address.value.trim(), city: form.city.value.trim(), slip: form.slip.value.trim(), access: form.access.value.trim(),
-      preferred_dates: st.dates.join(','), flexible: form.flexible.checked ? 'yes' : 'no', terms: form.terms.checked ? 'accepted' : '', terms_version: TERMS_VERSION,
+      preferred_dates: st.dates.join(','), flexible: form.flexible.checked ? 'yes' : 'no', terms: form.terms.checked ? 'accepted' : '', terms_version: TERMS_VERSION, billing_auth: form.billing_auth.checked ? 'authorized' : '',
       sms_consent: form.sms_consent.checked ? 'yes' : 'no', sms_consent_text: form.sms_consent.checked ? SMS_TEXT : '',
       source: st.invite ? 'invitation' : (s.utm_source || (s.gclid ? 'google_ads' : s.referrer ? 'referral:' + s.referrer : 'website')), utm_source: s.utm_source || '', utm_medium: s.utm_medium || '', utm_campaign: s.utm_campaign || '', referrer: s.referrer || '',
       submitted_at: new Date().toISOString()
@@ -156,7 +161,7 @@
     try {
       await BM.submit('vessel-care-enrollment', f);
       const txt = f.sms_consent === 'yes' ? 'by text' : 'by email';
-      $('#doneText').textContent = 'We received your enrollment for ' + f.tier + '. Operations is checking the crew schedule now, and we\'ll confirm your first wash ' + txt + ' as soon as it\'s booked, with a secure payment link.';
+      $('#doneText').textContent = 'Your ' + f.tier + ' membership is reserved. We\'re holding your first wash on the crew schedule now and will send the details ' + txt + ' in a few minutes, along with a secure request from Boatyard to set up your payment. Your first wash is confirmed as soon as that\'s complete.';
       try { sessionStorage.setItem('bm-enrolled', f.submitted_at); } catch (x) {}
       show(7);
     } catch (x) { b.disabled = false; b.textContent = 'Complete enrollment'; err('We couldn\'t send that just now. Please try again, or call (561) 810-9890.'); }

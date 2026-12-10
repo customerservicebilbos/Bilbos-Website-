@@ -1,14 +1,23 @@
 /* Shared by every page: menu, membership pricing, and the marketing source of each visit.
-   Pricing matches the Command Center exactly (Operations → Vessel Care → Tiers, Dec 2026). Change it there and here together. */
+   Pricing matches the Command Center exactly (monthly membership, billed in advance on the 1st, Dec 2026). Change it there and here together. */
 'use strict';
 window.BM = (function () {
   const TIERS = [
-    { id: 'silver', name: 'Silver', perFt: 8, washesYear: 12, freq: 'One wash a month', short: 'Monthly' },
-    { id: 'gold', name: 'Gold', perFt: 7, washesYear: 26, freq: 'A wash every 14 days', short: 'Every 2 weeks', pop: true },
-    { id: 'platinum', name: 'Platinum', perFt: 6, washesYear: 48, freq: 'Four washes a calendar month', short: 'Weekly' }
+    { id: 'silver', name: 'Silver', perFt: 8, washesYear: 12, monthFt: 8, freq: 'One wash a month', short: 'Monthly', step: 0, max: 1 },
+    { id: 'gold', name: 'Gold', perFt: 7, washesYear: 26, monthFt: 7 * 26 / 12, freq: 'A wash every 14 days', short: 'Every 2 weeks', pop: true, step: 14, max: 3 },
+    { id: 'platinum', name: 'Platinum', perFt: 6, washesYear: 48, monthFt: 24, freq: 'Four washes every calendar month', short: 'Weekly', step: 7, max: 4 }
   ];
   const money = (n) => '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
-  const price = (t, ft) => { const per = Math.round(t.perFt * ft * 100) / 100; return { per, monthly: Math.round(per * t.washesYear / 12 * 100) / 100 }; };
+  const r2 = (x) => Math.round(x * 100) / 100;
+  const price = (t, ft) => { const per = r2(t.perFt * ft); return { per, monthly: r2(per * t.washesYear / 12) }; };
+  /* the first charge, collected before the first wash: the washes left in that calendar month on the plan's cadence,
+     never more than one month's fee. The Command Center recalculates it from the date actually reserved. */
+  function firstCharge(t, ft, firstIso) {
+    const p = price(t, ft); if (!firstIso) return null;
+    const d = new Date(firstIso + 'T12:00:00Z'); const m = d.getUTCMonth(); let n = 1;
+    while (t.step && n < t.max) { d.setUTCDate(d.getUTCDate() + t.step); if (d.getUTCMonth() !== m) break; n++; }
+    return { washes: n, amount: Math.min(p.monthly, r2(n * p.per)), month: new Date(firstIso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' }) };
+  }
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* where this visitor came from: kept for the session so an enrollment carries its original source */
@@ -35,5 +44,5 @@ window.BM = (function () {
     if (b && n) b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
     document.querySelectorAll('[data-year]').forEach((x) => { x.textContent = new Date().getFullYear(); });
   });
-  return { TIERS, money, price, esc, source, submit };
+  return { TIERS, money, price, firstCharge, esc, source, submit };
 })();
