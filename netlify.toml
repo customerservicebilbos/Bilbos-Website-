@@ -1,0 +1,20 @@
+[build]
+  publish = "public"
+  command = ""
+
+[[redirects]]
+  from = "/join"
+  to = "/vessel-care#join"
+  status = 301
+
+[[redirects]]
+  from = "/peter-bilbo"
+  to = "/about"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
