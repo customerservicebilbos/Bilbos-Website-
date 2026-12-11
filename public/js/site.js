@@ -3,15 +3,25 @@
 'use strict';
 window.BM = (function () {
   const TIERS = [
-    { id: 'silver', name: 'Silver', perFt: 8, washesYear: 12, monthFt: 8, freq: 'One wash a month', short: 'Monthly', step: 0, max: 1 },
-    { id: 'gold', name: 'Gold', perFt: 7, washesYear: 26, monthFt: 7 * 26 / 12, freq: 'A wash every 14 days', short: 'Every 2 weeks', pop: true, step: 14, max: 3 },
-    { id: 'platinum', name: 'Platinum', perFt: 6, washesYear: 48, monthFt: 24, freq: 'Four washes every calendar month', short: 'Weekly', step: 7, max: 4 }
+    { id: 'silver', name: 'Silver', perFt: 8, washesYear: 12, freq: 'One wash a month', line: 'Essential monthly care', fit: 'For boats that are covered or used now and then.', step: 0, max: 1 },
+    { id: 'gold', name: 'Gold', perFt: 7, washesYear: 26, freq: 'A wash every 14 days', line: 'Recommended', fit: 'For boats in the water and used regularly. Twice the care of Silver at a lower price per wash.', pop: true, step: 14, max: 3 },
+    { id: 'platinum', name: 'Platinum', perFt: 6, washesYear: 48, freq: 'Four washes every calendar month', line: 'Our highest frequency', fit: 'For boats used often, or kept spotless at all times.', step: 7, max: 4 }
   ];
   const money = (n) => '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
   const r2 = (x) => Math.round(x * 100) / 100;
   const ONE_TIME = { classic: 10, premium: 15 };   // one-time washes, $/ft (Dec 2026)
   const save = (t) => Math.round((1 - t.perFt / ONE_TIME.classic) * 100);   // per wash, against a Classic one-time wash
   const price = (t, ft) => { const per = r2(t.perFt * ft); return { per, monthly: r2(per * t.washesYear / 12) }; };
+  /* one plan card, used on the home page and as stage 1 of enrollment. `ft` 0 = no length yet. */
+  function card(t, ft, o = {}) {
+    const p = price(t, ft || 0); const sel = o.selected === t.id;
+    const head = '<span class="pc-line">' + t.line + '</span><h3>' + t.name + '</h3><p class="pc-freq">' + t.freq + '</p>';
+    const amt = ft ? '<p class="pc-price"><b>' + money(p.monthly) + '</b><span>/month</span></p><p class="pc-sub">' + money(p.per) + ' per wash · <span class="pc-save">save ' + save(t) + '%</span> vs a ' + money(ONE_TIME.classic * ft) + ' one-time wash</p>'
+      : '<p class="pc-price"><b>$' + t.perFt + '</b><span>per foot, per wash</span></p><p class="pc-sub">Enter your boat length to see your monthly price.</p>';
+    const act = o.button ? '<span class="pc-cta">' + (sel ? 'Selected' : 'Choose ' + t.name) + '</span>' : '<a class="btn ' + (t.pop ? 'btn-navy' : 'btn-line') + '" href="' + o.href(t) + '">Choose ' + t.name + '</a>';
+    const inner = head + amt + '<p class="pc-fit">' + t.fit + '</p>' + act;
+    return o.button ? '<button type="button" class="pc' + (t.pop ? ' rec' : '') + '" data-tier="' + t.id + '" aria-pressed="' + sel + '">' + inner + '</button>' : '<div class="pc' + (t.pop ? ' rec' : '') + '">' + inner + '</div>';
+  }
   /* the first charge, collected before the first wash: the washes left in that calendar month on the plan's cadence,
      never more than one month's fee. The Command Center recalculates it from the date actually reserved. */
   function firstCharge(t, ft, firstIso) {
@@ -59,5 +69,5 @@ window.BM = (function () {
       }
     }
   });
-  return { TIERS, ONE_TIME, save, money, price, firstCharge, esc, source, submit };
+  return { TIERS, ONE_TIME, save, money, price, card, firstCharge, esc, source, submit };
 })();

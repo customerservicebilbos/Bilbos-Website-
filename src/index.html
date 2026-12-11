@@ -1,138 +1,101 @@
-<style>
-.hero { background: linear-gradient(180deg, #0B2337 0%, #0E2C46 62%, #12395A 100%); color: #fff; position: relative; overflow: hidden; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 36px; align-items: center; padding-top: clamp(44px, 7vw, 92px); padding-bottom: clamp(44px, 7vw, 92px); }
-.hero h1 { color: #fff; } .hero h1 span { color: var(--sky); }
-.hero .lead { color: #C6D6E6; }
-.hero .proof { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; color: #9FB6CC; font-size: 14.5px; }
-.hero .proof b { color: #fff; }
-.hero-art { position: relative; aspect-ratio: 16 / 11; }
-.hero-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-@media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .hero-art { order: -1; aspect-ratio: 16 / 9; margin: 0 -4vw; } }
-.calc { background: #fff; color: var(--ink); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); margin-top: 28px; max-width: 520px; }
-.calc .row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-.calc label { font-weight: 700; font-size: 15px; }
-.calc input[type=number] { width: 120px; }
-.calc .out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
-.calc .out div { background: var(--sky-3); border-radius: 12px; padding: 12px; }
-.calc .out b { display: block; font: 800 22px/1.1 Manrope, sans-serif; color: var(--navy); white-space: nowrap; }
-.calc .out span { font-size: 13px; color: var(--ink-2); }
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: s; margin-top: 34px; }
-.steps > div { counter-increment: s; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 24px; }
-.steps > div::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: #fff; font: 800 16px Manrope, sans-serif; margin-bottom: 14px; }
-.steps p { color: var(--ink-2); margin: 0; }
-@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
-</style>
-<section class="hero">
+<section class="hero{{photo:hero:has}}">
+  {{photo:hero:Boat on the water in South Florida}}
   <div class="wrap">
+    <h1>Your boat.<br><span>Always taken care of.</span></h1>
+    <p class="lead">Professional boat maintenance, effortless scheduling and dedicated customer care.</p>
+    <div class="cta-row"><a class="btn btn-sky btn-lg" href="#plans">Find my Vessel Care plan</a></div>
+    <p class="hero-note">Month to month. No long-term commitment. Fort Lauderdale to Jupiter.</p>
+  </div>
+</section>
+
+<section class="band" id="vessel-care">
+  <div class="wrap intro">
     <div>
-      <span class="kicker">Vessel Care by Bilbo's Marine</span>
-      <h1>Your boat. <span>Always taken care of.</span></h1>
-      <p class="lead">Professional maintenance washes on a set schedule, at your marina, dock or lift. Your boat stays clean, protected and ready, without another thing on your list.</p>
-      <div class="cta-row"><a class="btn btn-sky" href="/vessel-care#pricing">Find my Vessel Care plan</a><a class="btn btn-ghost" href="#calc">See my monthly pricing</a></div>
-      <div class="calc" id="calc" aria-label="Price by boat length">
-        <div class="row"><label for="ft">Your boat's length</label><input id="ft" type="number" inputmode="decimal" min="10" max="120" step="1" value="30" aria-describedby="ftu"><span id="ftu" class="muted">feet</span></div>
-        <div class="out" id="calcOut"></div>
-        <p class="sm muted" style="margin:12px 0 0">Per month, billed on the 1st. <a href="/vessel-care#join" id="calcGo">Choose my membership →</a></p>
-      </div>
-      <div class="proof"><span><b>Fort Lauderdale to Jupiter</b></span><span><b>Branded crews</b> you'll recognize</span><span><b>Written pricing</b>, no surprises</span></div>
+      <span class="kicker">Vessel Care</span>
+      <h2>A professionally maintained boat, without managing the upkeep.</h2>
+      <p class="lead">Vessel Care is our recurring maintenance membership. We wash your boat on a set schedule at your marina, dock or lift, and handle the scheduling for you. You just enjoy the boat.</p>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16456B"/><stop offset=".55" stop-color="#2C6E9E"/><stop offset="1" stop-color="#8EC5F2"/></linearGradient>
-          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B4E78"/><stop offset="1" stop-color="#071827"/></linearGradient>
-          <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#E4EEF6"/><stop offset="1" stop-color="#B9CDDD"/></linearGradient>
-          <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9C2" stop-opacity=".9"/><stop offset="1" stop-color="#FFE9C2" stop-opacity="0"/></linearGradient>
-        </defs>
-        <rect width="640" height="290" fill="url(#sky)"/>
-        <circle cx="470" cy="250" r="64" fill="url(#glow)"/>
-        <path d="M0 250 L60 238 L120 246 L200 232 L270 244 L340 236 L420 247 L500 240 L580 248 L640 242 L640 292 L0 292Z" fill="#1A4A70" opacity=".8"/>
-        <rect y="288" width="640" height="152" fill="url(#sea)"/>
-        <g opacity=".5" stroke="#8EC5F2" stroke-width="2" stroke-linecap="round">
-          <path d="M40 330h90M180 352h120M380 336h70M500 360h100M80 392h140M300 404h90M460 418h120"/>
-        </g>
-        <path d="M430 300 h80 M445 316 h50" stroke="#FFE9C2" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-        <!-- reflection -->
-        <path d="M118 300 L520 300 L500 322 C430 330 250 332 150 322Z" fill="#FFFFFF" opacity=".12"/>
-        <!-- boat -->
-        <g>
-          <path d="M108 252 L540 252 C548 252 552 258 548 264 L520 296 C514 302 506 304 496 304 L150 304 C138 304 130 298 126 290 Z" fill="url(#hull)"/>
-          <path d="M126 290 L520 290" stroke="#8EC5F2" stroke-width="5"/>
-          <path d="M140 276 L532 276" stroke="#0B2337" stroke-width="2" opacity=".25"/>
-          <path d="M150 252 L180 232 L430 232 L470 252Z" fill="#F4F8FB"/>
-          <path d="M250 232 L262 170 L392 170 L404 232" fill="none" stroke="#DCE6EF" stroke-width="6" stroke-linejoin="round"/>
-          <path d="M236 170 L420 170 L410 160 L246 160Z" fill="#0B2337"/>
-          <path d="M290 232 L300 202 L360 202 L368 232Z" fill="#12324D"/>
-          <path d="M302 206 L356 206 L352 216 L306 216Z" fill="#8EC5F2" opacity=".8"/>
-          <rect x="92" y="236" width="26" height="54" rx="6" fill="#0B2337"/>
-          <rect x="70" y="236" width="26" height="54" rx="6" fill="#12324D"/>
-          <path d="M80 290 v18 M102 290 v18" stroke="#0B2337" stroke-width="5" stroke-linecap="round"/>
-        </g>
-        <g fill="#FFFFFF" opacity=".9"><circle cx="560" cy="88" r="2"/><circle cx="120" cy="70" r="1.6"/><circle cx="330" cy="54" r="1.4"/></g>
-      </svg>
+    <ul class="benefits">
+      <li><b>Scheduled for you</b><span>Your washes are planned automatically. No booking, no reminders to set.</span></li>
+      <li><b>The same standard, every visit</b><span>A professional maintenance wash that keeps salt and grime from building up.</span></li>
+      <li><b>Dedicated Customer Care</b><span>A reminder before each wash and a note when it's done. Reply by text to move a date or ask for extra attention.</span></li>
+      <li><b>No commitment</b><span>One monthly price by length. Cancel anytime before your next renewal.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band sky" id="plans">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Membership pricing</span>
+      <h2>See your monthly price.</h2>
+      <div class="lenbar"><label for="ft">Boat length</label><input id="ft" type="number" inputmode="numeric" min="10" max="120" step="1" placeholder="e.g. 32" autocomplete="off"><span>feet</span></div>
     </div>
+    <div class="plans" id="homePlans"></div>
+    <p class="fine">Billed in advance on the 1st of each month. Gold's 26 washes a year are billed evenly, so the monthly price is the same every month. Prefer a single wash? Classic $10/ft, Premium $15/ft. <a href="/vessel-care#compare">Compare plans in detail</a></p>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <span class="kicker">How Vessel Care works</span>
-    <h2>A clean boat, on a schedule you never have to manage.</h2>
-    <p class="lead">Salt, sun and South Florida weather wear a boat down fast. Vessel Care keeps up with it for you: the same professional maintenance wash, at the same standard, every visit.</p>
-    <div class="steps">
-      <div><h3>Pick your plan</h3><p>Silver, Gold or Platinum, priced by your boat's length. You'll see your exact monthly price before you join.</p></div>
-      <div><h3>Choose your first wash</h3><p>Tell us where the boat is kept and pick a date. We confirm it by text or email, usually within minutes.</p></div>
-      <div><h3>We take it from there</h3><p>Your crew comes out on schedule. A reminder the day before, a note when it's done, and one number to text for anything.</p></div>
-    </div>
-    <div class="cta-row"><a class="btn btn-navy" href="/vessel-care#join">Choose my membership</a><a class="btn btn-ghost" href="/vessel-care">See how Vessel Care works</a></div>
+    <span class="kicker">Getting started</span>
+    <h2>Join in three simple steps.</h2>
+    <ol class="steps3">
+      <li><b>Choose your membership</b><span>Enter your boat length and pick Silver, Gold or Platinum. Your price is shown before you share any details.</span></li>
+      <li><b>Tell us about your boat</b><span>Where it's kept and how to reach you. About a minute.</span></li>
+      <li><b>Request your first wash</b><span>Pick your preferred days. We confirm your date and send a secure payment request from Boatyard. Your first wash is confirmed once it's paid.</span></li>
+    </ol>
+    <div class="cta-row"><a class="btn btn-navy" href="/vessel-care#join">Choose my membership</a></div>
   </div>
 </section>
+
+{{reviews}}
 
 <section class="band sky">
   <div class="wrap">
-    <span class="kicker">Why owners choose Bilbo's</span>
-    <h2>Run by people who take boats personally.</h2>
-    <div class="feat" style="margin-top:28px">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>On time</h3><p>We show up when we say we will and finish what we start.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.6 5.4 5.9.9-4.3 4.1 1 5.9L12 16.6 6.8 19.3l1-5.9-4.3-4.1 5.9-.9z"/></svg><h3>Quality first</h3><p>Gentle, marine-grade products and a standard we hold every visit.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H8l-4 4z"/></svg><h3>Clear communication</h3><p>Text Customer Care any time to move a date or ask for extra attention.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3h10v18H7z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg><h3>Written pricing</h3><p>One monthly price, set by your boat's length. No surprise fees, cancel anytime.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
     <span class="kicker">What we do</span>
-    <h2>Three things, done exceptionally well.</h2>
-    <p class="lead">Bilbo's Marine specializes in keeping your boat clean, protected and looking its best, from the waterline up and below it.</p>
+    <h2>Three services, done exceptionally well.</h2>
     <div class="divs">
-      <a class="main" href="/vessel-care"><span class="tag">Our flagship membership</span><h3>Vessel Care</h3><p>Professional maintenance washes on a set schedule. Silver, Gold or Platinum, one simple monthly price by length. Join online in minutes.</p><span class="go">Find my plan →</span></a>
-      <a href="/detailing"><span class="tag">Restore & protect</span><h3>Detailing &amp; Ceramic Coating</h3><p>Detailing, polishing, oxidation removal, surface correction, restoration and ceramic protection.</p><span class="go">Get my detailing estimate →</span></a>
+      <a class="main" href="/vessel-care"><span class="tag">Our flagship membership</span><h3>Vessel Care</h3><p>Recurring professional maintenance washes on a set schedule. Silver, Gold or Platinum, priced by length.</p><span class="go">Find my plan →</span></a>
+      <a href="/detailing"><span class="tag">Restore and protect</span><h3>Detailing &amp; Ceramic Coating</h3><p>Detailing, polishing, oxidation removal, surface correction, restoration and ceramic protection.</p><span class="go">Get my detailing estimate →</span></a>
       <a href="/bottom-painting"><span class="tag">Below the waterline</span><h3>Bottom Painting &amp; Haul-Outs</h3><p>Antifouling bottom paint, surface preparation, blister repairs and hands-off haul-outs.</p><span class="go">Request my bottom paint estimate →</span></a>
     </div>
   </div>
 </section>
 
-<section class="band navy">
-  <div class="wrap split">
+<section class="band">
+  <div class="wrap area">
     <div>
-      <span class="kicker">Ready when you are</span>
-      <h2>Spend your time on the water, not cleaning it off.</h2>
-      <p class="lead">See your price, pick a plan and choose your first wash in a few minutes.</p>
+      <span class="kicker">Service area</span>
+      <h2>Fort Lauderdale to Jupiter.</h2>
+      <p class="lead">We come to your boat at marinas, private docks, lifts and dry storage across Broward and Palm Beach counties. Based in Boynton Beach.</p>
+      <p class="towns">Fort Lauderdale · Pompano Beach · Hillsboro Beach · Boca Raton · Delray Beach · Boynton Beach · Lantana · Lake Worth Beach · Palm Beach · West Palm Beach · North Palm Beach · Palm Beach Gardens · Juno Beach · Jupiter · Tequesta</p>
     </div>
-    <div class="cta-row" style="justify-content:flex-end"><a class="btn btn-sky" href="/vessel-care#join">Choose my membership</a><a class="btn btn-ghost" href="tel:+15618109890">Call (561) 810-9890</a></div>
+    <div class="faq">
+      <h3>Questions</h3>
+      <details><summary>What's included in a maintenance wash?</summary><p>A thorough professional wash of your boat's exterior and deck with marine-safe products, to keep salt, grime and buildup off between trips. Detailing, waxing and repairs are separate services.</p></details>
+      <details><summary>Which plan should I choose?</summary><p>For boats that stay in the water and get used regularly, we recommend Gold: a wash every 14 days, at a lower price per wash than Silver. Silver suits boats that are covered or used now and then. Platinum is for boats used often.</p></details>
+      <details><summary>How does billing work?</summary><p>Memberships are billed in advance on the 1st of each month through Boatyard, our secure payment provider. If you join mid-month, your first charge covers only the washes left that month, never more than one month's price, and you see it before you finish.</p></details>
+      <details><summary>Is there a contract?</summary><p>No. Vessel Care is month to month with no cancellation fee. Cancel anytime before your next renewal on the 1st.</p></details>
+      <details><summary>Can I book a single wash?</summary><p>Yes. A Classic one-time wash is $10 per foot and a Premium one-time wash is $15 per foot. Members pay $6 to $8 per foot, per wash. <a href="/contact">Request a one-time wash</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band navy final">
+  <div class="wrap">
+    <h2>Your boat, always ready when you are.</h2>
+    <p class="lead">See your price, choose your plan and request your first wash in a few minutes.</p>
+    <div class="cta-row"><a class="btn btn-sky btn-lg" href="#plans">Find my Vessel Care plan</a><a class="btn btn-ghost" href="tel:+15618109890">Call (561) 810-9890</a></div>
   </div>
 </section>
 <!--scripts-->
 <script>
 {
-  const ft = document.getElementById('ft'), out = document.getElementById('calcOut'), go = document.getElementById('calcGo');
-  const draw = () => {
-    const n = Math.max(0, Math.min(120, parseFloat(ft.value) || 0));
-    out.innerHTML = BM.TIERS.map((t) => { const p = BM.price(t, n); return '<div' + (t.pop ? ' class="rec"' : '') + '><span>' + t.name + (t.pop ? ' · Recommended' : '') + '</span><b>' + (n ? BM.money(p.monthly) + '<small>/mo</small>' : '–') + '</b><span>' + t.short + '</span></div>'; }).join('');
-    go.href = '/vessel-care?ft=' + (n || '') + '#join';
-  };
+  const ft = document.getElementById('ft'), out = document.getElementById('homePlans');
+  const draw = () => { const n = Math.max(0, Math.min(120, Math.round(parseFloat(ft.value) || 0))); const ok = n >= 10;
+    out.innerHTML = BM.TIERS.map((t) => BM.card(t, ok ? n : 0, { href: (x) => '/vessel-care?plan=' + x.id + (ok ? '&ft=' + n : '') + '#join' })).join(''); };
   ft.addEventListener('input', draw); draw();
+  try { new IntersectionObserver((es, o) => { if (es.some((x) => x.isIntersecting)) { sessionStorage.setItem('bm-ev-pricing', Date.now()); o.disconnect(); } }).observe(out); } catch (e) {}
 }
 </script>

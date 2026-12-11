@@ -10,49 +10,31 @@
   const SMS_TEXT = "Yes, text me about my Vessel Care service: scheduling, reminders and service updates from Bilbo's Marine Customer Care. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.";
   const st = { step: 1, tier: null, kept: null, dates: [], invite: null, editContact: false, startedAt: new Date().toISOString(), reached: 0 };
 
-  /* invitation */
+  /* invitation links prefill a greeting, the boat length and the recommended plan. They prove nothing: the Command Center
+     looks the invitation id up in its own records and uses the customer and contact details it already holds. */
   try {
     const q = new URLSearchParams(location.search); const code = q.get('i');
-    if (code) { const j = JSON.parse(decodeURIComponent(escape(atob(code.replace(/-/g, '+').replace(/_/g, '/'))))); if (j && j.id && /^[A-Za-z0-9-]{6,40}$/.test(j.id)) st.invite = { id: j.id, first: String(j.f || '').slice(0, 30), boat: String(j.b || '').slice(0, 40), len: +j.l || null, tier: ['silver', 'gold', 'platinum'].includes(j.t) ? j.t : null, contact: !!j.c, where: !!j.w }; }
-    if (!st.invite && +q.get('ft')) $('#len').value = +q.get('ft');
+    if (code) { const j = JSON.parse(decodeURIComponent(escape(atob(code.replace(/-/g, '+').replace(/_/g, '/'))))); if (j && j.id && /^[A-Za-z0-9-]{6,40}$/.test(j.id)) st.invite = { id: j.id, first: String(j.f || '').slice(0, 30), boat: String(j.b || '').slice(0, 40), len: +j.l || null, tier: ['silver', 'gold', 'platinum'].includes(j.t) ? j.t : null, contact: !!j.c }; }
+    if (!st.invite) { const f = +q.get('ft'); if (f >= 10 && f <= 120) $('#len').value = f; const pl = q.get('plan'); if (['silver', 'gold', 'platinum'].includes(pl)) { st.tier = pl; try { sessionStorage.setItem('bm-ev-plan', Date.now()); } catch (e) {} } }
   } catch (e) { st.invite = null; }
   if (st.invite) {
     const v = st.invite; const hi = $('#hi');
-    hi.textContent = 'Welcome' + (v.first ? ', ' + v.first : '') + '! This invitation is set up for ' + (v.boat ? 'your ' + v.boat : 'your boat') + (v.len ? ' (' + v.len + ' ft)' : '') + '.';
+    hi.textContent = 'Welcome' + (v.first ? ', ' + v.first : '') + '. Your invitation is ready below' + (v.len ? ' for your ' + v.len + ' ft boat' : '') + '.';
     hi.style.display = 'block';
-    $('#wizTitle').textContent = v.first ? v.first + ', join Vessel Care' : 'Join Vessel Care';
-    if (v.len) { $('#len').value = v.len; $('#len0').value = v.len; }
+    if (v.len) $('#len').value = v.len;
     if (v.tier) st.tier = v.tier;
     if (v.boat) form.boat_name.value = v.boat;
     if (v.first) form.first_name.value = v.first;
   }
-
-  /* pricing table above the form */
-  const tierCard = (t, ft, opts = {}) => {
-    const p = BM.price(t, ft || 0); const rec = st.invite && st.invite.tier === t.id;
-    return (opts.button ? '<button type="button" class="tier' + (t.pop ? ' pop' : '') + (rec ? ' recd' : '') + '" data-tier="' + t.id + '" aria-pressed="' + (st.tier === t.id) + '">' : '<div class="tier' + (t.pop ? ' pop' : '') + '">') +
-      (t.pop ? '<span class="tag">Recommended</span>' : '') + (opts.button ? '<span class="rec">Recommended for you</span>' : '') +
-      '<h3>' + t.name + '</h3><span class="freq">' + t.freq + '</span>' +
-      '<span class="price">' + (ft ? BM.money(p.monthly) : '$' + t.perFt) + ' <small>' + (ft ? '/month' : 'per foot, per wash') + '</small></span>' +
-      '<span class="per">' + (ft ? (t.washesYear / 12 > 1 ? BM.money(p.per) + ' per wash' : 'One wash, ' + BM.money(p.per)) + ' · <b class="sv">save ' + BM.save(t) + '%</b> vs a ' + BM.money(BM.ONE_TIME.classic * ft) + ' one-time wash' : 'Enter your length to see your monthly price') + '</span>' +
-      (t.pop && !opts.button ? '<span class="why">Our recommendation for boats in the water and used regularly: twice the care of Silver at a lower price per wash.</span>' : '') +
-      (opts.button ? '' : '<ul><li>' + t.short + ' professional maintenance wash</li><li>Billed monthly on the 1st</li><li>Reminder the day before; text us to move a date</li><li>Cancel anytime before your next renewal</li></ul><a class="btn btn-navy choose-btn" href="#join" data-choose="' + t.id + '">Choose ' + t.name + '</a>') +
-      (opts.button ? '<span class="choose">' + (st.tier === t.id ? 'Selected' : 'Choose ' + t.name) + '</span></button>' : '</div>');
-  };
-  const len0 = $('#len0');
-  const drawTop = () => { const ft = parseFloat(len0.value) || 0; $('#tiers0').innerHTML = BM.TIERS.map((t) => tierCard(t, ft)).join(''); };
-  len0.addEventListener('input', () => { drawTop(); if (+len0.value) { $('#len').value = len0.value; drawPick(); } });
-  $('#tiers0').addEventListener('click', (e) => { const b = e.target.closest('[data-choose]'); if (!b) return; st.tier = b.dataset.choose; drawPick(); show(1, true); });
-  $('#len').addEventListener('input', () => { drawPick(); if (+$('#len').value) { len0.value = $('#len').value; drawTop(); } });
-  if (!len0.value && $('#len').value) len0.value = $('#len').value;
-  drawTop();
+  $('#len').addEventListener('input', () => drawPick());
+  if (location.hash === '#join') requestAnimationFrame(() => { const j = document.getElementById('join'); if (j) scrollTo({ top: j.getBoundingClientRect().top + scrollY - 72, behavior: 'instant' }); });
 
   /* steps */
   const names = $$('.step').map((s) => s.dataset.name);
   function show(n, quiet) {
     st.step = n; $$('.step').forEach((s) => s.classList.toggle('on', +s.dataset.step === n));
     $$('#prog i').forEach((b, i) => b.classList.toggle('on', i < Math.min(n, 3)));
-    $('#stepName').textContent = names[n - 1]; $('#stepNum').textContent = n <= 3 ? 'Step ' + n + ' of 3' : 'Complete';
+    $('#stepName').textContent = n < 3 ? 'Next: ' + names[n].toLowerCase() : n === 3 ? 'Last step' : ''; if (n <= 3) $('#wizTitle').textContent = names[n - 1]; $('#stepNum').textContent = n <= 3 ? 'Step ' + n + ' of 3' : 'Complete';
     if (n === 1) drawPick(); if (n === 2) drawContact(); if (n === 3) { drawDates(); drawSum(); }
     if (quiet) return;
     const top = form.getBoundingClientRect().top + scrollY - 84; if (Math.abs(scrollY - top) > 200) scrollTo({ top, behavior: 'smooth' });
@@ -64,8 +46,9 @@
   const digits = (s) => String(s || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
 
   function drawPick() {
-    $('#planSub').textContent = ft() ? 'Monthly prices for your ' + ft() + ' ft boat. Billed on the 1st; cancel anytime.' : 'Enter your length to see your exact monthly price.';
-    $('#pick').innerHTML = BM.TIERS.map((t) => tierCard(t, ft(), { button: true })).join('');
+    const n = ft() >= 10 && ft() <= 120 ? ft() : 0;
+    $('#planSub').textContent = n ? 'Monthly prices for your ' + n + ' ft boat. Billed on the 1st; cancel anytime.' : 'Enter your length to see your monthly price on each plan.';
+    $('#pick').innerHTML = BM.TIERS.map((t) => BM.card(t, n, { button: true, selected: st.tier })).join('');
   }
   $('#pick').addEventListener('click', (e) => { const b = e.target.closest('[data-tier]'); if (!b) return; st.tier = b.dataset.tier; drawPick(); err(''); track('plan'); });
   function drawContact() {
@@ -111,7 +94,7 @@
       row('First wash, preferred', (st.dates.map(nice).join(', ') || 'Choose above') + (form.flexible.checked ? ' (flexible)' : '')) +
       row('Membership', BM.money(p.monthly) + ' / month', 'tot');
     const fc = BM.firstCharge(t, ft(), st.dates.slice().sort()[0]);
-    $('#firstCharge').innerHTML = '<b>What happens next.</b> Nothing is charged today. We reserve your first wash and send you a secure request from Boatyard, our payment provider, to add your payment method. Your first wash is confirmed once your first payment is made. ' +
+    $('#firstCharge').innerHTML = '<b>What happens next.</b> Nothing is charged today. We confirm your first wash date and send you a secure request from Boatyard, our payment provider, to add your payment method. Your first wash is confirmed once your first payment is made. ' +
       (fc ? 'If your first wash is ' + nice(st.dates.slice().sort()[0]) + ', your first charge is <b>' + BM.money(fc.amount) + '</b>' + (fc.washes > 1 ? ' for the ' + fc.washes + ' washes left in ' + fc.month : ' for that wash') + ' (we confirm the exact amount with your reserved date). ' : 'Your first charge covers the washes left in the month of your first wash, never more than one month\'s fee. ') +
       'After that, ' + BM.money(p.monthly) + ' is billed in advance on the 1st of each month until you cancel.';
   }
@@ -158,7 +141,7 @@
     try { await BM.submit('vessel-care-progress', f); } catch (e) { st.reached = step - 1; }
   }
   /* pricing viewed: noted in this browser only, and reported only with an enrollment */
-  try { new IntersectionObserver((es, o) => { if (es.some((x) => x.isIntersecting)) { track('pricing'); o.disconnect(); } }).observe($('#tiers0')); } catch (e) {}
+  try { new IntersectionObserver((es, o) => { if (es.some((x) => x.isIntersecting)) { track('pricing'); o.disconnect(); } }).observe($('#pick')); } catch (e) {}
 
   form.addEventListener('click', (e) => {
     if (e.target.closest('[data-next]')) { if (!validate(st.step)) return; if (st.step === 2) progress(2); show(st.step + 1); }
@@ -172,11 +155,11 @@
     try {
       await BM.submit('vessel-care-enrollment', f);
       const txt = f.sms_consent === 'yes' ? 'by text' : 'by email';
-      $('#doneText').textContent = 'Your ' + f.tier + ' membership is reserved. We\'re holding your first wash on the crew schedule now and will send the details ' + txt + ' in a few minutes, along with a secure request from Boatyard to set up your payment. Your first wash is confirmed as soon as that\'s complete.';
+      $('#doneText').textContent = 'Your ' + f.tier + ' membership request is in. Next, we\'ll confirm your first wash date ' + txt + ' and send a secure request from Boatyard, our payment provider, to set up your payment. Your first wash is confirmed once your first payment is complete. Nothing has been charged.';
       try { sessionStorage.setItem('bm-enrolled', f.submitted_at); } catch (x) {}
       show(4);
     } catch (x) { b.disabled = false; b.textContent = 'Complete my enrollment'; err('We couldn\'t send that just now. Please try again, or call (561) 810-9890.'); }
   });
   drawPick();
-  if (st.invite && st.invite.len && st.invite.tier) show(2, true);   // an invitation already knows the boat and plan: start at stage 2
+  show(1, true);
 }
