@@ -11,13 +11,48 @@ window.BM = (function () {
   const r2 = (x) => Math.round(x * 100) / 100;
   const ONE_TIME = { classic: 10, premium: 15 };   // one-time washes, $/ft (Dec 2026)
   const save = (t) => Math.round((1 - t.perFt / ONE_TIME.classic) * 100);   // per wash, against a Classic one-time wash
+  /* Prepaid terms (Bryce, Dec 11 2026): % off the standard price, paid once for the term. Platinum prepaid isn't offered at launch.
+     12-month prepaid members also get % off eligible detailing and ceramic coating. Same numbers as the Command Center (shared/vessel-care.js). */
+  const PREPAY = { silver: { 6: 5, 12: 10 }, gold: { 6: 8, 12: 15 }, platinum: {} };
+  const ANNUAL = { silver: { detailing: 7.5, ceramic: 5 }, gold: { detailing: 10, ceramic: 7.5 } };
+  const TERM = { monthly: 1, prepaid_6: 6, prepaid_12: 12 };
+  const offered = (t, term) => term === 1 || PREPAY[t.id][term] != null;
+  function quote(t, ft, term) {   // what this plan costs on this billing option
+    const per = r2(t.perFt * ft), monthly = r2(per * t.washesYear / 12);
+    if (term === 1 || !offered(t, term)) return { term: 1, per, monthly, washes: null, total: null, save: 0, pct: 0, eff: per };
+    const pct = PREPAY[t.id][term], washes = Math.round(t.washesYear * term / 12), full = r2(per * washes), total = r2(full * (1 - pct / 100));
+    return { term, pct, per, monthly, washes, full, total, save: r2(full - total), eff: r2(total / washes), eq: r2(total / term) };
+  }
+  let billing = 'prepaid_12';   // the billing preference shown on every plan card (the selector changes it)
+  try { const b = new URLSearchParams(location.search).get('bill'); if (TERM[b]) billing = b; } catch (e) {}
+  const getBilling = () => billing;
+  function setBilling(v) { if (!TERM[v]) return; billing = v; document.querySelectorAll('input[name=billing]').forEach((x) => { x.checked = x.value === v; }); document.dispatchEvent(new CustomEvent('bm:billing', { detail: v })); }
+  /* the one billing selector */
+  function billingSelector() {
+    return '<fieldset class="bill-sel"><legend>How would you like to pay?</legend><div class="bs-opts">' +
+      [['monthly', 'Monthly', 'Billed on the 1st · cancel anytime'], ['prepaid_6', '6 months', 'Prepay and save up to 8%'], ['prepaid_12', '12 months', 'Save up to 15% + member savings']]
+        .map(([v, a, b]) => '<label class="bs' + (v === 'prepaid_12' ? ' best' : '') + '"><input type="radio" name="billing" value="' + v + '"' + (v === billing ? ' checked' : '') + '><span><b>' + a + '</b><small>' + b + '</small></span></label>').join('') + '</div></fieldset>';
+  }
+  document.addEventListener('change', (e) => { if (e.target.name === 'billing') setBilling(e.target.value); });
+  /* what a plan and billing option includes, in one line each */
+  function perks(t, term) {
+    const out = [];
+    if (term === 12 && ANNUAL[t.id]) out.push(ANNUAL[t.id].detailing + '% off eligible detailing', ANNUAL[t.id].ceramic + '% off ceramic coating');
+    return out;
+  }
   const price = (t, ft) => { const per = r2(t.perFt * ft); return { per, monthly: r2(per * t.washesYear / 12) }; };
   /* one plan card, used on the home page and as stage 1 of enrollment. `ft` 0 = no length yet. */
   function card(t, ft, o = {}) {
-    const p = price(t, ft || 0); const sel = o.selected === t.id;
+    const p = price(t, ft || 0); const sel = o.selected === t.id; const term = TERM[o.billing || billing] || 1; const q = ft ? quote(t, ft, term) : null; const ok = offered(t, term);
     const head = '<span class="pc-line">' + t.line + '</span><h3>' + t.name + '</h3><p class="pc-freq">' + t.freq + '</p>';
-    const amt = ft ? '<p class="pc-price"><b>' + money(p.monthly) + '</b><span>/month</span></p><p class="pc-sub">' + money(p.per) + ' per wash · <span class="pc-save">save ' + save(t) + '%</span> vs a ' + money(ONE_TIME.classic * ft) + ' one-time wash</p>'
-      : '<p class="pc-price"><b>$' + t.perFt + '</b><span>per foot, per wash</span></p><p class="pc-sub">Enter your boat length to see your monthly price.</p>';
+    let amt;
+    if (!ft) amt = '<p class="pc-price"><b>$' + t.perFt + '</b><span>per foot, per wash</span></p><p class="pc-sub">' + (term > 1 && ok ? 'Save ' + PREPAY[t.id][term] + '% when you prepay ' + term + ' months. ' : '') + 'Enter your boat length to see your price.</p>';
+    else if (q.term > 1) amt = '<p class="pc-price"><s>' + money(q.monthly) + '</s> <b>' + money(q.eq) + '</b><span>/month</span></p>' +
+      '<p class="pc-pay">Pay <b>' + money(q.total) + '</b> today for ' + term + ' months · ' + q.washes + ' washes</p>' +
+      '<p class="pc-saved">You save ' + money(q.save) + ' (' + q.pct + '%)</p><p class="pc-sub">' + money(q.eff) + ' per wash · ' + money(ONE_TIME.classic * ft) + ' for a one-time wash</p>';
+    else amt = '<p class="pc-price"><b>' + money(p.monthly) + '</b><span>/month</span></p><p class="pc-sub">' + money(p.per) + ' per wash · <span class="pc-save">save ' + save(t) + '%</span> vs a ' + money(ONE_TIME.classic * ft) + ' one-time wash</p>' +
+      (term > 1 && !ok ? '<p class="pc-note">Billed monthly. Prepaid isn\'t offered on Platinum.</p>' : '');
+    const pk = ok ? perks(t, term) : []; amt += pk.length ? '<ul class="pc-perks">' + pk.map((x) => '<li>' + x + '</li>').join('') + '</ul>' : '';
     const act = o.button ? '<span class="pc-cta">' + (sel ? 'Selected' : 'Choose ' + t.name) + '</span>' : '<a class="btn ' + (t.pop ? 'btn-navy' : 'btn-line') + '" href="' + o.href(t) + '">Choose ' + t.name + '</a>';
     const inner = head + amt + '<p class="pc-fit">' + t.fit + '</p>' + act;
     return o.button ? '<button type="button" class="pc' + (t.pop ? ' rec' : '') + '" data-tier="' + t.id + '" aria-pressed="' + sel + '">' + inner + '</button>' : '<div class="pc' + (t.pop ? ' rec' : '') + '">' + inner + '</div>';
@@ -77,6 +112,8 @@ window.BM = (function () {
     if (!r.ok) throw new Error('The form could not be sent (' + r.status + ').');
     return true;
   }
+  const fillSel = () => document.querySelectorAll('[data-billsel]').forEach((x) => { if (!x.firstChild) x.innerHTML = billingSelector(); });
+  fillSel(); document.addEventListener('DOMContentLoaded', fillSel);
   document.addEventListener('DOMContentLoaded', () => {
     source(); lengths();
     const b = document.querySelector('.menu-btn'), n = document.querySelector('.hdr nav');
@@ -96,5 +133,5 @@ window.BM = (function () {
       }
     }
   });
-  return { TIERS, ONE_TIME, save, money, price, card, place, lengths, firstCharge, esc, source, submit };
+  return { TIERS, ONE_TIME, PREPAY, ANNUAL, TERM, quote, offered, perks, getBilling, setBilling, billingSelector, save, money, price, card, place, lengths, firstCharge, esc, source, submit };
 })();

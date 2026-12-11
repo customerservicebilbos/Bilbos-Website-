@@ -6,7 +6,7 @@
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const form = $('#wiz'); if (!form) throw new Error('no form');
-  const TERMS_VERSION = 'VC-TERMS-2026-12B';
+  const TERMS_VERSION = 'VC-TERMS-2026-12C';
   const SMS_TEXT = "Yes, text me about my Vessel Care service: scheduling, reminders and service updates from Bilbo's Marine Customer Care. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.";
   const st = { step: 1, tier: null, kept: null, dates: [], invite: null, editContact: false, startedAt: new Date().toISOString(), reached: 0 };
 
@@ -27,6 +27,11 @@
     if (v.first) form.first_name.value = v.first;
   }
   $('#len').addEventListener('input', () => drawPick());
+  document.addEventListener('bm:billing', () => { if (st.step === 1) drawPick(); authText(); });
+  const term = () => BM.TERM[BM.getBilling()] || 1;
+  const q = () => { const t = tierObj(); return t ? BM.quote(t, ft(), term()) : null; };   // monthly when the plan has no prepaid option
+  function authText() { const el = $('#authText'); if (!el) return; const x = q();
+    el.textContent = x && x.term > 1 ? 'I authorize Bilbo\'s Marine to charge my payment method on file with Boatyard ' + BM.money(x.total) + ', once, for my ' + x.term + '-month prepaid membership (' + x.washes + ' washes). Nothing renews or is charged automatically after that. No other fees.' : 'I authorize Bilbo\'s Marine to charge my payment method on file with Boatyard for the first charge shown above and then the monthly membership price, in advance on the 1st of each month, until I cancel. No other fees.'; }
   if (location.hash === '#join') requestAnimationFrame(() => { const j = document.getElementById('join'); if (j) scrollTo({ top: j.getBoundingClientRect().top + scrollY - 72, behavior: 'instant' }); });
 
   /* steps */
@@ -57,6 +62,7 @@
     const n = ft() >= 10 && ft() <= 120 ? ft() : 0;
     $('#planSub').textContent = n ? 'Your monthly price for a ' + n + ' ft boat is shown on each plan. Choose the one that suits you.' : 'Tell us your boat length above to see your monthly price on each plan.';
     $('#pick').innerHTML = BM.TIERS.map((t) => BM.card(t, n, { button: true, selected: st.tier })).join('');
+    if (n) $('#planSub').textContent = 'Your price for a ' + n + ' ft boat is shown on each plan' + (term() > 1 ? ', paid once for ' + term() + ' months' : ', billed monthly') + '. Choose the one that suits you.';
   }
   $('#pick').addEventListener('click', (e) => { const b = e.target.closest('[data-tier]'); if (!b) return; st.tier = b.dataset.tier; drawPick(); err(''); track('plan'); const nb = $('#pick [data-tier=' + st.tier + ']'); if (nb) nb.focus(); });
   function drawContact() {
@@ -96,8 +102,8 @@
   }
   /* the selected membership, always visible on stages 2 and 3 */
   function miniSum() {
-    const t = tierObj(); if (!t) return; const p = BM.price(t, ft());
-    $$('[data-sum]').forEach((x) => { x.innerHTML = '<span><b>' + t.name + '</b> · ' + t.freq.toLowerCase() + ' · ' + ft() + ' ft</span><span class="ms-p">' + BM.money(p.monthly) + '<small>/month</small></span><button type="button" class="ms-ch" data-change>Change</button>'; });
+    const t = tierObj(); if (!t) return; const p = BM.price(t, ft()); const x = q();
+    $$('[data-sum]').forEach((el) => { el.innerHTML = '<span><b>' + t.name + '</b> · ' + t.freq.toLowerCase() + ' · ' + ft() + ' ft' + (x.term > 1 ? ' · ' + x.term + ' months prepaid' : '') + '</span><span class="ms-p">' + (x.term > 1 ? BM.money(x.total) + '<small> today</small>' : BM.money(p.monthly) + '<small>/month</small>') + '</span><button type="button" class="ms-ch" data-change>Change</button>'; });
   }
   form.addEventListener('click', (e) => { if (e.target.closest('[data-change]')) show(1); });
   function drawSum() {
@@ -107,7 +113,10 @@
       row('Contact', c.known ? 'On file' + (c.first ? ' for ' + c.first : '') : [c.first + ' ' + c.last, digits(c.phone).replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3'), c.email].join(' · ')) +
       row('Location', [({ 'Marina': 'At a marina', 'Private dock': 'At my home dock', 'Boat lift': 'On a lift at home', 'Dry storage': 'In dry storage', 'Trailer': 'On a trailer' })[st.kept] || st.kept, form.address.value, form.city.value, form.slip.value && 'Slip ' + form.slip.value].filter(Boolean).join(', ')) +
       row('Preferred first wash days', (st.dates.map(nice).join(', ') || 'Choose above') + (form.flexible.checked ? ' (flexible)' : '')) +
-      row('Membership', BM.money(p.monthly) + ' / month', 'tot');
+      (q().term > 1 ? row('Billing', q().term + ' months prepaid · ' + q().washes + ' washes · ' + BM.money(q().eff) + ' per wash') + (BM.perks(t, q().term).length ? row('Member savings', BM.perks(t, q().term).join(' · ')) : '') + row('You save', BM.money(q().save) + ' (' + q().pct + '%)') + row('Pay today', BM.money(q().total), 'tot')
+        : row('Membership', BM.money(p.monthly) + ' / month', 'tot'));
+    authText();
+    if (q().term > 1) { const x = q(); $('#firstCharge').innerHTML = '<b>What happens next.</b> Nothing is charged today. We confirm your first wash date and send you a secure request from Boatyard, our payment provider, to add your payment method. Your prepaid payment of <b>' + BM.money(x.total) + '</b> covers ' + x.washes + ' washes over ' + x.term + ' months, starting with your first wash, which is confirmed once it\'s paid. We\'ll remind you 30 days before your last prepaid wash; nothing renews or charges automatically. If you cancel early, we refund what you paid minus the washes you\'ve received at the monthly rate.'; return; }
     const fc = BM.firstCharge(t, ft(), st.dates.slice().sort()[0]);
     $('#firstCharge').innerHTML = '<b>What happens next.</b> Nothing is charged today. We confirm your first wash date and send you a secure request from Boatyard, our payment provider, to add your payment method. Your first wash is confirmed once your first payment is made. ' +
       (fc ? 'If your first wash is ' + nice(st.dates.slice().sort()[0]) + ', your first charge is <b>' + BM.money(fc.amount) + '</b>' + (fc.washes > 1 ? ' for the ' + fc.washes + ' washes left in ' + fc.month : ' for that wash') + ' (we confirm the exact amount with your reserved date). ' : 'Your first charge covers the washes left in the month of your first wash, never more than one month\'s fee. ') +
@@ -128,14 +137,14 @@
     if (n === 2) { if (!st.kept) return err('Please tell us where you keep your boat.', '[name=kept]'); if (form.address.value.trim().length < 3) return err(st.kept === 'Marina' ? 'Please tell us which marina.' : 'Please tell us where we\'ll find the boat.', '[name=address]'); }
     if (n === 3 && !st.dates.length && !form.flexible.checked) return err('Please pick at least one day for your first wash, or check "I\'m flexible".', '#dates button');
     if (n === 3 && !form.terms.checked) return err('Please check the box to accept the membership terms.', '[name=terms]');
-    if (n === 3 && !form.billing_auth.checked) return err('Please check the box to authorize the monthly billing.', '[name=billing_auth]');
+    if (n === 3 && !form.billing_auth.checked) return err(term() > 1 ? 'Please check the box to authorize the prepaid payment.' : 'Please check the box to authorize the monthly billing.', '[name=billing_auth]');
     return err('');
   }
 
   function fields() {
     const t = tierObj(), p = BM.price(t, ft()), c = contact(), s = BM.source();
     const f = {
-      invite: st.invite ? st.invite.id : '', tier: t.name, length: String(ft()), per_wash: p.per.toFixed(2), monthly_estimate: p.monthly.toFixed(2),
+      invite: st.invite ? st.invite.id : '', tier: t.name, length: String(ft()), per_wash: p.per.toFixed(2), monthly_estimate: p.monthly.toFixed(2), billing: q().term > 1 ? 'prepaid_' + q().term : 'monthly', prepaid_total: q().term > 1 ? q().total.toFixed(2) : '',
       first_name: c.known ? (st.invite.first || '') : c.first, last_name: c.known ? '' : c.last, phone: c.known ? '' : digits(c.phone), email: c.known ? '' : c.email, contact_on_file: c.known ? 'yes' : 'no',
       boat_name: form.boat_name.value.trim(), boat_make: form.boat_make.value.trim(), kept: st.kept || '', address: form.address.value.trim(), city: form.city.value.trim(), slip: form.slip.value.trim(), access: form.access.value.trim(),
       preferred_dates: st.dates.join(','), flexible: form.flexible.checked ? 'yes' : 'no', terms: form.terms.checked ? 'accepted' : '', terms_version: TERMS_VERSION, billing_auth: form.billing_auth.checked ? 'authorized' : '',
