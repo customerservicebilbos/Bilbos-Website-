@@ -5,7 +5,7 @@
 //   spam    : stays where it is
 // The hidden payload and the timing are spam-screening signals only, never proof of who the customer is.
 //
-// Health: reports "working" every Monday and Thursday (13:00 UTC) and "failing" at 13:00 and 21:00 UTC while it
+// Health: reports "working" daily (13:00 UTC) and "failing" at 13:00 and 21:00 UTC while it
 // can't do its job (expired or revoked token, wrong site, Netlify API down). Reports go through the contact form,
 // which needs no token, so a dead token still gets reported. The Command Center alerts Bryce if reports stop.
 //
@@ -31,7 +31,7 @@ export default async (req, context) => {
   const log = (...a) => console.log(a.map(redact).join(' '));
   const mode = String(process.env.RECOVERY_MODE || 'on').toLowerCase();
   const now = new Date(); const hh = now.getUTCHours(); const firstOfHour = now.getUTCMinutes() < 10;
-  const healthSlot = firstOfHour && hh === 13 && [1, 4].includes(now.getUTCDay());   // Mon, Thu
+  const healthSlot = firstOfHour && hh === 13;   // daily, about 8 am ET
   const failSlot = (firstOfHour && (hh === 13 || hh === 21)) || now.getTime() < Date.parse('2026-12-11T21:40:00Z');   // one-time launch check window: every run until 4:40 pm ET Dec 11
 
   // where reports go: our own site only
