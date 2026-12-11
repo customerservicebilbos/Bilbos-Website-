@@ -158,6 +158,7 @@
           </div>
           <label class="f"><span class="q">Is there anything else the crew should know? <em>(optional)</em></span><span class="qhelp">For example, where to park or who to contact. Please don't include gate or lock codes; we'll ask for those by phone.</span><textarea name="access" rows="2"></textarea></label>
         </div>
+        <label class="f"><span class="q">Did someone refer you? <em>(optional)</em></span><span class="qhelp">Their name or phone number, so we can thank them.</span><input name="referred_by" maxlength="80" autocomplete="off"></label>
         <div class="err" data-err role="alert"></div>
         <div class="nav-row"><button type="button" class="btn btn-line" data-back>Back</button><button type="button" class="btn btn-navy btn-lg" data-next>Choose my first wash</button></div>
       </div>
@@ -208,7 +209,7 @@
 
 <!-- Netlify Forms reads these at deploy time; the steps above send the same fields -->
 <form name="vessel-care-enrollment" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input name="bot-field"><input name="invite"><input name="tier"><input name="length"><input name="per_wash"><input name="monthly_estimate"><input name="billing"><input name="prepaid_total"><input name="first_name"><input name="last_name"><input name="phone"><input name="email"><input name="contact_on_file"><input name="boat_name"><input name="boat_make"><input name="kept"><input name="address"><input name="city"><input name="slip"><textarea name="access"></textarea><input name="preferred_dates"><input name="flexible"><input name="terms"><input name="terms_version"><input name="billing_auth"><input name="sms_consent"><input name="sms_consent_text"><input name="source"><input name="utm_source"><input name="utm_medium"><input name="utm_campaign"><input name="referrer"><input name="submitted_at"><textarea name="payload"></textarea>
+  <input name="bot-field"><input name="invite"><input name="tier"><input name="length"><input name="per_wash"><input name="monthly_estimate"><input name="billing"><input name="prepaid_total"><input name="referred_by"><input name="first_name"><input name="last_name"><input name="phone"><input name="email"><input name="contact_on_file"><input name="boat_name"><input name="boat_make"><input name="kept"><input name="address"><input name="city"><input name="slip"><textarea name="access"></textarea><input name="preferred_dates"><input name="flexible"><input name="terms"><input name="terms_version"><input name="billing_auth"><input name="sms_consent"><input name="sms_consent_text"><input name="source"><input name="utm_source"><input name="utm_medium"><input name="utm_campaign"><input name="referrer"><input name="submitted_at"><textarea name="payload"></textarea>
 </form>
 <form name="vessel-care-progress" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input name="bot-field"><input name="invite"><input name="step"><input name="submitted_at"><input name="tier"><input name="length"><input name="first_name"><input name="phone"><input name="email"><input name="source"><input name="started_at"><textarea name="payload"></textarea>

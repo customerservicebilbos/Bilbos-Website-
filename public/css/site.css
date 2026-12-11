@@ -560,3 +560,5 @@ fieldset.choice legend { margin-bottom: 4px; }
 .po .po-who { margin-top: auto; padding-top: 8px; font-weight: 700; font-size: .85rem; color: var(--teal-ink); }
 @media (max-width: 1100px) { .po-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (max-width: 700px) { .po-grid { grid-template-columns: 1fr 1fr; } } @media (max-width: 420px) { .po-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .bs span { gap: 12px; } .bs span b { white-space: nowrap; flex: none; } .bs span small { text-align: right; } }
+.pc-best { margin: 6px 0 0; align-self: flex-start; background: var(--navy); color: #fff; font: 700 .8rem 'DM Sans', sans-serif; letter-spacing: .03em; padding: 4px 10px; border-radius: 999px; }
+.pc-note b { color: #0E6B6E; }

@@ -148,7 +148,7 @@
       first_name: c.known ? (st.invite.first || '') : c.first, last_name: c.known ? '' : c.last, phone: c.known ? '' : digits(c.phone), email: c.known ? '' : c.email, contact_on_file: c.known ? 'yes' : 'no',
       boat_name: form.boat_name.value.trim(), boat_make: form.boat_make.value.trim(), kept: st.kept || '', address: form.address.value.trim(), city: form.city.value.trim(), slip: form.slip.value.trim(), access: form.access.value.trim(),
       preferred_dates: st.dates.join(','), flexible: form.flexible.checked ? 'yes' : 'no', terms: form.terms.checked ? 'accepted' : '', terms_version: TERMS_VERSION, billing_auth: form.billing_auth.checked ? 'authorized' : '',
-      sms_consent: form.sms_consent.checked ? 'yes' : 'no', sms_consent_text: form.sms_consent.checked ? SMS_TEXT : '',
+      referred_by: (form.referred_by ? form.referred_by.value.trim().slice(0, 80) : ''), sms_consent: form.sms_consent.checked ? 'yes' : 'no', sms_consent_text: form.sms_consent.checked ? SMS_TEXT : '',
       source: st.invite ? 'invitation' : (s.utm_source || (s.gclid ? 'google_ads' : s.referrer ? 'referral:' + s.referrer : 'website')), utm_source: s.utm_source || '', utm_medium: s.utm_medium || '', utm_campaign: s.utm_campaign || '', referrer: s.referrer || '',
       submitted_at: new Date().toISOString()
     };

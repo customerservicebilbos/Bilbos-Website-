@@ -23,7 +23,7 @@ window.BM = (function () {
     const pct = PREPAY[t.id][term], washes = Math.round(t.washesYear * term / 12), full = r2(per * washes), total = r2(full * (1 - pct / 100));
     return { term, pct, per, monthly, washes, full, total, save: r2(full - total), eff: r2(total / washes), eq: r2(total / term) };
   }
-  let billing = 'prepaid_12';   // the billing preference shown on every plan card (the selector changes it)
+  let billing = 'monthly';   // monthly by default: no large upfront commitment is ever preselected   // the billing preference shown on every plan card (the selector changes it)
   try { const b = new URLSearchParams(location.search).get('bill'); if (TERM[b]) billing = b; } catch (e) {}
   const getBilling = () => billing;
   function setBilling(v) { if (!TERM[v]) return; billing = v; document.querySelectorAll('input[name=billing]').forEach((x) => { x.checked = x.value === v; }); document.dispatchEvent(new CustomEvent('bm:billing', { detail: v })); }
@@ -38,6 +38,7 @@ window.BM = (function () {
   function perks(t, term) {
     const out = [];
     if (term === 12 && ANNUAL[t.id]) out.push(ANNUAL[t.id].detailing + '% off eligible detailing', ANNUAL[t.id].ceramic + '% off ceramic coating');
+    else out.push('5% off eligible detailing');   // every other active membership, Platinum included
     return out;
   }
   const price = (t, ft) => { const per = r2(t.perFt * ft); return { per, monthly: r2(per * t.washesYear / 12) }; };
@@ -49,9 +50,10 @@ window.BM = (function () {
     if (!ft) amt = '<p class="pc-price"><b>$' + t.perFt + '</b><span>per foot, per wash</span></p><p class="pc-sub">' + (term > 1 && ok ? 'Save ' + PREPAY[t.id][term] + '% when you prepay ' + term + ' months. ' : '') + 'Enter your boat length to see your price.</p>';
     else if (q.term > 1) amt = '<p class="pc-price"><s>' + money(q.monthly) + '</s> <b>' + money(q.eq) + '</b><span>/month</span></p>' +
       '<p class="pc-pay">Pay <b>' + money(q.total) + '</b> today for ' + term + ' months · ' + q.washes + ' washes</p>' +
-      '<p class="pc-saved">You save ' + money(q.save) + ' (' + q.pct + '%)</p><p class="pc-sub">' + money(q.eff) + ' per wash · ' + money(ONE_TIME.classic * ft) + ' for a one-time wash</p>';
+      (t.id === 'gold' && term === 12 ? '<p class="pc-best">Our best savings package</p>' : '') + '<p class="pc-saved">You save ' + money(q.save) + ' (' + q.pct + '%)</p><p class="pc-sub">' + money(q.eff) + ' per wash · ' + money(ONE_TIME.classic * ft) + ' for a one-time wash</p>';
     else amt = '<p class="pc-price"><b>' + money(p.monthly) + '</b><span>/month</span></p><p class="pc-sub">' + money(p.per) + ' per wash · <span class="pc-save">save ' + save(t) + '%</span> vs a ' + money(ONE_TIME.classic * ft) + ' one-time wash</p>' +
-      (term > 1 && !ok ? '<p class="pc-note">Billed monthly. Prepaid isn\'t offered on Platinum.</p>' : '');
+      (term > 1 && !ok ? '<p class="pc-note">Billed monthly. Prepaid isn\'t offered on Platinum.</p>' : '') +
+      (term === 1 && PREPAY[t.id][12] ? (() => { const a = quote(t, ft, 12); return '<p class="pc-note">Prepay 12 months and save <b>' + money(a.save) + '</b> (' + a.pct + '%)</p>'; })() : '');
     const pk = ok ? perks(t, term) : []; amt += pk.length ? '<ul class="pc-perks">' + pk.map((x) => '<li>' + x + '</li>').join('') + '</ul>' : '';
     const act = o.button ? '<span class="pc-cta">' + (sel ? 'Selected' : 'Choose ' + t.name) + '</span>' : '<a class="btn ' + (t.pop ? 'btn-navy' : 'btn-line') + '" href="' + o.href(t) + '">Choose ' + t.name + '</a>';
     const inner = head + amt + '<p class="pc-fit">' + t.fit + '</p>' + act;

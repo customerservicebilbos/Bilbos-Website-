@@ -71,15 +71,15 @@ def length_ctl(m):
 
 PAYOFF = """<section class="band payoff" id="payoff"><div class="wrap">
 <span class="kicker">Member benefits</span><h2>Membership pays off.</h2>
-<p class="lead">Every Vessel Care member pays less per wash than a one-time wash. Prepay and you save more, and 12 months prepaid adds savings on detailing and ceramic coating.</p>
+<p class="lead">Every Vessel Care member pays less per wash than a one-time wash and saves on detailing. Prepay and you save more: Gold 12 months is our best savings package.</p>
 <div class="po-grid">
 <div class="po"><b class="po-big">Up to 40%</b><h3>Preferred wash pricing</h3><p>$8, $7 or $6 per foot per wash, against $10 for a one-time Classic wash.</p><p class="po-who">Every plan, any billing</p></div>
 <div class="po"><b class="po-big">Up to 15%</b><h3>Prepaid savings</h3><p>Pay for 6 or 12 months up front and save on every wash. Gold 12 months saves 15%.</p><p class="po-who">Silver and Gold · 6 or 12 months</p></div>
-<div class="po po-gold"><b class="po-big">Up to 10%</b><h3>Off eligible detailing</h3><p>Clean &amp; Protect, Correct &amp; Protect or Restore &amp; Protect: 10% off with Gold, 7.5% with Silver.</p><p class="po-who">12-month prepaid members</p></div>
+<div class="po po-gold"><b class="po-big">Up to 10%</b><h3>Off eligible detailing</h3><p>Clean &amp; Protect, Correct &amp; Protect or Restore &amp; Protect: 5% for every member, 7.5% with Silver 12 months, 10% with Gold 12 months.</p><p class="po-who">All members</p></div>
 <div class="po po-gold"><b class="po-big">Up to 7.5%</b><h3>Off ceramic coating</h3><p>Lock in the finish: 7.5% off with Gold, 5% with Silver.</p><p class="po-who">12-month prepaid members</p></div>
-<div class="po"><b class="po-big">Soon</b><h3>Referral rewards</h3><p>Rewards for members who introduce a friend who joins Vessel Care are on the way.</p><p class="po-who">All members</p></div>
+<div class="po"><b class="po-big">Up to $150</b><h3>Referral rewards</h3><p>Refer a friend who joins and get 50% off one of your washes once they've been a member for 60 days.</p><p class="po-who">All members</p></div>
 </div>
-<p class="fine">Detailing and ceramic coating savings apply to eligible services for active members in good standing, while the 12-month prepaid membership is active. They don't apply to subcontractor services, hauling, parts or specialty work, and can't be combined with other promotions. See the <a href="/terms">membership terms</a>.</p>
+<p class="fine">Detailing and ceramic coating savings apply to eligible services for active members in good standing. Ceramic coating savings are for 12-month prepaid members. One referral reward per wash. They don't apply to subcontractor services, hauling, parts or specialty work, and can't be combined with other promotions. See the <a href="/terms">membership terms</a>.</p>
 </div></section>"""
 def fill(body):
     body = re.sub(r'\{\{length:([\w-]+):([\w-]*):(\d+):(\d+):([^}]*)\}\}', length_ctl, body)
