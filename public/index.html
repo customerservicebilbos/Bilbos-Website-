@@ -45,8 +45,18 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Membership pricing</span>
-      <h2>See your monthly price.</h2>
-      <div class="lenbar"><label for="ft">Boat length</label><input id="ft" type="number" inputmode="numeric" min="10" max="120" step="1" placeholder="e.g. 32" autocomplete="off"><span>feet</span></div>
+      <h2>See your membership pricing.</h2>
+      <div class="lenctl" data-min="10" data-max="120">
+  <label class="lc-q" for="ft">How long is your boat?</label>
+  <p class="lc-help" id="ft-help">We'll use this to calculate your personalized pricing.</p>
+  <div class="lc-row">
+    <button type="button" class="lc-btn" data-d="-1" aria-label="One foot shorter" aria-controls="ft">&minus;</button>
+    <div class="lc-num"><input id="ft" type="number" inputmode="numeric" pattern="[0-9]*" min="10" max="120" step="1" placeholder="&ndash;" autocomplete="off" aria-describedby="ft-help"><span aria-hidden="true">feet</span></div>
+    <button type="button" class="lc-btn" data-d="1" aria-label="One foot longer" aria-controls="ft">+</button>
+  </div>
+  <input type="range" class="lc-range" min="10" max="120" step="1" value="30" aria-label="Boat length in feet" tabindex="-1">
+  <p class="lc-tip">Type the length, use + and &minus;, or slide. Measure from bow to stern; your best estimate is fine.</p>
+</div>
     </div>
     <div class="plans" id="homePlans"></div>
     <p class="fine">Billed in advance on the 1st of each month. Gold's 26 washes a year are billed evenly, so the monthly price is the same every month. Prefer a single wash? Classic $10/ft, Premium $15/ft. <a href="/vessel-care#compare">Compare plans in detail</a></p>

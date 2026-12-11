@@ -16,7 +16,7 @@
 
 /* enrollment */
 .join { background: var(--sky-3); }
-.wiz { background: #fff; border-radius: 22px; box-shadow: var(--shadow); max-width: 820px; margin: 0 auto; overflow: hidden; }
+.wiz { background: #fff; border-radius: 22px; box-shadow: var(--shadow); max-width: 1080px; margin: 0 auto; overflow: hidden; }
 .wiz-top { background: var(--sky); color: var(--navy); padding: 22px clamp(18px, 4vw, 34px); }
 .wiz-top h2 { color: var(--navy); font-size: clamp(24px, 3vw, 30px); margin: 0 0 14px; }
 .prog { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -100,7 +100,8 @@
       </div>
 
       <div class="step on" data-step="1" data-name="Choose your membership">
-        <div class="lenrow"><label class="f">Boat length <small>(feet, overall)</small><input name="length" id="len" type="number" inputmode="numeric" min="10" max="120" step="0.5" required placeholder="e.g. 32"></label><p class="muted sm" id="planSub">Your monthly price appears on each plan.</p></div>
+        {{length:len:length:10:120:We'll use this to calculate your personalized pricing.}}
+        <p class="muted" id="planSub" aria-live="polite"></p>
         <div class="plans" id="pick" role="group" aria-label="Membership plans"></div>
         <details class="cmp-d" id="compare"><summary>Compare plans in detail</summary>
         <div class="cmp-wrap"><table class="cmp">
@@ -116,42 +117,53 @@
           <p class="fine">Prefer a single wash? Classic one-time wash $10/ft, Premium $15/ft: <a href="/contact">request one</a>.</p>
         </details>
         <div class="err" data-err role="alert"></div>
-        <div class="nav-row"><span></span><button type="button" class="btn btn-navy btn-lg" data-next>Tell us about your boat</button></div>
+        <div class="nav-row"><span></span><button type="button" class="btn btn-navy btn-lg" data-next>Continue to boat details</button></div>
       </div>
 
       <div class="step" data-step="2" data-name="Tell us about your boat">
-        <h3>Tell us about your boat</h3>
-        <div class="onfile" id="onfile" hidden><span><b>We have your contact details on file.</b><br><span class="muted sm">We'll confirm with the phone and email we already have for you.</span></span><button type="button" class="btn btn-ghost" id="editContact" style="min-height:42px">Update my details</button></div>
-        <div class="form-grid" id="contactFields">
-          <label class="f">First name<input name="first_name" autocomplete="given-name" autocapitalize="words" required></label>
-          <label class="f">Last name<input name="last_name" autocomplete="family-name" autocapitalize="words" required></label>
-          <label class="f">Mobile phone<input name="phone" type="tel" autocomplete="tel-national" inputmode="tel" required placeholder="(561) 555-0123"></label>
-          <label class="f">Email<input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></label>
+        <div class="mini-sum" data-sum></div>
+        <div class="onfile" id="onfile" hidden><span><b>We have your contact details on file.</b><br><span class="muted">We'll confirm with the phone and email we already have for you.</span></span><button type="button" class="btn btn-line" id="editContact">Update my details</button></div>
+        <div class="qstack" id="contactFields">
+          <fieldset class="choice"><legend class="q">What's your name?</legend><div class="form-grid">
+            <label class="f"><span class="q2">First name</span><input name="first_name" autocomplete="given-name" autocapitalize="words" required></label>
+            <label class="f"><span class="q2">Last name</span><input name="last_name" autocomplete="family-name" autocapitalize="words" required></label>
+          </div></fieldset>
+          <label class="f"><span class="q">What's the best number to reach you?</span><span class="qhelp">A mobile number works best. We'll use it to confirm your first wash.</span><input name="phone" type="tel" autocomplete="tel-national" inputmode="tel" required placeholder="(561) 555-0123"></label>
+          <label class="f"><span class="q">What's your email?</span><span class="qhelp">For your membership details and receipts.</span><input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></label>
         </div>
-        <div class="form-grid" style="margin-top:14px">
-          <label class="f">Boat name <small>(optional)</small><input name="boat_name"></label>
-          <label class="f">Make and model <small>(optional)</small><input name="boat_make" placeholder="e.g. Grady-White 307"></label>
-        </div>
-        <p class="lbl">Where is it kept?</p>
-        <div class="opts" id="kept" role="group" aria-label="Where the boat is kept">
-          <button type="button" class="opt" data-v="Marina">Marina</button><button type="button" class="opt" data-v="Private dock">Private dock</button><button type="button" class="opt" data-v="Boat lift">Boat lift</button><button type="button" class="opt" data-v="Dry storage">Dry storage</button><button type="button" class="opt" data-v="Trailer">Trailer</button>
-        </div>
-        <div class="form-grid" style="margin-top:14px">
-          <label class="f full">Marina name or street address<input name="address" autocomplete="street-address" required placeholder="e.g. Boynton Harbor Marina, or 123 Ocean Ave"></label>
-          <label class="f">City<input name="city" autocomplete="address-level2"></label>
-          <label class="f">Slip or dock number <small>(optional)</small><input name="slip"></label>
-          <label class="f full">Anything the crew should know? <small>(optional: parking, where the boat sits, who to contact. Please don't include gate or lock codes; we'll ask for those by phone.)</small><textarea name="access" rows="2"></textarea></label>
+        <div class="qstack">
+          <label class="f"><span class="q">What kind of boat do you have? <em>(optional)</em></span><span class="qhelp">Make and model, if you know it.</span><input name="boat_make" placeholder="e.g. Grady-White 307"></label>
+          <label class="f"><span class="q">Does your boat have a name? <em>(optional)</em></span><input name="boat_name" placeholder="e.g. Sea Breeze"></label>
+          <fieldset class="choice" data-place>
+            <legend class="q">Where do you keep your boat?</legend>
+            <div class="ch-grid">
+              <label class="ch"><input type="radio" name="kept" value="Marina" required><span>At a marina</span></label>
+              <label class="ch"><input type="radio" name="kept" value="Private dock"><span>At my home dock</span></label>
+              <label class="ch"><input type="radio" name="kept" value="Boat lift"><span>On a lift at home</span></label>
+              <label class="ch"><input type="radio" name="kept" value="Dry storage"><span>In dry storage</span></label>
+              <label class="ch"><input type="radio" name="kept" value="Trailer"><span>On a trailer</span></label>
+            </div>
+          </fieldset>
+          <div class="place-fields" hidden>
+            <label class="f full"><span class="q2" data-for-address>Which marina?</span><input name="address" autocomplete="off" data-ph-marina="e.g. Boynton Harbor Marina" data-ph-home="Street address" placeholder="e.g. Boynton Harbor Marina"></label>
+            <div class="form-grid">
+              <label class="f"><span class="q2">Which city?</span><input name="city" autocomplete="address-level2" placeholder="e.g. Boynton Beach"></label>
+              <label class="f" data-slip hidden><span class="q2">Slip number <em>(optional)</em></span><input name="slip" inputmode="text" placeholder="e.g. B-12"></label>
+            </div>
+          </div>
+          <label class="f"><span class="q">Is there anything else the crew should know? <em>(optional)</em></span><span class="qhelp">For example, where to park or who to contact. Please don't include gate or lock codes; we'll ask for those by phone.</span><textarea name="access" rows="2"></textarea></label>
         </div>
         <div class="err" data-err role="alert"></div>
-        <div class="nav-row"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="button" class="btn btn-navy" data-next>Choose my first wash</button></div>
+        <div class="nav-row"><button type="button" class="btn btn-line" data-back>Back</button><button type="button" class="btn btn-navy btn-lg" data-next>Choose my first wash</button></div>
       </div>
 
       <div class="step" data-step="3" data-name="Request your first wash">
-        <h3>Choose your first wash</h3>
-        <p class="muted">Pick up to three days, in order of preference. We'll book the first one that fits our crew schedule and confirm your date by text or email. If none work, we'll offer the nearest open days.</p>
+        <div class="mini-sum" data-sum></div>
+        <h3 class="q">When would you like us to get started?</h3>
+        <p class="qhelp">Pick up to three days, in order of preference. We'll book the first one that fits our crew schedule and confirm your date by text or email. If none work, we'll offer the nearest open days.</p>
         <div class="dates" id="dates"></div>
-        <label class="agree" style="border:0;padding-bottom:0"><input type="checkbox" name="flexible" value="yes"><span>I'm flexible. If none of these work, reserve the next available day.</span></label>
-        <h3 style="margin-top:26px">Your summary</h3>
+        <label class="agree" style="border:0;padding-bottom:0"><input type="checkbox" name="flexible" value="yes"><span>I'm flexible. If none of these days work, book the next available day.</span></label>
+        <h3 class="q" style="margin-top:30px">Please review your membership</h3>
         <div class="sum" id="sum"></div>
         <div class="note" style="margin-top:14px" id="firstCharge"></div>
         <div style="margin-top:8px">
@@ -161,8 +173,8 @@
         </div>
         <input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="err" data-err role="alert"></div>
-        <div class="nav-row"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="submit" class="btn btn-navy" id="send">Complete my enrollment</button></div>
-        <p class="muted sm" style="margin:12px 0 0">Nothing is charged today.</p>
+        <div class="nav-row"><button type="button" class="btn btn-line" data-back>Back</button><button type="submit" class="btn btn-navy btn-lg" id="send">Complete my enrollment</button></div>
+        <p class="muted" style="margin:12px 0 0">Nothing is charged today.</p>
       </div>
 
       <div class="step done" data-step="4" data-name="Done">

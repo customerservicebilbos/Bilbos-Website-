@@ -35,28 +35,37 @@
     st.step = n; $$('.step').forEach((s) => s.classList.toggle('on', +s.dataset.step === n));
     $$('#prog i').forEach((b, i) => b.classList.toggle('on', i < Math.min(n, 3)));
     $('#stepName').textContent = n < 3 ? 'Next: ' + names[n].toLowerCase() : n === 3 ? 'Last step' : ''; if (n <= 3) $('#wizTitle').textContent = names[n - 1]; $('#stepNum').textContent = n <= 3 ? 'Step ' + n + ' of 3' : 'Complete';
-    if (n === 1) drawPick(); if (n === 2) drawContact(); if (n === 3) { drawDates(); drawSum(); }
+    if (n === 1) drawPick(); if (n === 2) { drawContact(); miniSum(); } if (n === 3) { drawDates(); drawSum(); miniSum(); }
     if (quiet) return;
     const top = form.getBoundingClientRect().top + scrollY - 84; if (Math.abs(scrollY - top) > 200) scrollTo({ top, behavior: 'smooth' });
     const f = $('.step.on input:not([type=checkbox]):not(.hp), .step.on button.tier', form); if (f && n > 1) setTimeout(() => f.focus({ preventScroll: true }), 250);
   }
-  const err = (m) => { const e = $('.step.on [data-err]'); if (e) e.textContent = m || ''; return !m; };
+  /* errors: say what to fix, mark the field, and move to it */
+  const inl = (el, m) => { document.querySelectorAll('.ferr').forEach((x) => x.remove()); if (!el || !m) return; const host = el.closest('label.f') || el.closest('fieldset.choice') || el.closest('.lenctl') || el.closest('.dates') || el.closest('label.agree') || el; const p = document.createElement('p'); p.className = 'ferr'; p.textContent = m; host.insertAdjacentElement('afterend', p); };
+  const err = (m, field) => {
+    $$('.step.on [aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid')); inl(null);
+    const e = $('.step.on [data-err]'); if (e) e.textContent = m || '';
+    if (m && field) { const el = typeof field === 'string' ? $('.step.on ' + field, form) : field; if (el) { el.setAttribute('aria-invalid', 'true'); inl(el, m); el.focus({ preventScroll: true }); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
+    else if (m && e) e.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return !m;
+  };
   const ft = () => parseFloat(form.length.value) || 0;
   const tierObj = () => BM.TIERS.find((t) => t.id === st.tier);
   const digits = (s) => String(s || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
 
   function drawPick() {
     const n = ft() >= 10 && ft() <= 120 ? ft() : 0;
-    $('#planSub').textContent = n ? 'Monthly prices for your ' + n + ' ft boat. Billed on the 1st; cancel anytime.' : 'Enter your length to see your monthly price on each plan.';
+    $('#planSub').textContent = n ? 'Your monthly price for a ' + n + ' ft boat is shown on each plan. Choose the one that suits you.' : 'Tell us your boat length above to see your monthly price on each plan.';
     $('#pick').innerHTML = BM.TIERS.map((t) => BM.card(t, n, { button: true, selected: st.tier })).join('');
   }
-  $('#pick').addEventListener('click', (e) => { const b = e.target.closest('[data-tier]'); if (!b) return; st.tier = b.dataset.tier; drawPick(); err(''); track('plan'); });
+  $('#pick').addEventListener('click', (e) => { const b = e.target.closest('[data-tier]'); if (!b) return; st.tier = b.dataset.tier; drawPick(); err(''); track('plan'); const nb = $('#pick [data-tier=' + st.tier + ']'); if (nb) nb.focus(); });
   function drawContact() {
     const known = st.invite && st.invite.contact && !st.editContact;
     $('#onfile').hidden = !known; $('#contactFields').hidden = known;
   }
   $('#editContact').addEventListener('click', () => { st.editContact = true; drawContact(); form.first_name.focus(); });
-  $('#kept').addEventListener('click', (e) => { const b = e.target.closest('.opt'); if (!b) return; st.kept = b.dataset.v; $$('#kept .opt').forEach((x) => x.setAttribute('aria-pressed', x === b)); err(''); });
+  form.addEventListener('change', (e) => { if (e.target.name === 'kept') { st.kept = e.target.value; err(''); } });
+  BM.place(form);
 
   /* first-wash dates: weekdays from two business days out, three weeks ahead; Operations confirms against real capacity */
   function holiday(d) {   // New Year's, Memorial Day, July 4, Labor Day, Thanksgiving, Christmas Eve and Day
@@ -72,7 +81,7 @@
   const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const nice = (s) => new Date(s + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
   function drawDates() {
-    $('#dates').innerHTML = choices().map((d) => { const k = iso(d); const i = st.dates.indexOf(k); return '<button type="button" class="date" data-d="' + k + '" aria-pressed="' + (i >= 0) + '"><span class="n">' + (i + 1) + '</span><b>' + d.toLocaleDateString('en-US', { weekday: 'short' }) + '</b><span>' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '</span></button>'; }).join('');
+    $('#dates').innerHTML = choices().map((d) => { const k = iso(d); const i = st.dates.indexOf(k); return '<button type="button" class="date" data-d="' + k + '" aria-pressed="' + (i >= 0) + '"><span class="n" aria-hidden="true">' + (i + 1) + '</span><span class="sr">' + (i >= 0 ? 'Choice ' + (i + 1) + ': ' : '') + '</span><b>' + d.toLocaleDateString('en-US', { weekday: 'short' }) + '</b><span>' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '</span></button>'; }).join('');
   }
   $('#dates').addEventListener('click', (e) => {
     const b = e.target.closest('[data-d]'); if (!b) return; const k = b.dataset.d; const i = st.dates.indexOf(k);
@@ -85,13 +94,19 @@
     const known = st.invite && st.invite.contact && !st.editContact;
     return { first: form.first_name.value.trim(), last: form.last_name.value.trim(), phone: form.phone.value.trim(), email: form.email.value.trim(), known };
   }
+  /* the selected membership, always visible on stages 2 and 3 */
+  function miniSum() {
+    const t = tierObj(); if (!t) return; const p = BM.price(t, ft());
+    $$('[data-sum]').forEach((x) => { x.innerHTML = '<span><b>' + t.name + '</b> · ' + t.freq.toLowerCase() + ' · ' + ft() + ' ft</span><span class="ms-p">' + BM.money(p.monthly) + '<small>/month</small></span><button type="button" class="ms-ch" data-change>Change</button>'; });
+  }
+  form.addEventListener('click', (e) => { if (e.target.closest('[data-change]')) show(1); });
   function drawSum() {
     const t = tierObj(); if (!t) return; const p = BM.price(t, ft()), c = contact();
     const row = (a, b, cls) => '<div' + (cls ? ' class="' + cls + '"' : '') + '><span>' + a + '</span><span>' + BM.esc(b) + '</span></div>';
     $('#sum').innerHTML = row('Membership', t.name + ' · ' + t.freq) + row('Boat', [form.boat_name.value, form.boat_make.value].filter(Boolean).join(', ') + (form.boat_name.value || form.boat_make.value ? ' · ' : '') + ft() + ' ft') +
       row('Contact', c.known ? 'On file' + (c.first ? ' for ' + c.first : '') : [c.first + ' ' + c.last, digits(c.phone).replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3'), c.email].join(' · ')) +
-      row('Location', [st.kept, form.address.value, form.city.value, form.slip.value && 'Slip ' + form.slip.value].filter(Boolean).join(', ')) +
-      row('First wash, preferred', (st.dates.map(nice).join(', ') || 'Choose above') + (form.flexible.checked ? ' (flexible)' : '')) +
+      row('Location', [({ 'Marina': 'At a marina', 'Private dock': 'At my home dock', 'Boat lift': 'On a lift at home', 'Dry storage': 'In dry storage', 'Trailer': 'On a trailer' })[st.kept] || st.kept, form.address.value, form.city.value, form.slip.value && 'Slip ' + form.slip.value].filter(Boolean).join(', ')) +
+      row('Preferred first wash days', (st.dates.map(nice).join(', ') || 'Choose above') + (form.flexible.checked ? ' (flexible)' : '')) +
       row('Membership', BM.money(p.monthly) + ' / month', 'tot');
     const fc = BM.firstCharge(t, ft(), st.dates.slice().sort()[0]);
     $('#firstCharge').innerHTML = '<b>What happens next.</b> Nothing is charged today. We confirm your first wash date and send you a secure request from Boatyard, our payment provider, to add your payment method. Your first wash is confirmed once your first payment is made. ' +
@@ -100,19 +115,20 @@
   }
 
   function validate(n) {
-    if (n === 1) { const v = ft(); if (!(v >= 10 && v <= 120)) return err('Enter your boat length in feet (10 to 120).'); if (!st.tier) return err('Choose Silver, Gold or Platinum.'); }
+    if (n === 1) { const v = ft(); if (!(v >= 10 && v <= 120)) return err('Please tell us how long your boat is, between 10 and 120 feet.', '#len'); if (!st.tier) return err('Please choose a membership: Silver, Gold or Platinum.', '#pick button'); }
     if (n === 2) {
       const c = contact();
       if (!c.known) {
-        if (!c.first || !c.last) return err('Please add your first and last name.');
-        if (digits(c.phone).length !== 10) return err('Please enter a 10-digit mobile number.');
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.email)) return err('Please enter a valid email address.');
+        if (!c.first) return err('Please tell us your first name.', '[name=first_name]');
+        if (!c.last) return err('Please tell us your last name.', '[name=last_name]');
+        if (digits(c.phone).length !== 10) return err('Please enter a 10-digit phone number, for example (561) 555-0123.', '[name=phone]');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.email)) return err('Please check your email address. It should look like name@example.com.', '[name=email]');
       }
     }
-    if (n === 2) { if (!st.kept) return err('Tell us where the boat is kept.'); if (form.address.value.trim().length < 3) return err('Add the marina name or street address.'); }
-    if (n === 3 && !st.dates.length && !form.flexible.checked) return err('Pick at least one day, or tick "I\'m flexible".');
-    if (n === 3 && !form.terms.checked) return err('Please accept the membership terms to continue.');
-    if (n === 3 && !form.billing_auth.checked) return err('Please authorize the monthly membership billing to continue.');
+    if (n === 2) { if (!st.kept) return err('Please tell us where you keep your boat.', '[name=kept]'); if (form.address.value.trim().length < 3) return err(st.kept === 'Marina' ? 'Please tell us which marina.' : 'Please tell us where we\'ll find the boat.', '[name=address]'); }
+    if (n === 3 && !st.dates.length && !form.flexible.checked) return err('Please pick at least one day for your first wash, or check "I\'m flexible".', '#dates button');
+    if (n === 3 && !form.terms.checked) return err('Please check the box to accept the membership terms.', '[name=terms]');
+    if (n === 3 && !form.billing_auth.checked) return err('Please check the box to authorize the monthly billing.', '[name=billing_auth]');
     return err('');
   }
 

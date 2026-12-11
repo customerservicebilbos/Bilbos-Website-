@@ -41,7 +41,24 @@ def reviews():
     if work: out += '<div class="gallery">' + ''.join(f'<img src="/assets/photos/{w}" alt="Boat maintained by Bilbo\'s Marine" loading="lazy" decoding="async">' for w in work[:6]) + '</div>'
     if rv: out += '<div class="reviews">' + ''.join(f'<figure><blockquote>{html.escape(r["text"])}</blockquote><figcaption>{html.escape(r["name"])} · <a href="{html.escape(r.get("url", "#"))}" rel="noopener">{html.escape(r.get("source", "Google review"))}</a></figcaption></figure>' for r in rv[:6]) + '</div>'
     return out + '</div></section>'
+def length_ctl(m):
+    # {{length:id:name:min:max:help}} → the shared boat-length control (big number, − / +, optional slider). The <input> keeps its id and name.
+    iid, name, lo, hi, helptext = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5)
+    nm = f' name="{name}"' if name else ''
+    return f'''<div class="lenctl" data-min="{lo}" data-max="{hi}">
+  <label class="lc-q" for="{iid}">How long is your boat?</label>
+  <p class="lc-help" id="{iid}-help">{helptext}</p>
+  <div class="lc-row">
+    <button type="button" class="lc-btn" data-d="-1" aria-label="One foot shorter" aria-controls="{iid}">&minus;</button>
+    <div class="lc-num"><input id="{iid}"{nm} type="number" inputmode="numeric" pattern="[0-9]*" min="{lo}" max="{hi}" step="1" placeholder="&ndash;" autocomplete="off" aria-describedby="{iid}-help"><span aria-hidden="true">feet</span></div>
+    <button type="button" class="lc-btn" data-d="1" aria-label="One foot longer" aria-controls="{iid}">+</button>
+  </div>
+  <input type="range" class="lc-range" min="{lo}" max="{hi}" step="1" value="30" aria-label="Boat length in feet" tabindex="-1">
+  <p class="lc-tip">Type the length, use + and &minus;, or slide. Measure from bow to stern; your best estimate is fine.</p>
+</div>'''
+
 def fill(body):
+    body = re.sub(r'\{\{length:([\w-]+):([\w-]*):(\d+):(\d+):([^}]*)\}\}', length_ctl, body)
     body = re.sub(r'\{\{photo:([\w-]+):has\}\}', lambda m: ' has-photo' if has_photo(m.group(1)) else '', body)
     body = re.sub(r'\{\{photo:([\w-]+):([^}]*)\}\}', lambda m: photo(m.group(1), m.group(2)), body)
     return body.replace('{{reviews}}', reviews())

@@ -22,6 +22,33 @@ window.BM = (function () {
     const inner = head + amt + '<p class="pc-fit">' + t.fit + '</p>' + act;
     return o.button ? '<button type="button" class="pc' + (t.pop ? ' rec' : '') + '" data-tier="' + t.id + '" aria-pressed="' + sel + '">' + inner + '</button>' : '<div class="pc' + (t.pop ? ' rec' : '') + '">' + inner + '</div>';
   }
+  /* where the boat is kept: show the questions that fit (marina name and slip, or a street address) */
+  const PLACE = {
+    'Marina': ['Which marina?', 'e.g. Boynton Harbor Marina', true],
+    'Private dock': ['What\'s the address of your home dock?', 'Street address', false],
+    'Boat lift': ['What\'s the address where the lift is?', 'Street address', false],
+    'Dry storage': ['Which dry storage facility?', 'e.g. Boynton Dry Stack', false],
+    'Trailer': ['Where is the trailer parked?', 'Street address', false]
+  };
+  function place(form) {
+    const box = form.querySelector('.place-fields'); if (!box) return;
+    const set = () => { const r = form.querySelector('[name=kept]:checked'); if (!r) return; const p = PLACE[r.value] || PLACE.Marina; box.hidden = false;
+      box.querySelector('[data-for-address]').textContent = p[0]; const a = form.address; a.placeholder = p[1]; a.autocomplete = p[2] ? 'off' : 'street-address';
+      const slip = box.querySelector('[data-slip]'); if (slip) slip.hidden = !p[2]; };
+    form.addEventListener('change', (e) => { if (e.target.name === 'kept') set(); }); set();
+  }
+  /* the boat-length control: type it, use − / +, or slide; every change updates prices right away */
+  function lengths() {
+    document.querySelectorAll('.lenctl').forEach((w) => {
+      const inp = w.querySelector('input[type=number]'), rng = w.querySelector('.lc-range'); const lo = +w.dataset.min, hi = +w.dataset.max;
+      const fire = () => inp.dispatchEvent(new Event('input', { bubbles: true }));
+      const sync = () => { const v = parseFloat(inp.value); if (v >= lo && v <= hi) rng.value = Math.round(v); w.classList.toggle('has', v >= lo && v <= hi); };
+      w.querySelectorAll('.lc-btn').forEach((b) => b.addEventListener('click', () => { const v = parseFloat(inp.value); const n = isNaN(v) ? 30 : Math.round(v) + +b.dataset.d; inp.value = Math.min(hi, Math.max(lo, n)); sync(); fire(); }));
+      rng.addEventListener('input', () => { inp.value = rng.value; sync(); fire(); });
+      inp.addEventListener('input', sync); inp.addEventListener('blur', () => { const v = parseFloat(inp.value); if (!isNaN(v) && (v < lo || v > hi)) { inp.value = Math.min(hi, Math.max(lo, Math.round(v))); sync(); fire(); } });
+      sync();
+    });
+  }
   /* the first charge, collected before the first wash: the washes left in that calendar month on the plan's cadence,
      never more than one month's fee. The Command Center recalculates it from the date actually reserved. */
   function firstCharge(t, ft, firstIso) {
@@ -51,7 +78,7 @@ window.BM = (function () {
     return true;
   }
   document.addEventListener('DOMContentLoaded', () => {
-    source();
+    source(); lengths();
     const b = document.querySelector('.menu-btn'), n = document.querySelector('.hdr nav');
     if (b && n) b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
     document.querySelectorAll('[data-year]').forEach((x) => { x.textContent = new Date().getFullYear(); });
@@ -64,10 +91,10 @@ window.BM = (function () {
         if (/vessel-care$/.test(p)) { m.textContent = 'Choose my membership'; m.href = '#join'; }
         const hide = new Set(); const upd = () => m.classList.toggle('off', hide.size > 0 || scrollY < 200);
         try { const io = new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? hide.add(e.target) : hide.delete(e.target)); upd(); });
-          document.querySelectorAll('#join, #estimate, footer, .hero .calc').forEach((x) => io.observe(x)); } catch (e) {}
+          document.querySelectorAll('#join, #estimate, #plans, footer').forEach((x) => io.observe(x)); } catch (e) {}
         addEventListener('scroll', upd, { passive: true }); upd();
       }
     }
   });
-  return { TIERS, ONE_TIME, save, money, price, card, firstCharge, esc, source, submit };
+  return { TIERS, ONE_TIME, save, money, price, card, place, lengths, firstCharge, esc, source, submit };
 })();
