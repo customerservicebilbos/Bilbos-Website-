@@ -4,17 +4,18 @@ Run: python3 build.py   (writes <page>.html next to this file; Netlify publishes
 import os, re, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PAGES = {
-    'index': ("Bilbo's Marine | Vessel Care & Boat Maintenance, Palm Beach County", "Vessel Care membership washes, detailing, bottom painting and haul-outs from Fort Lauderdale to Jupiter. Your boat. Always taken care of.", ''),
+    'index': ("Bilbo's Marine | Vessel Care, Detailing & Bottom Painting, South Florida", "Bilbo's Marine: Vessel Care maintenance memberships, detailing and ceramic coating, and bottom painting and haul-outs from Fort Lauderdale to Jupiter. Your boat. Always taken care of.", ''),
     'vessel-care': ("Vessel Care Membership | Bilbo's Marine", "Professional recurring maintenance washes for your boat. Choose Silver, Gold or Platinum, see your price by length, and pick your first wash date online.", 'vessel-care'),
-    'services': ("Services | Bilbo's Marine", "Vessel Care memberships, detailing, bottom painting and haul-outs, plus fiberglass and gelcoat repair, bottom cleaning and upholstery.", 'services'),
-    'about': ("Meet Peter Bilbo | Bilbo's Marine", "Bilbo's Marine was founded by Peter Bilbo in Boynton Beach. Customer service, training, attention to detail.", 'about'),
+    'detailing': ("Boat Detailing & Ceramic Coating | Bilbo's Marine", "Professional boat detailing, polishing, oxidation removal, paint correction, gelcoat restoration and ceramic coating at your marina, dock or lift. Fort Lauderdale to Jupiter.", 'detailing'),
+    'bottom-painting': ("Bottom Painting & Haul-Outs | Bilbo's Marine", "Antifouling bottom painting, surface preparation, blister repairs and haul-outs with our own trailers and captain service. Fort Lauderdale to Jupiter.", 'bottom-painting'),
+    'about': ("Meet Peter Bilbo | Bilbo's Marine", "Bilbo's Marine was founded by Peter Bilbo in Boynton Beach. Vessel Care, detailing and ceramic coating, and bottom painting and haul-outs.", 'about'),
     'contact': ("Contact | Bilbo's Marine", "Call (561) 810-9890 or send a message. Serving boats from Fort Lauderdale to Jupiter.", 'contact'),
     'thanks': ("Thank you | Bilbo's Marine", "We received your message.", ''),
     'terms': ("Vessel Care Membership Terms | Bilbo's Marine", "Membership terms for Bilbo's Marine Vessel Care.", ''),
     'cancel': ("Cancel Vessel Care | Bilbo's Marine", "Cancel your Vessel Care membership online. No penalty.", ''),
     'privacy': ("Privacy and Text Messaging | Bilbo's Marine", "How Bilbo's Marine uses your information and service text messages.", ''),
 }
-NAV = [('vessel-care', 'Vessel Care'), ('services', 'Services'), ('about', 'About'), ('contact', 'Contact')]
+NAV = [('vessel-care', 'Vessel Care'), ('detailing', 'Detailing & Ceramic'), ('bottom-painting', 'Bottom Painting'), ('about', 'About'), ('contact', 'Contact')]
 
 def head(title, desc):
     return f'''<!DOCTYPE html>
@@ -41,7 +42,7 @@ def header(active):
 FOOTER = '''<footer class="ftr"><div class="wrap">
 <div class="cols">
 <div><a class="logo ft-logo" href="/" aria-label="Bilbo's Marine home"><img src="/assets/mark-white.png" alt="" width="52" height="52"><img class="wm" src="/assets/wordmark-white.png" alt="Bilbo's Marine" width="221" height="28"></a><p>Your boat. Always taken care of.<br>Serving boats from Fort Lauderdale to Jupiter.</p></div>
-<div><h4>Services</h4><ul><li><a href="/vessel-care">Vessel Care membership</a></li><li><a href="/services#detailing">Detailing</a></li><li><a href="/services#bottom-painting">Bottom painting</a></li><li><a href="/services#haul-out">Haul-outs</a></li><li><a href="/services">All services</a></li></ul></div>
+<div><h4>What we do</h4><ul><li><a href="/vessel-care">Vessel Care membership</a></li><li><a href="/detailing">Detailing &amp; Ceramic Coating</a></li><li><a href="/bottom-painting">Bottom Painting &amp; Haul-Outs</a></li><li><a href="/vessel-care#join">Join Vessel Care</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="tel:+15618109890">(561) 810-9890</a></li><li><a href="mailto:customerservice@bilbosmarine.com">customerservice@bilbosmarine.com</a></li><li>555 W Ocean Ave, Unit 5<br>Boynton Beach, FL 33426</li><li><a href="https://www.facebook.com/bilbosboatdetailing" rel="noopener">Facebook</a></li></ul></div>
 </div>
 <div class="legal"><span>&copy; <span data-year>2026</span> Bilbo's Marine</span><span><a href="/terms">Membership terms</a> &nbsp;·&nbsp; <a href="/cancel">Cancel membership</a> &nbsp;·&nbsp; <a href="/privacy">Privacy and text messaging</a></span></div>

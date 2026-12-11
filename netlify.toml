@@ -8,6 +8,26 @@
   status = 301
 
 [[redirects]]
+  from = "/services"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/services/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/ceramic-coating"
+  to = "/detailing"
+  status = 301
+
+[[redirects]]
+  from = "/haul-outs"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
   from = "/peter-bilbo"
   to = "/about"
   status = 301
