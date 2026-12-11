@@ -1,9 +1,8 @@
-/* Bilbo's Marine website. Navy, white and light blue from the logo.
-   VOICE: confident, premium, local, warm. IDEA: a marina at first light: deep navy water, white hulls, pale-blue sky.
-   PICTURE: a white hull on navy water, drawn in SVG. COLOUR: navy #0B2337 dominant, white, sky #8EC5F2 accent.
-   TYPE: Manrope (headings 700/800) + Inter. LAYOUT: full-width bands, content to 1180px, one column below 720px. */
+/* Bilbo's Marine website. Bright coastal palette: deep navy #102C43 for text, marine blue #83C9ED and ice #EAF6FC for
+   surfaces and highlights, teal #40B5B8 for accents (deeper #1B7C80 for teal text), white. Type: DM Sans, self-hosted.
+   Later sections refine earlier ones; the final values are in the "Brand refresh" and "Usability standard" blocks. */
 :root {
-  --navy: #0B2337; --navy-2: #12324D; --deep: #071827; --sky: #8EC5F2; --sky-2: #CFE6F8; --sky-3: #EEF6FC; --teal: #3F8592; --teal-2: #69A6B2;
+  --navy: #102C43; --navy-2: #173A56; --deep: #0C2235; --sky: #83C9ED; --sky-2: #C4E5F6; --sky-3: #EAF6FC; --teal: #40B5B8; --teal-2: #69A6B2;
   --ink: #0E1B28; --ink-2: #3E5266; --line: #DCE6EF; --white: #fff; --ok: #12805C; --warn: #B54708;
   --r: 14px; --shadow: 0 18px 40px -22px rgba(7, 24, 39, .45);
 }
@@ -119,7 +118,7 @@ input:focus, select:focus, textarea:focus { border-color: #2E7DB8; }
 @media (max-width: 420px) { .hdr .logo img { width: 40px; height: 40px; } .hdr .logo img.wm { height: 22px; } }
 
 /* ---------- division landing pages (Detailing & Ceramic Coating, Bottom Painting & Haul-Outs) ---------- */
-.dv-hero { background: linear-gradient(180deg, #0B2337, #12395A); color: #fff; }
+.dv-hero { background: linear-gradient(180deg, #EAF6FC, #F6FBFE); color: #fff; }
 .dv-hero .wrap { padding-top: clamp(44px, 7vw, 88px); padding-bottom: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 44px; align-items: center; }
 .dv-hero h1 { color: #fff; } .dv-hero h1 span { color: var(--sky); } .dv-hero .lead { color: #C6D6E6; }
 .dv-glance { background: rgba(255, 255, 255, .06); border: 1px solid rgba(142, 197, 242, .25); border-radius: 20px; padding: 26px; }
@@ -210,7 +209,7 @@ input:focus, select:focus, textarea:focus { border-color: #2E7DB8; }
 @media (min-width: 1241px) { .menu-btn { display: none; } }
 
 /* hero: photo when provided, otherwise deep navy water */
-.hero { position: relative; color: #fff; background: radial-gradient(120% 80% at 80% 0%, #1B4C6E 0%, #0B2337 55%, #071827 100%); overflow: hidden; }
+.hero { position: relative; color: #fff; background: linear-gradient(180deg, #EAF6FC, #F6FBFE); overflow: hidden; }
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: repeating-linear-gradient(180deg, rgba(142,197,242,.05) 0 1px, transparent 1px 14px); pointer-events: none; }
 .hero .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero.has-photo::after { height: 100%; background: linear-gradient(90deg, rgba(7,24,39,.82) 0%, rgba(7,24,39,.55) 45%, rgba(7,24,39,.1) 100%); }

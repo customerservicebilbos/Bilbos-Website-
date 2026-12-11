@@ -1,27 +1,27 @@
 <style>.pg-h .wrap { padding-top: clamp(40px, 6vw, 76px); padding-bottom: clamp(36px, 5vw, 60px); }
-.cbox { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: clamp(20px, 4vw, 32px); box-shadow: var(--shadow); }
-.info p { margin: 0 0 14px; } .info b { display: block; font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; }</style>
-<section class="pg-h"><div class="wrap"><span class="kicker">Contact</span><h1>Tell us about your boat.</h1><p class="lead">Questions, quotes or scheduling: send a message or call, and we'll get right back to you.</p></div></section>
+.cbox { display: grid; gap: 22px; background: #fff; border: 1px solid var(--sky-2); border-radius: 22px; padding: clamp(22px, 4vw, 36px); box-shadow: var(--shadow); }
+.info p { margin: 0 0 18px; font-size: 1.0625rem; } .info a { color: var(--navy); font-weight: 600; } .info b { color: var(--teal-ink); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; display: block; font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; }</style>
+<section class="pg-h"><div class="wrap"><span class="kicker">Contact</span><h1>Let's talk about your boat.</h1><p class="lead">Questions, one-time washes or scheduling: send a message or call, and we'll get right back to you.</p></div></section>
 <section class="band"><div class="wrap split" style="align-items:start">
   <form class="cbox" name="contact" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
     <input type="hidden" name="form-name" value="contact"><input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="source" id="csrc">
-    <div class="form-grid">
-      <label class="f">Name<input name="name" autocomplete="name" required></label>
-      <label class="f">Phone<input name="phone" type="tel" autocomplete="tel" required></label>
-      <label class="f">Email<input name="email" type="email" autocomplete="email" required></label>
-      <label class="f">Boat length (ft)<input name="length" type="number" inputmode="decimal" min="8" max="200"></label>
-      <label class="f full">What can we help with?<select name="service"><option>Vessel Care membership</option><option>One-time wash</option><option>Detailing &amp; Ceramic Coating</option><option>Bottom Painting &amp; Haul-Outs</option><option>General question</option></select></label>
-      <label class="f full">Message<textarea name="message" rows="4"></textarea></label>
-    </div>
-    <div class="cta-row" style="margin-top:18px"><button class="btn btn-navy" type="submit">Send message</button></div>
+    <h2 class="q" style="font-size:1.5rem">How can we help?</h2>
+    <label class="f"><span class="q2">What's your name?</span><input name="name" autocomplete="name" autocapitalize="words" required></label>
+    <label class="f"><span class="q2">What's the best number to reach you?</span><input name="phone" type="tel" autocomplete="tel-national" inputmode="tel" required placeholder="(561) 555-0123"></label>
+    <label class="f"><span class="q2">What's your email?</span><input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></label>
+    <label class="f"><span class="q2">What can we help with?</span><select name="service"><option>Vessel Care membership</option><option>One-time wash</option><option>Detailing &amp; Ceramic Coating</option><option>Bottom Painting &amp; Haul-Outs</option><option>General question</option></select></label>
+    <label class="f"><span class="q2">How long is your boat? <em>(optional, in feet)</em></span><input name="length" type="number" inputmode="numeric" pattern="[0-9]*" min="8" max="200" placeholder="e.g. 30"></label>
+    <label class="f"><span class="q2">Is there anything else you'd like us to know?</span><textarea name="message" rows="4"></textarea></label>
+    <button class="btn btn-navy btn-lg" type="submit" style="width:100%">Send my message</button>
+    <p class="muted" style="margin:0;text-align:center">We'll get back to you within one business day.</p>
   </form>
   <div class="info">
     <p><b>Call or text</b><a href="tel:+15618109890">(561) 810-9890</a></p>
     <p><b>Email</b><a href="mailto:customerservice@bilbosmarine.com">customerservice@bilbosmarine.com</a></p>
     <p><b>Shop</b>555 W Ocean Ave, Unit 5<br>Boynton Beach, FL 33426</p>
     <p><b>Service area</b>Fort Lauderdale to Jupiter</p>
-    <p><b>Already a Vessel Care member?</b>Text Customer Care at <a href="sms:+17283006612">(728) 300-6612</a> to move a wash or add a request.</p>
+    <p><b>Already a Vessel Care member?</b>Reply to any text from Customer Care to move a wash or add a request, or visit <a href="/manage">Manage my service</a>.</p>
   </div>
 </div></section>
 <!--scripts-->

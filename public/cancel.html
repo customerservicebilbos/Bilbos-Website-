@@ -15,19 +15,19 @@
 <a class="logo" href="/" aria-label="Bilbo's Marine home"><img src="/assets/mark.png" alt="" width="56" height="56"><img class="wm" src="/assets/wordmark.svg" alt="Bilbo's Marine" width="170" height="56"></a>
 <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav><a href="/vessel-care">Vessel Care</a><a href="/detailing"><span class="nl">Detailing &amp; Ceramic Coating</span><span class="ns" aria-hidden="true">Detailing &amp; Ceramic</span></a><a href="/bottom-painting"><span class="nl">Bottom Painting &amp; Haul-Outs</span><span class="ns" aria-hidden="true">Bottom Painting</span></a><a href="/about">About</a><a href="/contact">Contact</a><a class="mm" href="/manage">Manage my service</a><a class="btn btn-navy" href="/vessel-care#join">Join Vessel Care</a></nav>
-</div></header><main><style>.doc { max-width: 640px; } .doc form { display: grid; gap: 14px; margin-top: 22px; } .doc label span { display: block; font-weight: 600; margin-bottom: 6px; } .doc input, .doc textarea, .doc select { width: 100%; font: inherit; padding: 12px 14px; border: 1px solid var(--line, #D9E2EA); border-radius: 12px; background: #fff; } .ok { display: none; background: #EAF5FF; border-radius: 14px; padding: 18px; font-weight: 600; } .err { color: #B42318; min-height: 1em; }</style>
+</div></header><main><style>.doc { max-width: 640px; } .doc form { display: grid; gap: 22px; margin-top: 26px; background: #fff; border: 1px solid var(--sky-2); border-radius: 22px; padding: clamp(22px, 4vw, 36px); box-shadow: var(--shadow); } .doc label { display: grid; gap: 8px; } .doc label > span { font: 600 1rem/1.3 'DM Sans', sans-serif; color: var(--navy); } .ok { display: none; background: #EAF5FF; border-radius: 14px; padding: 18px; font-weight: 600; } .err { color: #B42318; min-height: 1em; }</style>
 <section class="band"><div class="wrap doc">
-<span class="kicker">Vessel Care</span><h1 style="font-size:40px">Cancel your membership</h1>
+<span class="kicker">Vessel Care</span><h1 style="font-size:clamp(2rem,5vw,2.6rem)">Cancel your membership</h1>
 <p class="lead">No penalty, and no questions you have to answer. Use the email on your membership; we'll confirm your cancellation and final billing date by email.</p>
 <form id="cx" novalidate>
-  <label><span>Your name</span><input name="name" autocomplete="name" required></label>
-  <label><span>Mobile number on your membership</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
-  <label><span>Email on your membership</span><input name="email" type="email" autocomplete="email" required></label>
-  <label><span>Anything you'd like to tell us? (optional)</span><select name="reason"><option value="">Prefer not to say</option><option>Selling the boat</option><option>Moving the boat out of the area</option><option>Price</option><option>Service quality</option><option>Using the boat less</option><option>Doing it myself</option><option>Other</option></select></label>
-  <label><span>Comments (optional)</span><textarea name="comments" rows="3" maxlength="300"></textarea></label>
+  <label><span>What's your name?</span><input name="name" autocomplete="name" required></label>
+  <label><span>The phone number on your membership <em style="font-style:normal;color:var(--ink-2)">(optional)</em></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+  <label><span>The email on your membership</span><input name="email" type="email" autocomplete="email" required></label>
+  <label><span>May we ask why? <em style="font-style:normal;color:var(--ink-2)">(optional)</em></span><select name="reason"><option value="">Prefer not to say</option><option>Selling the boat</option><option>Moving the boat out of the area</option><option>Price</option><option>Service quality</option><option>Using the boat less</option><option>Doing it myself</option><option>Other</option></select></label>
+  <label><span>Anything else you'd like us to know? <em style="font-style:normal;color:var(--ink-2)">(optional)</em></span><textarea name="comments" rows="3" maxlength="300"></textarea></label>
   <input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
   <div class="err" id="cxErr"></div>
-  <button class="btn btn-navy" type="submit" id="cxBtn">Cancel my membership</button>
+  <button class="btn btn-navy btn-lg" type="submit" id="cxBtn" style="width:100%">Request my cancellation</button>
 </form>
 <div class="ok" id="cxOk">We've received your request. If it matches your membership, we'll email you at the address on file to confirm your cancellation and final billing date. Thank you for letting us take care of your boat.</div>
 <p class="muted sm" style="margin-top:22px">You can also text Customer Care or call <a href="tel:+15618109890">(561) 810-9890</a>.</p>
@@ -55,7 +55,7 @@
     d.payload = JSON.stringify(Object.assign({ v: 'BMVX1' }, d));
     b.disabled = true; b.textContent = 'Sending…'; e.textContent = '';
     try { await BM.submit('vessel-care-cancel', d); f.style.display = 'none'; document.getElementById('cxOk').style.display = 'block'; }
-    catch (x) { b.disabled = false; b.textContent = 'Cancel my membership'; e.textContent = 'That didn\'t go through. Please try again, or text or call us.'; }
+    catch (x) { b.disabled = false; b.textContent = 'Request my cancellation'; e.textContent = 'That didn\'t go through. Please try again, or text or call us.'; }
   });
 }</script>
 </body></html>
