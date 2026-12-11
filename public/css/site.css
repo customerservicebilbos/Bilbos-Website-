@@ -510,3 +510,4 @@ fieldset.choice legend { margin-bottom: 4px; }
 .ferr { margin: 2px 0 0; color: #B42318; font-weight: 700; font-size: 1rem; }
 .ferr::before { content: "! "; }
 @media (max-width: 600px) { .sum div { flex-direction: column; gap: 2px; } .sum span:last-child { text-align: left; } }
+.info a { overflow-wrap: anywhere; }
