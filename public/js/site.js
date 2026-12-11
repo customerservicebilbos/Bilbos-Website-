@@ -38,7 +38,7 @@ window.BM = (function () {
   function perks(t, term) {
     const out = [];
     if (term === 12 && ANNUAL[t.id]) out.push(ANNUAL[t.id].detailing + '% off eligible detailing', ANNUAL[t.id].ceramic + '% off ceramic coating');
-    else out.push('5% off eligible detailing');   // every other active membership, Platinum included
+    else out.push(term === 1 ? '5% off eligible detailing after 60 days' : '5% off eligible detailing');   // monthly: after 60 paid days; prepaid: right away
     return out;
   }
   const price = (t, ft) => { const per = r2(t.perFt * ft); return { per, monthly: r2(per * t.washesYear / 12) }; };
