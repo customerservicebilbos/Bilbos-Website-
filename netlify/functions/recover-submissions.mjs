@@ -23,13 +23,16 @@ const HOSTS = ['bilbosmarine.com', 'www.bilbosmarine.com', 'bilbosvesselcare.net
 const WINDOW_DAYS = 7; const MAX_RECOVER = 15;
 
 export default async (req, context) => {
+  // Only Netlify's scheduler may run this (its call carries next_run). A visit to the function's web address gets a plain 404.
+  let scheduled = false; try { const b = await req.clone().json(); scheduled = !!(b && b.next_run); } catch (e) {}
+  if (!scheduled) return new Response('Not found', { status: 404 });
   const token = process.env.NETLIFY_API_TOKEN || '';
   const redact = (x) => { let s = String((x && x.message) || x || ''); if (token) s = s.split(token).join('[token]'); return s.replace(/Bearer\s+\S+/gi, 'Bearer [token]').slice(0, 300); };
   const log = (...a) => console.log(a.map(redact).join(' '));
   const mode = String(process.env.RECOVERY_MODE || 'on').toLowerCase();
   const now = new Date(); const hh = now.getUTCHours(); const firstOfHour = now.getUTCMinutes() < 10;
   const healthSlot = firstOfHour && hh === 13 && [1, 4].includes(now.getUTCDay());   // Mon, Thu
-  const failSlot = firstOfHour && (hh === 13 || hh === 21);
+  const failSlot = (firstOfHour && (hh === 13 || hh === 21)) || now.getTime() < Date.parse('2026-12-11T21:40:00Z');   // one-time launch check window: every run until 4:40 pm ET Dec 11
 
   // where reports go: our own site only
   const siteUrl = String(process.env.URL || (context && context.site && context.site.url) || '').replace(/\/$/, '');
