@@ -55,10 +55,10 @@ def head(title, desc, name='index'):
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:site_name" content="Bilbo's Marine">
-<meta name="theme-color" content="#0B2337">
+<meta name="theme-color" content="#EAF6FC">
 <link rel="icon" href="/assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/dmsans.woff" as="font" type="font/woff" crossorigin>
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.css">
 ''' + (f'<script type="application/ld+json">{json.dumps(BIZ)}</script>' if name == 'index' else '') + '''
 </head><body>'''
@@ -66,14 +66,14 @@ def head(title, desc, name='index'):
 def header(active):
     links = ''.join(f'<a href="/{k}"{" aria-current=\"page\"" if k == active else ""}>' + (f'<span class="nl">{l}</span><span class="ns" aria-hidden="true">{sh}</span>' if sh else l) + '</a>' for k, l, sh in NAV)
     return f'''<header class="hdr"><div class="wrap">
-<a class="logo" href="/" aria-label="Bilbo's Marine home"><img src="/assets/mark.png" alt="" width="50" height="50"><img class="wm" src="/assets/wordmark.png" alt="Bilbo's Marine" width="237" height="30"></a>
+<a class="logo" href="/" aria-label="Bilbo's Marine home"><img src="/assets/mark.png" alt="" width="56" height="56"><img class="wm" src="/assets/wordmark.svg" alt="Bilbo's Marine" width="170" height="56"></a>
 <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav>{links}<a class="mm" href="/manage">Manage my service</a><a class="btn btn-navy" href="/vessel-care#join">Join Vessel Care</a></nav>
 </div></header>'''
 
 FOOTER = '''<footer class="ftr"><div class="wrap">
 <div class="cols">
-<div><a class="logo ft-logo" href="/" aria-label="Bilbo's Marine home"><img src="/assets/mark-white.png" alt="" width="52" height="52"><img class="wm" src="/assets/wordmark-white.png" alt="Bilbo's Marine" width="221" height="28"></a><p>Your boat. Always taken care of.<br>Serving boats from Fort Lauderdale to Jupiter.</p></div>
+<div><a class="logo ft-logo" href="/" aria-label="Bilbo's Marine home"><img src="/assets/mark-white.png" alt="" width="60" height="60"><img class="wm" src="/assets/wordmark-white.svg" alt="Bilbo's Marine" width="182" height="60"></a><p>Your boat. Always taken care of.<br>Serving boats from Fort Lauderdale to Jupiter.</p></div>
 <div><h4>What we do</h4><ul><li><a href="/vessel-care">Vessel Care membership</a></li><li><a href="/detailing">Detailing &amp; Ceramic Coating</a></li><li><a href="/bottom-painting">Bottom Painting &amp; Haul-Outs</a></li><li><a href="/manage">Manage my service</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="tel:+15618109890">(561) 810-9890</a></li><li><a href="mailto:customerservice@bilbosmarine.com">customerservice@bilbosmarine.com</a></li><li>555 W Ocean Ave, Unit 5<br>Boynton Beach, FL 33426</li><li><a href="https://www.facebook.com/bilbosboatdetailing" rel="noopener">Facebook</a></li></ul></div>
 </div>
