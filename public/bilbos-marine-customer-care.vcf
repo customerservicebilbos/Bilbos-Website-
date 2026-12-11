@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;Bilbo's Marine Customer Care;;;
+FN:Bilbo's Marine Customer Care
+ORG:Bilbo's Marine
+TEL;TYPE=CELL,TEXT:+17283006612
+TEL;TYPE=WORK,VOICE:+15618109890
+EMAIL;TYPE=WORK:customerservice@bilbosmarine.com
+ADR;TYPE=WORK:;Unit 5;555 W Ocean Ave;Boynton Beach;FL;33426;USA
+URL:https://bilbosmarine.com
+NOTE:Text Customer Care to reschedule a wash, make a special request or ask about your membership.
+END:VCARD
