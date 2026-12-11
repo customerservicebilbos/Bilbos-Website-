@@ -9,6 +9,8 @@ window.BM = (function () {
   ];
   const money = (n) => '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
   const r2 = (x) => Math.round(x * 100) / 100;
+  const ONE_TIME = { classic: 10, premium: 15 };   // one-time washes, $/ft (Dec 2026)
+  const save = (t) => Math.round((1 - t.perFt / ONE_TIME.classic) * 100);   // per wash, against a Classic one-time wash
   const price = (t, ft) => { const per = r2(t.perFt * ft); return { per, monthly: r2(per * t.washesYear / 12) }; };
   /* the first charge, collected before the first wash: the washes left in that calendar month on the plan's cadence,
      never more than one month's fee. The Command Center recalculates it from the date actually reserved. */
@@ -57,5 +59,5 @@ window.BM = (function () {
       }
     }
   });
-  return { TIERS, money, price, firstCharge, esc, source, submit };
+  return { TIERS, ONE_TIME, save, money, price, firstCharge, esc, source, submit };
 })();

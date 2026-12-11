@@ -69,6 +69,9 @@
 .cmp thead th { border-top: 0; font: 800 16px Manrope, sans-serif; color: var(--navy); }
 .cmp tbody th { color: var(--ink-2); font-weight: 600; width: 22%; }
 .cmp td { color: var(--ink); }
+.cmp .g { background: #EEF6FC; } .cmp thead th.g { color: var(--navy); box-shadow: inset 0 3px 0 var(--teal); }
+.cmp thead small { display: block; font: 600 12.5px Inter, sans-serif; color: var(--ink-2); margin-top: 3px; } .cmp thead th.g small { color: var(--teal); }
+.tier .sv { color: var(--teal); } .tier .why { display: block; font-size: 14px; color: var(--ink-2); margin-top: 10px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .done .ok { width: 64px; height: 64px; border-radius: 50%; background: var(--sky); display: grid; place-items: center; margin: 0 auto 18px; }
 </style>
@@ -110,15 +113,17 @@
     <div class="lenbar"><label for="len0" style="font-weight:700">Boat length</label><input id="len0" type="number" inputmode="decimal" min="10" max="120" step="1" placeholder="e.g. 30"><span class="muted">feet</span></div>
     <div class="tiers" id="tiers0"></div>
     <div class="cmp-wrap"><table class="cmp">
-      <thead><tr><th scope="col"><span class="sr">Compare</span></th><th scope="col">Silver</th><th scope="col">Gold</th><th scope="col">Platinum</th></tr></thead>
+      <thead><tr><th scope="col"><span class="sr">Compare</span></th><th scope="col">Silver<small>Essential monthly care</small></th><th scope="col" class="g">Gold<small>Recommended</small></th><th scope="col">Platinum<small>Our highest frequency</small></th></tr></thead>
       <tbody>
-        <tr><th scope="row">How often</th><td>Once a month</td><td>Every 14 days</td><td>4 times a month</td></tr>
-        <tr><th scope="row">Washes a year</th><td>12</td><td>26</td><td>48</td></tr>
-        <tr><th scope="row">Price per foot, per month</th><td>$8</td><td>about $15.17</td><td>$24</td></tr>
-        <tr><th scope="row">A good fit if</th><td>Your boat is covered or used now and then</td><td>Your boat is in the water and used regularly</td><td>You use it often or want it spotless at all times</td></tr>
+        <tr><th scope="row">How often</th><td>Once a month</td><td class="g">Every 14 days</td><td>4 times a month</td></tr>
+        <tr><th scope="row">Washes a year</th><td>12</td><td class="g">26</td><td>48</td></tr>
+        <tr><th scope="row">Price per foot, per wash</th><td>$8</td><td class="g">$7</td><td>$6</td></tr>
+        <tr><th scope="row">Price per foot, per month</th><td>$8</td><td class="g">about $15.17</td><td>$24</td></tr>
+        <tr><th scope="row">Per wash vs a Classic one-time wash ($10/ft)</th><td>Save 20%</td><td class="g"><b>Save 30%</b></td><td>Save 40%</td></tr>
+        <tr><th scope="row">A good fit if</th><td>Your boat is covered or used now and then</td><td class="g">Your boat is in the water and used regularly</td><td>You use it often or want it spotless at all times</td></tr>
         <tr><th scope="row">Every plan includes</th><td colspan="3">Professional maintenance wash at your marina, dock or lift · reminder the day before · text Customer Care to move a date · billed monthly on the 1st · cancel anytime before your next renewal</td></tr>
       </tbody></table></div>
-    <p class="sm muted" style="margin-top:18px">Billed in advance on the 1st of each month. Gold runs every 14 days (26 washes a year), so some months include a third wash at no extra cost. Platinum includes four washes every calendar month. No setup fees.</p>
+    <p class="sm muted" style="margin-top:18px">Prefer a single wash? Classic one-time wash $10/ft, Premium one-time wash $15/ft: <a href="/contact">book one here</a>. Memberships are billed in advance on the 1st of each month. Gold runs every 14 days (26 washes a year), so some months include a third wash at no extra cost. Platinum includes four washes every calendar month. No setup fees.</p>
   </div>
 </section>
 
@@ -203,6 +208,8 @@
     <details><summary>Is there a contract?</summary><p>No. Vessel Care is month to month with no commitment and no cancellation fee. Cancel anytime before your next renewal on the 1st and you won't be billed again. <a href="/cancel">Cancel here</a>, by text or by phone.</p></details>
     <details><summary>What if I need to move a wash?</summary><p>Text Customer Care. We'll offer the next days that fit our crew schedule and confirm the change once it's saved.</p></details>
     <details><summary>How does billing work?</summary><p>Your membership is billed in advance on the 1st of each month through Boatyard, our secure payment provider. If you join mid-month, your first charge covers only the washes left that month, never more than one month's fee, and we show it before you finish. Gold runs every 14 days, so a few months a year include a third wash at no extra charge.</p></details>
+    <details><summary>Which plan should I choose?</summary><p>For most boats that stay in the water and get used regularly, we recommend Gold: a wash every 14 days keeps salt and grime from building up, and it costs less per wash than Silver. Silver suits boats that are covered or used now and then. Platinum is for boats used often or that you want spotless at all times.</p></details>
+    <details><summary>Can I book a single wash instead?</summary><p>Yes. A Classic one-time wash is $10 per foot and a Premium one-time wash is $15 per foot. Members pay $6 to $8 per foot per wash, 20 to 40% less than a Classic one-time wash. <a href="/contact">Request a one-time wash</a>.</p></details>
     <details><summary>Where do you work?</summary><p>From Fort Lauderdale to Jupiter, at marinas, private docks, lifts and dry storage.</p></details>
   </div>
 </section>

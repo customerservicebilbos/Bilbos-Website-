@@ -130,7 +130,7 @@
   const ft = document.getElementById('ft'), out = document.getElementById('calcOut'), go = document.getElementById('calcGo');
   const draw = () => {
     const n = Math.max(0, Math.min(120, parseFloat(ft.value) || 0));
-    out.innerHTML = BM.TIERS.map((t) => { const p = BM.price(t, n); return '<div><span>' + t.name + '</span><b>' + (n ? BM.money(p.monthly) + '<small>/mo</small>' : '–') + '</b><span>' + t.short + '</span></div>'; }).join('');
+    out.innerHTML = BM.TIERS.map((t) => { const p = BM.price(t, n); return '<div' + (t.pop ? ' class="rec"' : '') + '><span>' + t.name + (t.pop ? ' · Recommended' : '') + '</span><b>' + (n ? BM.money(p.monthly) + '<small>/mo</small>' : '–') + '</b><span>' + t.short + '</span></div>'; }).join('');
     go.href = '/vessel-care?ft=' + (n || '') + '#join';
   };
   ft.addEventListener('input', draw); draw();
