@@ -3,10 +3,15 @@
 (function () {
   const f = document.getElementById('est'); if (!f) return;
   BM.place(f);
+  /* the hull / topside / full vessel question belongs to the three detailing packages only, not to Ceramic Coating */
+  const PKGS = ['Clean & Protect', 'Correct & Protect', 'Restore & Protect']; const aq = document.getElementById('areaQ');
+  const syncArea = () => { if (!aq) return; const v = (f.querySelector('input[name=pkg]:checked') || {}).value; const need = PKGS.includes(v); aq.hidden = !need; if (!need) aq.querySelectorAll('input').forEach((x) => { x.checked = false; }); };
+  f.addEventListener('change', syncArea);
   f.addEventListener('change', () => { f.querySelectorAll('.ferr').forEach((x) => x.remove()); f.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid')); f.querySelector('.err').textContent = ''; });
   /* a package chosen on the page (or in a link, ?pkg=Correct%20%26%20Protect) is already selected in the form */
-  const pick = (name) => { const r = [...f.querySelectorAll('input[name=pkg]')].find((x) => x.value === name); if (r) r.checked = true; return !!r; };
+  const pick = (name) => { const r = [...f.querySelectorAll('input[name=pkg]')].find((x) => x.value === name); if (r) { r.checked = true; syncArea(); } return !!r; };
   try { const q = new URLSearchParams(location.search); if (q.get('pkg')) pick(q.get('pkg')); const a = q.get('area'); if (a) { const r = [...f.querySelectorAll('input[name=area]')].find((x) => x.value === a); if (r) r.checked = true; } } catch (x) {}
+  syncArea();
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-pkg]'); if (!b) return; e.preventDefault(); if (pick(b.dataset.pkg)) { const el = f.querySelector('input[name=pkg]:checked'); document.getElementById('estimate').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => el.focus({ preventScroll: true }), 400); } });
   const err = f.querySelector('.err'), btn = f.querySelector('button[type=submit]'); btn.dataset.label = btn.textContent;
   f.addEventListener('submit', async (ev) => {
@@ -19,8 +24,8 @@
     const say = (t, field) => { f.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid')); err.textContent = t; inl(null);
       const el = field && f.querySelector(field); if (el) { el.setAttribute('aria-invalid', 'true'); inl(el, t); el.focus({ preventScroll: true }); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } return false; };
     const len = v('length');
-    if (pkgEl && !pkg) return say('Please choose a package. If you\'re not sure, choose "Not sure yet".', '[name=pkg]');
-    if (pkgEl && !area) return say('Please choose the hull, the topside or the full vessel.', '[name=area]');
+    if (pkgEl && !pkg) return say('Please choose a service. If you\'re not sure, choose "Not sure yet".', '[name=pkg]');
+    if (pkgEl && PKGS.includes(pkg) && !area) return say('Please choose the hull, the topside or the full vessel.', '[name=area]');
     if (!services.length) return say('Please choose at least one service you\'d like us to look at.', '[name=svc]');
     if (!(+len >= 8 && +len <= 150)) return say('Please tell us how long your boat is, in feet.', '[name=length]');
     if (!f.querySelector('[name=kept]:checked')) return say('Please tell us where you keep your boat.', '[name=kept]');
