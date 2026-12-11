@@ -4,9 +4,9 @@ Run: python3 build.py   (writes <page>.html next to this file; Netlify publishes
 import os, re, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PAGES = {
-    'index': ("Bilbo's Marine | Vessel Care & Boat Maintenance, Palm Beach County", "Vessel Care membership washes, detailing, bottom painting and outboard engine service from Fort Lauderdale to Jupiter. Your boat. Always taken care of.", ''),
+    'index': ("Bilbo's Marine | Vessel Care & Boat Maintenance, Palm Beach County", "Vessel Care membership washes, detailing, bottom painting and haul-outs from Fort Lauderdale to Jupiter. Your boat. Always taken care of.", ''),
     'vessel-care': ("Vessel Care Membership | Bilbo's Marine", "Professional recurring maintenance washes for your boat. Choose Silver, Gold or Platinum, see your price by length, and pick your first wash date online.", 'vessel-care'),
-    'services': ("Services | Bilbo's Marine", "Vessel Care, detailing, bottom painting, outboard engine service, fiberglass and paint repair, bottom cleaning, upholstery and haul-outs.", 'services'),
+    'services': ("Services | Bilbo's Marine", "Vessel Care memberships, detailing, bottom painting and haul-outs, plus fiberglass and gelcoat repair, bottom cleaning and upholstery.", 'services'),
     'about': ("Meet Peter Bilbo | Bilbo's Marine", "Bilbo's Marine was founded by Peter Bilbo in Boynton Beach. Customer service, training, attention to detail.", 'about'),
     'contact': ("Contact | Bilbo's Marine", "Call (561) 810-9890 or send a message. Serving boats from Fort Lauderdale to Jupiter.", 'contact'),
     'thanks': ("Thank you | Bilbo's Marine", "We received your message.", ''),
@@ -41,7 +41,7 @@ def header(active):
 FOOTER = '''<footer class="ftr"><div class="wrap">
 <div class="cols">
 <div><img src="/assets/logo-white.png" alt="Bilbo's Marine" width="160" height="40"><p>Your boat. Always taken care of.<br>Serving boats from Fort Lauderdale to Jupiter.</p></div>
-<div><h4>Services</h4><ul><li><a href="/vessel-care">Vessel Care membership</a></li><li><a href="/services#detailing">Detailing</a></li><li><a href="/services#bottom-painting">Bottom painting</a></li><li><a href="/services#engines">Outboard engine service</a></li><li><a href="/services">All services</a></li></ul></div>
+<div><h4>Services</h4><ul><li><a href="/vessel-care">Vessel Care membership</a></li><li><a href="/services#detailing">Detailing</a></li><li><a href="/services#bottom-painting">Bottom painting</a></li><li><a href="/services#haul-out">Haul-outs</a></li><li><a href="/services">All services</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="tel:+15618109890">(561) 810-9890</a></li><li><a href="mailto:customerservice@bilbosmarine.com">customerservice@bilbosmarine.com</a></li><li>555 W Ocean Ave, Unit 5<br>Boynton Beach, FL 33426</li><li><a href="https://www.facebook.com/bilbosboatdetailing" rel="noopener">Facebook</a></li></ul></div>
 </div>
 <div class="legal"><span>&copy; <span data-year>2026</span> Bilbo's Marine</span><span><a href="/terms">Membership terms</a> &nbsp;·&nbsp; <a href="/cancel">Cancel membership</a> &nbsp;·&nbsp; <a href="/privacy">Privacy and text messaging</a></span></div>
