@@ -13,7 +13,7 @@ BIZ = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Bilb
 PAGES = {
     'index': ("Boat Maintenance Membership, Palm Beach & Broward | Bilbo's Marine", "Bilbo's Marine: Vessel Care maintenance memberships, detailing and ceramic coating, and bottom painting and haul-outs from Fort Lauderdale to Jupiter. Your boat. Always taken care of.", ''),
     'vessel-care': ("Vessel Care Boat Wash Membership, South Florida | Bilbo's Marine", "Recurring professional boat washes at your marina, dock or lift from Fort Lauderdale to Jupiter. See your monthly price by length and join online. Month to month.", 'vessel-care'),
-    'detailing': ("Boat Detailing & Ceramic Coating, Palm Beach & Broward | Bilbo's Marine", "Professional boat detailing, polishing, oxidation removal, paint correction, gelcoat restoration and ceramic coating at your marina, dock or lift. Fort Lauderdale to Jupiter.", 'detailing'),
+    'detailing': ("Boat Detailing & Ceramic Coating, Palm Beach & Broward | Bilbo's Marine", "Boat detailing packages from Wash & Wax to Restore & Ceramic Coat, for the hull, topside or full vessel, with Stark Repel Pro ceramic coating. At your marina, dock or lift, Fort Lauderdale to Jupiter.", 'detailing'),
     'bottom-painting': ("Boat Bottom Painting & Haul-Outs, South Florida | Bilbo's Marine", "Antifouling bottom painting, surface preparation, blister repairs and haul-outs with our own trailers and captain service. Fort Lauderdale to Jupiter.", 'bottom-painting'),
     'about': ("Meet Peter Bilbo | Bilbo's Marine", "Bilbo's Marine was founded by Peter Bilbo in Boynton Beach. Vessel Care, detailing and ceramic coating, and bottom painting and haul-outs.", 'about'),
     'contact': ("Contact | Bilbo's Marine", "Call (561) 810-9890 or send a message. Serving boats from Fort Lauderdale to Jupiter.", 'contact'),
@@ -41,6 +41,18 @@ def reviews():
     if work: out += '<div class="gallery">' + ''.join(f'<img src="/assets/photos/{w}" alt="Boat maintained by Bilbo\'s Marine" loading="lazy" decoding="async">' for w in work[:6]) + '</div>'
     if rv: out += '<div class="reviews">' + ''.join(f'<figure><blockquote>{html.escape(r["text"])}</blockquote><figcaption>{html.escape(r["name"])} · <a href="{html.escape(r.get("url", "#"))}" rel="noopener">{html.escape(r.get("source", "Google review"))}</a></figcaption></figure>' for r in rv[:6]) + '</div>'
     return out + '</div></section>'
+def before_after():
+    # real before/after pairs only: assets/photos/ba-<name>-before.jpg and ba-<name>-after.jpg of the same boat. No pairs, no section.
+    if not os.path.isdir(PHOTOS): return ''
+    names = sorted({f[3:].rsplit('-', 1)[0] for f in os.listdir(PHOTOS) if f.startswith('ba-') and f.rsplit('.', 1)[0].endswith('-before')})
+    pairs = []
+    for n in names:
+        b = next((f for f in os.listdir(PHOTOS) if f.startswith(f'ba-{n}-before.')), None); a = next((f for f in os.listdir(PHOTOS) if f.startswith(f'ba-{n}-after.')), None)
+        if b and a: pairs.append((b, a))
+    if not pairs: return ''
+    out = '<section class="band" style="padding-top:0"><div class="wrap"><span class="kicker">Before and after</span><h2>Our work, on real boats.</h2>'
+    for b, a in pairs[:4]: out += f'<div class="ba"><figure><img src="/assets/photos/{b}" alt="Before detailing" loading="lazy" decoding="async"><figcaption>Before</figcaption></figure><figure><img src="/assets/photos/{a}" alt="After detailing" loading="lazy" decoding="async"><figcaption>After</figcaption></figure></div>'
+    return out + '</div></section>'
 def length_ctl(m):
     # {{length:id:name:min:max:help}} → the shared boat-length control (big number, − / +, optional slider). The <input> keeps its id and name.
     iid, name, lo, hi, helptext = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5)
@@ -61,7 +73,7 @@ def fill(body):
     body = re.sub(r'\{\{length:([\w-]+):([\w-]*):(\d+):(\d+):([^}]*)\}\}', length_ctl, body)
     body = re.sub(r'\{\{photo:([\w-]+):has\}\}', lambda m: ' has-photo' if has_photo(m.group(1)) else '', body)
     body = re.sub(r'\{\{photo:([\w-]+):([^}]*)\}\}', lambda m: photo(m.group(1), m.group(2)), body)
-    return body.replace('{{reviews}}', reviews())
+    return body.replace('{{reviews}}', reviews()).replace('{{beforeafter}}', before_after())
 
 def head(title, desc, name='index'):
     url = SITE + ('/' if name == 'index' else '/' + name)

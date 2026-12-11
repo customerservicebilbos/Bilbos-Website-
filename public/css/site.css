@@ -511,3 +511,24 @@ fieldset.choice legend { margin-bottom: 4px; }
 .ferr::before { content: "! "; }
 @media (max-width: 600px) { .sum div { flex-direction: column; gap: 2px; } .sum span:last-child { text-align: left; } }
 .info a { overflow-wrap: anywhere; }
+
+/* ===== Detailing packages ===== */
+.pk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+.pk { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.pk .tag { font: 700 .82rem 'DM Sans', sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--teal-ink); }
+.pk h3 { font-size: 1.35rem; margin: 0; color: var(--navy); } .pk p { margin: 0; color: var(--ink-2); }
+.pk .pk-a { font-size: .95rem; font-weight: 600; color: var(--navy); margin-top: auto; padding-top: 6px; }
+.pk .btn { margin-top: 8px; justify-content: center; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); }
+.pk-cer { border-color: #9FD3E8; background: linear-gradient(180deg, var(--ice), #fff 60%); }
+.pk-note { margin: 22px 0 0; padding: 16px 18px; border-radius: 14px; background: var(--ice); color: var(--navy); font-size: 1rem; }
+.pk-cmp { margin-top: 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.pk-cmp summary { cursor: pointer; padding: 16px 18px; font: 700 1.05rem 'DM Sans', sans-serif; color: var(--navy); min-height: 56px; display: flex; align-items: center; }
+.pk-tw { overflow-x: auto; padding: 0 18px 16px; } .pk-cmp table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: .98rem; }
+.pk-cmp th, .pk-cmp td { text-align: left; padding: 12px 10px; border-top: 1px solid var(--line); vertical-align: top; } .pk-cmp thead th { border-top: 0; color: var(--ink-2); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+.ch span:has(small) { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 2px; }
+.ch span:has(small)::before { grid-row: 1 / span 2; align-self: center; }
+.ch span small { display: block; font-weight: 500; font-size: .9rem; color: var(--ink-2); }
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; } .ba figure { margin: 0; position: relative; } .ba img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
+.ba figcaption { position: absolute; left: 10px; top: 10px; background: rgba(16, 44, 67, .85); color: #fff; font: 700 .8rem 'DM Sans', sans-serif; padding: 4px 10px; border-radius: 999px; }
+@media (max-width: 900px) { .pk-grid { grid-template-columns: 1fr 1fr; } } @media (max-width: 600px) { .pk-grid, .ba { grid-template-columns: 1fr; } }
+.ch span::before, .ck span::before { box-sizing: border-box; }
