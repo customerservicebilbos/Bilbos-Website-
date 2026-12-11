@@ -9,9 +9,12 @@ Static site published by Netlify from `public/`.
 - Vessel Care pricing must match the Command Center (Operations → Vessel Care → Tiers).
 
 ## Submission recovery (netlify/functions/recover-submissions.mjs)
-Runs every 10 minutes on Netlify. Looks at submissions Netlify's spam filter held back in the last 7 days:
-clearly legitimate ones (sent by our page scripts with a matching payload and human timing, or contact
-messages with several independent signs of a real local boat customer) are marked as verified, so Netlify
-emails them as usual. Uncertain ones stay in spam and are listed once in a short report sent through the
-contact form. Spam stays put. Requires the Netlify environment variable NETLIFY_API_TOKEN (Functions scope,
-marked secret). Set RECOVERY_MODE=report to log decisions without changing anything.
+Runs every 10 minutes on Netlify and screens submissions Netlify's spam filter held back (last 7 days).
+Those that pass screening are marked as verified, so Netlify emails them and the Command Center processes them
+with its normal customer verification. Uncertain ones stay in spam and are listed once in a short report sent
+through the contact form. The hidden payload and timing are spam-screening signals, not proof of identity.
+Health: a "working" report every Monday and Thursday, a "failing" report twice a day while it can't work
+(e.g. expired or revoked token). The Command Center alerts if reports stop for 5 days.
+Scope: this site and its six approved forms only; four Netlify API calls only (read site, list forms, list
+submissions, mark verified). Requires the Netlify environment variable NETLIFY_API_TOKEN (Functions scope,
+secret). The token is never in this repository, the website, logs or reports. RECOVERY_MODE=report = dry run.

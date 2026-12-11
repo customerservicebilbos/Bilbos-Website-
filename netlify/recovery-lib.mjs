@@ -1,5 +1,6 @@
 // Website submission recovery: decides what to do with a submission Netlify's spam filter held back.
-//   recover : clearly sent by a person through our own pages -> mark as verified, Netlify emails it as usual
+//   recover : passes spam screening -> mark as verified, Netlify emails it as usual; the Command Center then applies
+//             its normal customer verification (the payload and timing are screening signals, not identity)
 //   review  : can't vouch for it either way -> left in spam, listed once in a short report to Bryce
 //   spam    : spam -> left where it is
 // Complete fields and a valid phone number alone never make a submission "recover".
@@ -63,7 +64,7 @@ export async function classify(sub, ctx) {
     if (p.v !== 'BMVP1' && p.contact_on_file !== 'yes' && !(phoneOk(ph) || (p.v === 'BMVX1' && emailOk(em)))) doubts.push('phone number isn\'t a working US number');
     if (em && !emailOk(em)) doubts.push('email address isn\'t valid');
     if (doubts.length) return { decision: spec.quiet ? 'spam' : 'review', why: doubts };
-    return { decision: 'recover', why: ['sent through our page script; payload matches the form; human timing'] };
+    return { decision: 'recover', why: ['passed spam screening: page payload matches the form, human timing (screening only, not identity)'] };
   }
 
   // Ordinary contact messages: several independent signs of a real local customer are needed
