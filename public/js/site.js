@@ -43,6 +43,19 @@ window.BM = (function () {
     const b = document.querySelector('.menu-btn'), n = document.querySelector('.hdr nav');
     if (b && n) b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
     document.querySelectorAll('[data-year]').forEach((x) => { x.textContent = new Date().getFullYear(); });
+    /* mobile enrollment button: out of the way wherever a form or the footer is on screen */
+    const m = document.getElementById('mcta');
+    if (m) {
+      const p = location.pathname.replace(/\.html$/, '');
+      if (/^\/(cancel|manage|thanks|terms|privacy)$/.test(p) || (() => { try { return sessionStorage.getItem('bm-enrolled'); } catch (e) { return null; } })()) m.remove();
+      else {
+        if (/vessel-care$/.test(p)) { m.textContent = 'Choose my membership'; m.href = '#join'; }
+        const hide = new Set(); const upd = () => m.classList.toggle('off', hide.size > 0 || scrollY < 200);
+        try { const io = new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? hide.add(e.target) : hide.delete(e.target)); upd(); });
+          document.querySelectorAll('#join, #estimate, footer, .hero .calc').forEach((x) => io.observe(x)); } catch (e) {}
+        addEventListener('scroll', upd, { passive: true }); upd();
+      }
+    }
   });
   return { TIERS, money, price, firstCharge, esc, source, submit };
 })();

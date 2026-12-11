@@ -15,7 +15,7 @@
 <nav><a href="/vessel-care">Vessel Care</a><a href="/detailing" aria-current="page">Detailing & Ceramic</a><a href="/bottom-painting">Bottom Painting</a><a href="/about">About</a><a href="/contact">Contact</a><a class="call" href="tel:+15618109890">(561) 810-9890</a><a class="btn btn-navy" href="/vessel-care#join">Join Vessel Care</a></nav>
 </div></header><main><section class="dv-hero"><div class="wrap">
   <div><span class="kicker">Detailing & Ceramic Coating</span><h1>Showroom finish. <span>Lasting protection.</span></h1><p class="lead">Professional detailing, polishing and surface correction that bring back the gloss, and ceramic coatings that keep it. Done at your marina, dock or lift.</p>
-  <div class="cta-row"><a class="btn btn-sky" href="#estimate">Request an estimate</a><a class="btn btn-ghost" href="tel:+15618109890">(561) 810-9890</a></div></div>
+  <div class="cta-row"><a class="btn btn-sky" href="#estimate">Get my detailing estimate</a><a class="btn btn-ghost" href="tel:+15618109890">(561) 810-9890</a></div></div>
   <div class="dv-glance"><h3>At a glance</h3><ul class="checks"><li>Detailing at your marina, dock or lift</li><li>Oxidation removal and paint correction</li><li>Gelcoat restoration</li><li>Professional ceramic coatings</li><li>Written estimate before any work</li></ul></div>
 </div></section>
 <section class="band"><div class="wrap"><span class="kicker">What we do</span><h2>Everything it takes to make your boat shine again.</h2><p class="lead">Every boat gets an honest assessment first, then the right level of work for its condition, its finish and how you use it.</p><div class="dv-cards"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><h3>Full detailing</h3><p>A complete inside-and-out detail: hull, deck, nonskid, vinyl, glass, stainless and canvas, cleaned and protected.</p></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><h3>Polishing & waxing</h3><p>Machine polishing and a quality wax to restore depth and gloss and protect the finish from Florida sun.</p></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><h3>Oxidation removal</h3><p>Chalky, faded gelcoat brought back with careful compounding matched to its condition.</p></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20L16 8M14 6l4 4"/><path d="M19 3v2M21 4h-2M8 3v2M9 4H7M20 13v2M21 14h-2"/></svg><h3>Surface correction</h3><p>Multi-stage correction that removes swirls, haze and light scratches for a true, deep finish.</p></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><h3>Restoration</h3><p>Neglected or heavily weathered boats brought back step by step, with a clear plan and written price.</p></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/></svg><h3>Ceramic coating</h3><p>A professional-grade ceramic layer that repels water, salt and grime, resists UV and makes every wash easier.</p></div></div></div></section>
@@ -28,24 +28,21 @@
   <form id="est" name="detailing-estimate" data-division="detailing" novalidate>
     <fieldset><legend>What can we help with?</legend><div class="chips"><label><input type="checkbox" name="svc" value="Full detail"><span>Full detail</span></label><label><input type="checkbox" name="svc" value="Polish & wax"><span>Polish & wax</span></label><label><input type="checkbox" name="svc" value="Oxidation removal"><span>Oxidation removal</span></label><label><input type="checkbox" name="svc" value="Paint & gelcoat correction"><span>Paint & gelcoat correction</span></label><label><input type="checkbox" name="svc" value="Gelcoat restoration"><span>Gelcoat restoration</span></label><label><input type="checkbox" name="svc" value="Ceramic coating"><span>Ceramic coating</span></label><label><input type="checkbox" name="svc" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
     <fieldset><legend>Your boat</legend><div class="form-grid">
-      <label class="f">Length <small>(feet)</small><input name="length" type="number" inputmode="decimal" min="8" max="150" placeholder="e.g. 30"></label>
+      <label class="f">Length <small>(feet)</small><input name="length" type="number" inputmode="decimal" min="8" max="150" placeholder="e.g. 30" required></label>
       <label class="f">Make and model<input name="boat_make" placeholder="e.g. Grady-White 307" maxlength="60"></label>
-      <label class="f">Where is it kept?<select name="kept"><option value="">Choose</option><option>Marina</option><option>Private dock</option><option>Boat lift</option><option>Dry storage</option><option>Trailer</option></select></label>
-      <label class="f">Marina or city<input name="city" placeholder="e.g. Boynton Harbor Marina" maxlength="60"></label>
-      <label class="f full">Current condition<select name="condition"><option value="">Choose</option><option>Good, just needs a refresh</option><option>Some fading or oxidation</option><option>Heavy oxidation or chalky</option><option>Not sure</option></select></label>
+      <label class="f">Marina or city <small>(where the boat is)</small><input name="city" placeholder="e.g. Boynton Harbor Marina" maxlength="60"></label>
+      <label class="f">Current condition<select name="condition"><option value="">Choose</option><option>Good, just needs a refresh</option><option>Some fading or oxidation</option><option>Heavy oxidation or chalky</option><option>Not sure</option></select></label>
     </div></fieldset>
     <fieldset><legend>Your details</legend><div class="form-grid">
       <label class="f">First name<input name="first_name" autocomplete="given-name" required maxlength="40"></label>
       <label class="f">Last name<input name="last_name" autocomplete="family-name" maxlength="40"></label>
-      <label class="f">Mobile phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-      <label class="f">Email <small>(for your written estimate)</small><input name="email" type="email" autocomplete="email"></label>
-      <label class="f">When are you hoping to get it done?<select name="timing"><option value="">Choose</option><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>Just planning ahead</option></select></label>
-      <label class="f">Best way to reach you<select name="contact_pref"><option>Call</option><option>Text</option><option>Email</option></select></label>
-      <label class="f full">Anything else we should know? <small>(optional)</small><textarea name="notes" rows="3" maxlength="1000"></textarea></label>
+      <label class="f">Mobile phone<input name="phone" type="tel" autocomplete="tel-national" inputmode="tel" required placeholder="(561) 555-0123"></label>
+      <label class="f">Email <small>(optional, for your written estimate)</small><input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></label>
+      <label class="f full">Anything else we should know? <small>(optional: what you'd like done, photos you can send later)</small><textarea name="notes" rows="3" maxlength="1000"></textarea></label>
     </div></fieldset>
     <input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="err" role="alert"></div>
-    <div class="cta-row" style="margin:0;align-items:center"><button class="btn btn-navy" type="submit">Request my estimate</button><span class="muted sm">No cost, no obligation. We'll reply within one business day.</span></div>
+    <div class="cta-row" style="margin:0;align-items:center"><button class="btn btn-navy" type="submit">Get my detailing estimate</button><span class="muted sm">No cost, no obligation. We'll reply within one business day.</span></div>
   </form>
   <div class="done"><h3>Thank you, we've got it.</h3><p class="muted">A member of our team will contact you shortly to go over the details and prepare your written estimate. Need us sooner? Call <a href="tel:+15618109890">(561) 810-9890</a>.</p></div>
 </div>
@@ -54,9 +51,10 @@
 </main><footer class="ftr"><div class="wrap">
 <div class="cols">
 <div><a class="logo ft-logo" href="/" aria-label="Bilbo's Marine home"><img src="/assets/mark-white.png" alt="" width="52" height="52"><img class="wm" src="/assets/wordmark-white.png" alt="Bilbo's Marine" width="221" height="28"></a><p>Your boat. Always taken care of.<br>Serving boats from Fort Lauderdale to Jupiter.</p></div>
-<div><h4>What we do</h4><ul><li><a href="/vessel-care">Vessel Care membership</a></li><li><a href="/detailing">Detailing &amp; Ceramic Coating</a></li><li><a href="/bottom-painting">Bottom Painting &amp; Haul-Outs</a></li><li><a href="/vessel-care#join">Join Vessel Care</a></li></ul></div>
+<div><h4>What we do</h4><ul><li><a href="/vessel-care">Vessel Care membership</a></li><li><a href="/detailing">Detailing &amp; Ceramic Coating</a></li><li><a href="/bottom-painting">Bottom Painting &amp; Haul-Outs</a></li><li><a href="/manage">Manage my service</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="tel:+15618109890">(561) 810-9890</a></li><li><a href="mailto:customerservice@bilbosmarine.com">customerservice@bilbosmarine.com</a></li><li>555 W Ocean Ave, Unit 5<br>Boynton Beach, FL 33426</li><li><a href="https://www.facebook.com/bilbosboatdetailing" rel="noopener">Facebook</a></li></ul></div>
 </div>
 <div class="legal"><span>&copy; <span data-year>2026</span> Bilbo's Marine</span><span><a href="/terms">Membership terms</a> &nbsp;·&nbsp; <a href="/cancel">Cancel membership</a> &nbsp;·&nbsp; <a href="/privacy">Privacy and text messaging</a></span></div>
-</div></footer><script src="/js/site.js"></script>
+</div></footer>
+<a class="m-cta" href="/vessel-care#pricing" id="mcta">See my monthly pricing</a><script src="/js/site.js"></script>
 <script src="/js/estimate.js"></script></body></html>

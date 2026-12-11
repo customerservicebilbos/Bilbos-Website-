@@ -1,4 +1,4 @@
-/* Vessel Care enrollment: six short steps, then one Netlify Forms submission that the Command Center reads from
+/* Vessel Care enrollment: three stages (membership, boat, first wash and enrollment), then one Netlify Forms submission that the Command Center reads from
    the business inbox (it books the first wash with the real scheduling rules and confirms by text or email).
    Personalized invitations: /vessel-care?i=<code> from the Sales Desk. The code carries only a first name, boat name,
    length, recommended plan and an invitation id; the contact details stay in the Command Center. */
@@ -8,7 +8,7 @@
   const form = $('#wiz'); if (!form) throw new Error('no form');
   const TERMS_VERSION = 'VC-TERMS-2026-12B';
   const SMS_TEXT = "Yes, text me about my Vessel Care service: scheduling, reminders and service updates from Bilbo's Marine Customer Care. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.";
-  const st = { step: 1, tier: null, kept: null, dates: [], invite: null, editContact: false, startedAt: new Date().toISOString(), progressSent: false };
+  const st = { step: 1, tier: null, kept: null, dates: [], invite: null, editContact: false, startedAt: new Date().toISOString(), reached: 0 };
 
   /* invitation */
   try {
@@ -36,12 +36,14 @@
       '<h3>' + t.name + '</h3><span class="freq">' + t.freq + '</span>' +
       '<span class="price">' + (ft ? BM.money(p.monthly) : '$' + (Math.round(t.monthFt * 100) / 100)) + ' <small>' + (ft ? '/month' : 'per ft / month') + '</small></span>' +
       '<span class="per">' + (ft ? t.washesYear / 12 > 1 ? 'Works out to ' + BM.money(p.per) + ' per wash' : 'Includes one maintenance wash' : 'Enter your length to see your monthly price') + '</span>' +
-      (opts.button ? '' : '<ul><li>' + t.short + ' professional maintenance wash</li><li>Billed monthly on the 1st</li><li>Reminder the day before; text us to move a date</li><li>Cancel anytime before your next renewal</li></ul>') +
-      (opts.button ? '</button>' : '</div>');
+      (opts.button ? '' : '<ul><li>' + t.short + ' professional maintenance wash</li><li>Billed monthly on the 1st</li><li>Reminder the day before; text us to move a date</li><li>Cancel anytime before your next renewal</li></ul><a class="btn btn-navy choose-btn" href="#join" data-choose="' + t.id + '">Choose ' + t.name + '</a>') +
+      (opts.button ? '<span class="choose">' + (st.tier === t.id ? 'Selected' : 'Choose ' + t.name) + '</span></button>' : '</div>');
   };
   const len0 = $('#len0');
   const drawTop = () => { const ft = parseFloat(len0.value) || 0; $('#tiers0').innerHTML = BM.TIERS.map((t) => tierCard(t, ft)).join(''); };
-  len0.addEventListener('input', () => { drawTop(); if (+len0.value) $('#len').value = len0.value; });
+  len0.addEventListener('input', () => { drawTop(); if (+len0.value) { $('#len').value = len0.value; drawPick(); } });
+  $('#tiers0').addEventListener('click', (e) => { const b = e.target.closest('[data-choose]'); if (!b) return; st.tier = b.dataset.choose; drawPick(); show(1, true); });
+  $('#len').addEventListener('input', () => { drawPick(); if (+$('#len').value) { len0.value = $('#len').value; drawTop(); } });
   if (!len0.value && $('#len').value) len0.value = $('#len').value;
   drawTop();
 
@@ -49,9 +51,9 @@
   const names = $$('.step').map((s) => s.dataset.name);
   function show(n, quiet) {
     st.step = n; $$('.step').forEach((s) => s.classList.toggle('on', +s.dataset.step === n));
-    $$('#prog i').forEach((b, i) => b.classList.toggle('on', i < Math.min(n, 6)));
-    $('#stepName').textContent = names[n - 1]; $('#stepNum').textContent = n <= 6 ? 'Step ' + n + ' of 6' : 'Complete';
-    if (n === 2) drawPick(); if (n === 3) drawContact(); if (n === 5) drawDates(); if (n === 6) drawSum();
+    $$('#prog i').forEach((b, i) => b.classList.toggle('on', i < Math.min(n, 3)));
+    $('#stepName').textContent = names[n - 1]; $('#stepNum').textContent = n <= 3 ? 'Step ' + n + ' of 3' : 'Complete';
+    if (n === 1) drawPick(); if (n === 2) drawContact(); if (n === 3) { drawDates(); drawSum(); }
     if (quiet) return;
     const top = form.getBoundingClientRect().top + scrollY - 84; if (Math.abs(scrollY - top) > 200) scrollTo({ top, behavior: 'smooth' });
     const f = $('.step.on input:not([type=checkbox]):not(.hp), .step.on button.tier', form); if (f && n > 1) setTimeout(() => f.focus({ preventScroll: true }), 250);
@@ -62,10 +64,10 @@
   const digits = (s) => String(s || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
 
   function drawPick() {
-    $('#planSub').textContent = 'Monthly prices for your ' + ft() + ' ft boat. Billed on the 1st; cancel anytime before your next renewal.';
+    $('#planSub').textContent = ft() ? 'Monthly prices for your ' + ft() + ' ft boat. Billed on the 1st; cancel anytime.' : 'Enter your length to see your exact monthly price.';
     $('#pick').innerHTML = BM.TIERS.map((t) => tierCard(t, ft(), { button: true })).join('');
   }
-  $('#pick').addEventListener('click', (e) => { const b = e.target.closest('[data-tier]'); if (!b) return; st.tier = b.dataset.tier; $$('#pick [data-tier]').forEach((x) => x.setAttribute('aria-pressed', x === b)); err(''); });
+  $('#pick').addEventListener('click', (e) => { const b = e.target.closest('[data-tier]'); if (!b) return; st.tier = b.dataset.tier; drawPick(); err(''); track('plan'); });
   function drawContact() {
     const known = st.invite && st.invite.contact && !st.editContact;
     $('#onfile').hidden = !known; $('#contactFields').hidden = known;
@@ -74,10 +76,14 @@
   $('#kept').addEventListener('click', (e) => { const b = e.target.closest('.opt'); if (!b) return; st.kept = b.dataset.v; $$('#kept .opt').forEach((x) => x.setAttribute('aria-pressed', x === b)); err(''); });
 
   /* first-wash dates: weekdays from two business days out, three weeks ahead; Operations confirms against real capacity */
+  function holiday(d) {   // New Year's, Memorial Day, July 4, Labor Day, Thanksgiving, Christmas Eve and Day
+    const m = d.getMonth() + 1, day = d.getDate(), w = d.getDay(), nth = Math.ceil(day / 7), last = day + 7 > new Date(d.getFullYear(), m, 0).getDate();
+    return (m === 1 && day === 1) || (m === 7 && day === 4) || (m === 12 && (day === 24 || day === 25)) || (m === 5 && w === 1 && last) || (m === 9 && w === 1 && nth === 1) || (m === 11 && w === 4 && nth === 4);
+  }
   function choices() {
     const out = []; const d = new Date(); d.setHours(12, 0, 0, 0); let skip = 2;
     while (skip > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) skip--; }
-    while (out.length < 15) { if (d.getDay() % 6) out.push(new Date(d)); d.setDate(d.getDate() + 1); }
+    while (out.length < 12) { if (d.getDay() % 6 && !holiday(d)) out.push(new Date(d)); d.setDate(d.getDate() + 1); }
     return out;
   }
   const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -88,31 +94,31 @@
   $('#dates').addEventListener('click', (e) => {
     const b = e.target.closest('[data-d]'); if (!b) return; const k = b.dataset.d; const i = st.dates.indexOf(k);
     if (i >= 0) st.dates.splice(i, 1); else if (st.dates.length < 3) st.dates.push(k); else return err('Pick up to three days. Tap one to remove it.');
-    err(''); drawDates();
+    err(''); drawDates(); drawSum(); progress(3);
   });
+  form.flexible.addEventListener('change', drawSum);
 
   function contact() {
     const known = st.invite && st.invite.contact && !st.editContact;
     return { first: form.first_name.value.trim(), last: form.last_name.value.trim(), phone: form.phone.value.trim(), email: form.email.value.trim(), known };
   }
   function drawSum() {
-    const t = tierObj(), p = BM.price(t, ft()), c = contact();
+    const t = tierObj(); if (!t) return; const p = BM.price(t, ft()), c = contact();
     const row = (a, b, cls) => '<div' + (cls ? ' class="' + cls + '"' : '') + '><span>' + a + '</span><span>' + BM.esc(b) + '</span></div>';
     $('#sum').innerHTML = row('Membership', t.name + ' · ' + t.freq) + row('Boat', [form.boat_name.value, form.boat_make.value].filter(Boolean).join(', ') + (form.boat_name.value || form.boat_make.value ? ' · ' : '') + ft() + ' ft') +
-      row('Contact', c.known ? 'On file' + (c.first ? ' for ' + c.first : '') : [c.first + ' ' + c.last, c.phone, c.email].join(' · ')) +
+      row('Contact', c.known ? 'On file' + (c.first ? ' for ' + c.first : '') : [c.first + ' ' + c.last, digits(c.phone).replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3'), c.email].join(' · ')) +
       row('Location', [st.kept, form.address.value, form.city.value, form.slip.value && 'Slip ' + form.slip.value].filter(Boolean).join(', ')) +
-      row('First wash, preferred', st.dates.map(nice).join(', ') + (form.flexible.checked ? ' (flexible)' : '')) +
-      row('Per-wash equivalent', BM.money(p.per)) + row('Membership', BM.money(p.monthly) + ' / month', 'tot');
+      row('First wash, preferred', (st.dates.map(nice).join(', ') || 'Choose above') + (form.flexible.checked ? ' (flexible)' : '')) +
+      row('Membership', BM.money(p.monthly) + ' / month', 'tot');
     const fc = BM.firstCharge(t, ft(), st.dates.slice().sort()[0]);
-    $('#firstCharge').innerHTML = '<b>Payment.</b> Nothing is charged today. Your first wash is reserved, then confirmed once your first payment is made through Boatyard, our secure payment provider (we\'ll send you the request). ' +
+    $('#firstCharge').innerHTML = '<b>What happens next.</b> Nothing is charged today. We reserve your first wash and send you a secure request from Boatyard, our payment provider, to add your payment method. Your first wash is confirmed once your first payment is made. ' +
       (fc ? 'If your first wash is ' + nice(st.dates.slice().sort()[0]) + ', your first charge is <b>' + BM.money(fc.amount) + '</b>' + (fc.washes > 1 ? ' for the ' + fc.washes + ' washes left in ' + fc.month : ' for that wash') + ' (we confirm the exact amount with your reserved date). ' : 'Your first charge covers the washes left in the month of your first wash, never more than one month\'s fee. ') +
       'After that, ' + BM.money(p.monthly) + ' is billed in advance on the 1st of each month until you cancel.';
   }
 
   function validate(n) {
-    if (n === 1) { const v = ft(); if (!(v >= 10 && v <= 120)) return err('Enter your boat length in feet (10 to 120).'); }
-    if (n === 2 && !st.tier) return err('Choose Silver, Gold or Platinum.');
-    if (n === 3) {
+    if (n === 1) { const v = ft(); if (!(v >= 10 && v <= 120)) return err('Enter your boat length in feet (10 to 120).'); if (!st.tier) return err('Choose Silver, Gold or Platinum.'); }
+    if (n === 2) {
       const c = contact();
       if (!c.known) {
         if (!c.first || !c.last) return err('Please add your first and last name.');
@@ -120,10 +126,10 @@
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.email)) return err('Please enter a valid email address.');
       }
     }
-    if (n === 4) { if (!st.kept) return err('Tell us where the boat is kept.'); if (form.address.value.trim().length < 3) return err('Add the marina name or street address.'); }
-    if (n === 5 && !st.dates.length && !form.flexible.checked) return err('Pick at least one day, or tick "I\'m flexible".');
-    if (n === 6 && !form.terms.checked) return err('Please accept the membership terms to continue.');
-    if (n === 6 && !form.billing_auth.checked) return err('Please authorize the monthly membership billing to continue.');
+    if (n === 2) { if (!st.kept) return err('Tell us where the boat is kept.'); if (form.address.value.trim().length < 3) return err('Add the marina name or street address.'); }
+    if (n === 3 && !st.dates.length && !form.flexible.checked) return err('Pick at least one day, or tick "I\'m flexible".');
+    if (n === 3 && !form.terms.checked) return err('Please accept the membership terms to continue.');
+    if (n === 3 && !form.billing_auth.checked) return err('Please authorize the monthly membership billing to continue.');
     return err('');
   }
 
@@ -141,21 +147,26 @@
     f.payload = JSON.stringify(Object.assign({ v: 'BMVC1', started_at: st.startedAt, landing: s.landing || '' }, f));
     return f;
   }
-  async function progress() {   // once contact details are in, so an unfinished enrollment can be followed up
-    if (st.progressSent) return; st.progressSent = true;
+  /* where an unfinished enrollment stopped: sent once contact details are in (stage 2 done) and again once they start choosing a first wash,
+     so the Command Center can follow up personally and show where people leave. Nothing is sent before they give contact details. */
+  function track(what) { try { const k = 'bm-ev-' + what; if (!sessionStorage.getItem(k)) sessionStorage.setItem(k, Date.now()); } catch (e) {} }
+  async function progress(step) {
+    if (st.reached >= step) return; st.reached = step;
     const c = contact(); const t = tierObj(); const s = BM.source();
-    const f = { invite: st.invite ? st.invite.id : '', step: 'contact', tier: t ? t.name : '', length: String(ft()), first_name: c.known ? (st.invite.first || '') : c.first, phone: c.known ? '' : digits(c.phone), email: c.known ? '' : c.email, source: st.invite ? 'invitation' : (s.utm_source || 'website'), started_at: st.startedAt };
-    f.payload = JSON.stringify(Object.assign({ v: 'BMVP1' }, f));
-    try { await BM.submit('vessel-care-progress', f); } catch (e) { st.progressSent = false; }
+    const f = { invite: st.invite ? st.invite.id : '', step: step === 2 ? 'boat' : 'summary', submitted_at: new Date().toISOString(), tier: t ? t.name : '', length: String(ft()), first_name: c.known ? (st.invite.first || '') : c.first, phone: c.known ? '' : digits(c.phone), email: c.known ? '' : c.email, source: st.invite ? 'invitation' : (s.utm_source || 'website'), started_at: st.startedAt };
+    f.payload = JSON.stringify(Object.assign({ v: 'BMVP1', pricing_viewed: !!sessionStorage.getItem('bm-ev-pricing'), plan_selected: !!sessionStorage.getItem('bm-ev-plan') }, f));
+    try { await BM.submit('vessel-care-progress', f); } catch (e) { st.reached = step - 1; }
   }
+  /* pricing viewed: noted in this browser only, and reported only with an enrollment */
+  try { new IntersectionObserver((es, o) => { if (es.some((x) => x.isIntersecting)) { track('pricing'); o.disconnect(); } }).observe($('#tiers0')); } catch (e) {}
 
   form.addEventListener('click', (e) => {
-    if (e.target.closest('[data-next]')) { if (!validate(st.step)) return; if (st.step === 3) progress(); show(st.step + 1); }
+    if (e.target.closest('[data-next]')) { if (!validate(st.step)) return; if (st.step === 2) progress(2); show(st.step + 1); }
     if (e.target.closest('[data-back]')) show(st.step - 1);
   });
-  form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && st.step < 6) { e.preventDefault(); const b = $('.step.on [data-next]'); if (b) b.click(); } });
+  form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && st.step < 3) { e.preventDefault(); const b = $('.step.on [data-next]'); if (b) b.click(); } });
   form.addEventListener('submit', async (e) => {
-    e.preventDefault(); if (!validate(6)) return; if (form['bot-field'].value) return;
+    e.preventDefault(); if (!validate(3)) return; if (form['bot-field'].value) return;
     const b = $('#send'); b.disabled = true; b.textContent = 'Sending…';
     const f = fields();
     try {
@@ -163,8 +174,9 @@
       const txt = f.sms_consent === 'yes' ? 'by text' : 'by email';
       $('#doneText').textContent = 'Your ' + f.tier + ' membership is reserved. We\'re holding your first wash on the crew schedule now and will send the details ' + txt + ' in a few minutes, along with a secure request from Boatyard to set up your payment. Your first wash is confirmed as soon as that\'s complete.';
       try { sessionStorage.setItem('bm-enrolled', f.submitted_at); } catch (x) {}
-      show(7);
-    } catch (x) { b.disabled = false; b.textContent = 'Complete enrollment'; err('We couldn\'t send that just now. Please try again, or call (561) 810-9890.'); }
+      show(4);
+    } catch (x) { b.disabled = false; b.textContent = 'Complete my enrollment'; err('We couldn\'t send that just now. Please try again, or call (561) 810-9890.'); }
   });
-  if (st.invite && st.invite.len) show(2, true);   // an invitation already knows the boat: start at the plan
+  drawPick();
+  if (st.invite && st.invite.len && st.invite.tier) show(2, true);   // an invitation already knows the boat and plan: start at stage 2
 }

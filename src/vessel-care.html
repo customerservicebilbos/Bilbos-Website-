@@ -23,7 +23,7 @@
 .wiz { background: #fff; border-radius: 22px; box-shadow: var(--shadow); max-width: 820px; margin: 0 auto; overflow: hidden; }
 .wiz-top { background: var(--navy); color: #fff; padding: 22px clamp(18px, 4vw, 34px); }
 .wiz-top h2 { color: #fff; font-size: clamp(24px, 3vw, 30px); margin: 0 0 14px; }
-.prog { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.prog { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .prog i { height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .18); }
 .prog i.on { background: var(--sky); }
 .prog-l { display: flex; justify-content: space-between; font-size: 13px; color: #9FB6CC; margin-top: 8px; }
@@ -42,7 +42,7 @@
 .opts { display: flex; flex-wrap: wrap; gap: 10px; }
 .opt { min-height: 46px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #C9D6E2; background: #fff; font: 600 15px Inter, sans-serif; cursor: pointer; color: var(--ink); }
 .opt[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: #fff; }
-.dates { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.dates { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
 .date { position: relative; border: 1.5px solid #C9D6E2; border-radius: 12px; background: #fff; padding: 10px 8px; text-align: center; cursor: pointer; font: inherit; color: var(--ink); min-height: 64px; }
 .date b { display: block; font: 800 17px/1.2 Manrope, sans-serif; }
 .date span { font-size: 13px; color: var(--ink-2); }
@@ -59,6 +59,17 @@
 .agree input { width: 22px; height: 22px; min-height: 0; margin-top: 2px; flex: none; accent-color: var(--navy); }
 .note { background: #FFF8EB; border: 1px solid #F5D9A8; border-radius: 12px; padding: 12px 14px; font-size: 14.5px; color: #6B4A12; }
 .done { text-align: center; padding: clamp(30px, 6vw, 56px) clamp(20px, 4vw, 40px); }
+.lenrow { display: flex; gap: 18px; align-items: flex-end; flex-wrap: wrap; margin: 6px 0 20px; }
+.lbl { font-weight: 600; font-size: 14.5px; margin: 18px 0 8px; }
+.tier .choose-btn { margin-top: 18px; width: 100%; justify-content: center; }
+.tier .choose { display: block; margin-top: 14px; font-weight: 700; color: var(--navy); }
+.cmp-wrap { overflow-x: auto; margin-top: 26px; background: #fff; border: 1px solid var(--line); border-radius: var(--r); }
+.cmp { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 620px; }
+.cmp th, .cmp td { padding: 13px 16px; text-align: left; border-top: 1px solid var(--line); vertical-align: top; }
+.cmp thead th { border-top: 0; font: 800 16px Manrope, sans-serif; color: var(--navy); }
+.cmp tbody th { color: var(--ink-2); font-weight: 600; width: 22%; }
+.cmp td { color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .done .ok { width: 64px; height: 64px; border-radius: 50%; background: var(--sky); display: grid; place-items: center; margin: 0 auto 18px; }
 </style>
 
@@ -69,7 +80,7 @@
       <span class="kicker">Vessel Care membership</span>
       <h1>Your boat. <span>Always taken care of.</span></h1>
       <p class="lead">Professional, recurring maintenance washes at your marina, dock or lift. The same crew standard every visit, on a schedule we manage for you.</p>
-      <div class="cta-row"><a class="btn btn-sky" href="#join">Join Vessel Care</a><a class="btn btn-ghost" href="#pricing">See your price</a></div>
+      <div class="cta-row"><a class="btn btn-sky" href="#pricing">See my monthly pricing</a><a class="btn btn-ghost" href="#join">Choose my membership</a></div>
     </div>
     <ul class="checks">
       <li>One simple monthly price, set by your boat's length</li>
@@ -98,6 +109,15 @@
     <h2>One monthly price, by your boat's length.</h2>
     <div class="lenbar"><label for="len0" style="font-weight:700">Boat length</label><input id="len0" type="number" inputmode="decimal" min="10" max="120" step="1" placeholder="e.g. 30"><span class="muted">feet</span></div>
     <div class="tiers" id="tiers0"></div>
+    <div class="cmp-wrap"><table class="cmp">
+      <thead><tr><th scope="col"><span class="sr">Compare</span></th><th scope="col">Silver</th><th scope="col">Gold</th><th scope="col">Platinum</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">How often</th><td>Once a month</td><td>Every 14 days</td><td>4 times a month</td></tr>
+        <tr><th scope="row">Washes a year</th><td>12</td><td>26</td><td>48</td></tr>
+        <tr><th scope="row">Price per foot, per month</th><td>$8</td><td>about $15.17</td><td>$24</td></tr>
+        <tr><th scope="row">A good fit if</th><td>Your boat is covered or used now and then</td><td>Your boat is in the water and used regularly</td><td>You use it often or want it spotless at all times</td></tr>
+        <tr><th scope="row">Every plan includes</th><td colspan="3">Professional maintenance wash at your marina, dock or lift · reminder the day before · text Customer Care to move a date · billed monthly on the 1st · cancel anytime before your next renewal</td></tr>
+      </tbody></table></div>
     <p class="sm muted" style="margin-top:18px">Billed in advance on the 1st of each month. Gold runs every 14 days (26 washes a year), so some months include a third wash at no extra cost. Platinum includes four washes every calendar month. No setup fees.</p>
   </div>
 </section>
@@ -107,85 +127,65 @@
     <form class="wiz" id="wiz" novalidate>
       <div class="wiz-top">
         <h2 id="wizTitle">Join Vessel Care</h2>
-        <div class="prog" id="prog"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="prog-l"><span id="stepName">Your boat</span><span id="stepNum">Step 1 of 6</span></div>
+        <div class="prog" id="prog"><i></i><i></i><i></i></div>
+        <div class="prog-l"><span id="stepName">Choose your membership</span><span id="stepNum">Step 1 of 3</span></div>
       </div>
 
-      <div class="step on" data-step="1" data-name="Your boat">
-        <h3>How long is your boat?</h3>
-        <p class="muted">Overall length in feet. Your price is based on it.</p>
-        <label class="f" style="max-width:240px">Length (feet)<input name="length" id="len" type="number" inputmode="decimal" min="10" max="120" step="0.5" required></label>
-        <div class="err" data-err></div>
-        <div class="nav-row"><span></span><button type="button" class="btn btn-navy" data-next>See my membership options</button></div>
-      </div>
-
-      <div class="step" data-step="2" data-name="Your plan">
+      <div class="step on" data-step="1" data-name="Choose your membership">
         <h3>Choose your membership</h3>
-        <p class="muted" id="planSub">Monthly prices for your boat.</p>
-        <div class="pick" id="pick"></div>
-        <div class="err" data-err></div>
-        <div class="nav-row"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="button" class="btn btn-navy" data-next>Continue</button></div>
+        <div class="lenrow"><label class="f" style="max-width:220px">Boat length <small>(feet, overall)</small><input name="length" id="len" type="number" inputmode="decimal" min="10" max="120" step="0.5" required placeholder="e.g. 30"></label><p class="muted sm" id="planSub" style="margin:0">Enter your length to see your exact monthly price.</p></div>
+        <div class="pick" id="pick" role="group" aria-label="Membership plans"></div>
+        <div class="err" data-err role="alert"></div>
+        <div class="nav-row"><span></span><button type="button" class="btn btn-navy" data-next>Tell us about your boat</button></div>
       </div>
 
-      <div class="step" data-step="3" data-name="You and your boat">
-        <h3>You and your boat</h3>
-        <p class="muted">So we know who to confirm with.</p>
+      <div class="step" data-step="2" data-name="Tell us about your boat">
+        <h3>Tell us about your boat</h3>
         <div class="onfile" id="onfile" hidden><span><b>We have your contact details on file.</b><br><span class="muted sm">We'll confirm with the phone and email we already have for you.</span></span><button type="button" class="btn btn-ghost" id="editContact" style="min-height:42px">Update my details</button></div>
         <div class="form-grid" id="contactFields">
-          <label class="f">First name<input name="first_name" autocomplete="given-name" required></label>
-          <label class="f">Last name<input name="last_name" autocomplete="family-name" required></label>
-          <label class="f">Mobile phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-          <label class="f">Email<input name="email" type="email" autocomplete="email" required></label>
+          <label class="f">First name<input name="first_name" autocomplete="given-name" autocapitalize="words" required></label>
+          <label class="f">Last name<input name="last_name" autocomplete="family-name" autocapitalize="words" required></label>
+          <label class="f">Mobile phone<input name="phone" type="tel" autocomplete="tel-national" inputmode="tel" required placeholder="(561) 555-0123"></label>
+          <label class="f">Email<input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></label>
         </div>
         <div class="form-grid" style="margin-top:14px">
           <label class="f">Boat name <small>(optional)</small><input name="boat_name"></label>
           <label class="f">Make and model <small>(optional)</small><input name="boat_make" placeholder="e.g. Grady-White 307"></label>
         </div>
-        <div class="err" data-err></div>
-        <div class="nav-row"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="button" class="btn btn-navy" data-next>Continue</button></div>
-      </div>
-
-      <div class="step" data-step="4" data-name="Where it's kept">
-        <h3>Where do we find your boat?</h3>
-        <p class="muted">We serve boats from Fort Lauderdale to Jupiter.</p>
+        <p class="lbl">Where is it kept?</p>
         <div class="opts" id="kept" role="group" aria-label="Where the boat is kept">
           <button type="button" class="opt" data-v="Marina">Marina</button><button type="button" class="opt" data-v="Private dock">Private dock</button><button type="button" class="opt" data-v="Boat lift">Boat lift</button><button type="button" class="opt" data-v="Dry storage">Dry storage</button><button type="button" class="opt" data-v="Trailer">Trailer</button>
         </div>
-        <div class="form-grid" style="margin-top:16px">
+        <div class="form-grid" style="margin-top:14px">
           <label class="f full">Marina name or street address<input name="address" autocomplete="street-address" required placeholder="e.g. Boynton Harbor Marina, or 123 Ocean Ave"></label>
           <label class="f">City<input name="city" autocomplete="address-level2"></label>
           <label class="f">Slip or dock number <small>(optional)</small><input name="slip"></label>
-          <label class="f full">Access instructions <small>(gate codes, parking, who to contact, anything the crew should know)</small><textarea name="access" rows="3"></textarea></label>
+          <label class="f full">Anything the crew should know? <small>(optional: gate codes, parking, who to contact)</small><textarea name="access" rows="2"></textarea></label>
         </div>
-        <div class="err" data-err></div>
-        <div class="nav-row"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="button" class="btn btn-navy" data-next>Continue</button></div>
+        <div class="err" data-err role="alert"></div>
+        <div class="nav-row"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="button" class="btn btn-navy" data-next>Choose my first wash</button></div>
       </div>
 
-      <div class="step" data-step="5" data-name="First wash">
-        <h3>When would you like your first wash?</h3>
-        <p class="muted">Pick up to three days, in order of preference. We check crew schedules, routes and capacity, reserve the first one that fits, and tell you within minutes. If none of them work, we'll hold the nearest open day and offer you alternatives.</p>
+      <div class="step" data-step="3" data-name="First wash and enrollment">
+        <h3>Choose your first wash</h3>
+        <p class="muted">Pick up to three days, in order of preference. We reserve the first one that fits our crew schedule and confirm within minutes. If none work, we'll hold the nearest open day and offer alternatives.</p>
         <div class="dates" id="dates"></div>
-        <label class="agree" style="border:0;padding-bottom:0"><input type="checkbox" name="flexible" value="yes"><span>I'm flexible. If none of these work, book the next available day and let me know.</span></label>
-        <div class="err" data-err></div>
-        <div class="nav-row"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="button" class="btn btn-navy" data-next>Review</button></div>
-      </div>
-
-      <div class="step" data-step="6" data-name="Review">
-        <h3>Review and confirm</h3>
-        <p class="muted">Check everything, then complete your enrollment.</p>
+        <label class="agree" style="border:0;padding-bottom:0"><input type="checkbox" name="flexible" value="yes"><span>I'm flexible. If none of these work, reserve the next available day.</span></label>
+        <h3 style="margin-top:26px">Your summary</h3>
         <div class="sum" id="sum"></div>
-        <div style="margin-top:18px">
+        <div class="note" style="margin-top:14px" id="firstCharge"></div>
+        <div style="margin-top:8px">
           <label class="agree"><input type="checkbox" name="terms" value="accepted" required><span>I agree to the <a href="/terms" target="_blank" rel="noopener">Vessel Care membership terms</a>. Month to month, no commitment; cancel anytime before your next renewal.</span></label>
-          <label class="agree"><input type="checkbox" name="billing_auth" value="authorized" required><span>I authorize Bilbo's Marine to charge my payment method on file with Boatyard for the first charge shown below and then the monthly membership price above, in advance on the 1st of each month, until I cancel. No other fees.</span></label>
+          <label class="agree"><input type="checkbox" name="billing_auth" value="authorized" required><span>I authorize Bilbo's Marine to charge my payment method on file with Boatyard for the first charge shown above and then the monthly membership price, in advance on the 1st of each month, until I cancel. No other fees.</span></label>
           <label class="agree"><input type="checkbox" name="sms_consent" value="yes"><span>Yes, text me about my Vessel Care service: scheduling, reminders and service updates from Bilbo's Marine Customer Care. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Not required to join. <a href="/privacy" target="_blank" rel="noopener">Privacy</a></span></label>
         </div>
-        <div class="note" style="margin-top:14px" id="firstCharge"></div>
         <input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="err" data-err></div>
-        <div class="nav-row"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="submit" class="btn btn-navy" id="send">Complete enrollment</button></div>
+        <div class="err" data-err role="alert"></div>
+        <div class="nav-row"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="submit" class="btn btn-navy" id="send">Complete my enrollment</button></div>
+        <p class="muted sm" style="margin:12px 0 0">Nothing is charged today.</p>
       </div>
 
-      <div class="step done" data-step="7" data-name="Done">
+      <div class="step done" data-step="4" data-name="Done">
         <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#071827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
         <h3 style="font-size:28px" id="doneTitle">Welcome aboard! Your spot is reserved.</h3>
         <p class="lead" style="margin:0 auto 10px" id="doneText"></p>
@@ -212,7 +212,7 @@
   <input name="bot-field"><input name="invite"><input name="tier"><input name="length"><input name="per_wash"><input name="monthly_estimate"><input name="first_name"><input name="last_name"><input name="phone"><input name="email"><input name="contact_on_file"><input name="boat_name"><input name="boat_make"><input name="kept"><input name="address"><input name="city"><input name="slip"><textarea name="access"></textarea><input name="preferred_dates"><input name="flexible"><input name="terms"><input name="terms_version"><input name="billing_auth"><input name="sms_consent"><input name="sms_consent_text"><input name="source"><input name="utm_source"><input name="utm_medium"><input name="utm_campaign"><input name="referrer"><input name="submitted_at"><textarea name="payload"></textarea>
 </form>
 <form name="vessel-care-progress" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input name="bot-field"><input name="invite"><input name="step"><input name="tier"><input name="length"><input name="first_name"><input name="phone"><input name="email"><input name="source"><input name="started_at"><textarea name="payload"></textarea>
+  <input name="bot-field"><input name="invite"><input name="step"><input name="submitted_at"><input name="tier"><input name="length"><input name="first_name"><input name="phone"><input name="email"><input name="source"><input name="started_at"><textarea name="payload"></textarea>
 </form>
 <!--scripts-->
 <script src="/js/enroll.js"></script>
