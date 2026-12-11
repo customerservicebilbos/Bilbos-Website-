@@ -108,3 +108,13 @@ input, select, textarea { font: inherit; font-size: 16px; min-height: 48px; padd
 textarea { min-height: 96px; resize: vertical; }
 input:focus, select:focus, textarea:focus { border-color: #2E7DB8; }
 .hp { position: absolute; left: -9999px; }
+
+/* logo: rope B mark + wordmark */
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy, #0B2337); }
+.hdr .logo img { height: 50px; width: 50px; }
+.logo .wm { font-family: Manrope, Inter, system-ui, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -.01em; white-space: nowrap; }
+.logo .wm em { font-style: normal; font-weight: 600; color: #4E8E9B; }
+.ft-logo { color: #fff; margin-bottom: 12px; }
+.ft-logo img { width: 52px; height: 52px; }
+.ft-logo .wm em { color: #9CCFD9; }
+@media (max-width: 420px) { .logo .wm { font-size: 18px; } .hdr .logo img { width: 38px; height: 38px; } }
