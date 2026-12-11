@@ -2,6 +2,14 @@
   publish = "public"
   command = ""
 
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Submission recovery: every 10 minutes (UTC). Only Netlify's scheduler can run it.
+[functions."recover-submissions"]
+  schedule = "*/10 * * * *"
+
 [[redirects]]
   from = "/join"
   to = "/vessel-care#join"

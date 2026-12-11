@@ -32,7 +32,7 @@ export default async (req, context) => {
   const mode = String(process.env.RECOVERY_MODE || 'on').toLowerCase();
   const now = new Date(); const hh = now.getUTCHours(); const firstOfHour = now.getUTCMinutes() < 10;
   const healthSlot = firstOfHour && hh === 13;   // daily, about 8 am ET
-  const failSlot = (firstOfHour && (hh === 13 || hh === 21)) || now.getTime() < Date.parse('2026-12-11T21:40:00Z');   // one-time launch check window: every run until 4:40 pm ET Dec 11
+  const failSlot = firstOfHour && (hh === 13 || hh === 21);
 
   // where reports go: our own site only
   const siteUrl = String(process.env.URL || (context && context.site && context.site.url) || '').replace(/\/$/, '');
