@@ -30,11 +30,10 @@
   /* pricing table above the form */
   const tierCard = (t, ft, opts = {}) => {
     const p = BM.price(t, ft || 0); const rec = st.invite && st.invite.tier === t.id;
-    const monthFt = '$' + (Math.round(t.monthFt * 100) / 100) + ' per foot a month';
     return (opts.button ? '<button type="button" class="tier' + (t.pop ? ' pop' : '') + (rec ? ' recd' : '') + '" data-tier="' + t.id + '" aria-pressed="' + (st.tier === t.id) + '">' : '<div class="tier' + (t.pop ? ' pop' : '') + '">') +
       (t.pop ? '<span class="tag">Recommended</span>' : '') + (opts.button ? '<span class="rec">Recommended for you</span>' : '') +
       '<h3>' + t.name + '</h3><span class="freq">' + t.freq + '</span>' +
-      '<span class="price">' + (ft ? BM.money(p.monthly) : '$' + (Math.round(t.monthFt * 100) / 100)) + ' <small>' + (ft ? '/month' : 'per ft / month') + '</small></span>' +
+      '<span class="price">' + (ft ? BM.money(p.monthly) : '$' + t.perFt) + ' <small>' + (ft ? '/month' : 'per foot, per wash') + '</small></span>' +
       '<span class="per">' + (ft ? (t.washesYear / 12 > 1 ? BM.money(p.per) + ' per wash' : 'One wash, ' + BM.money(p.per)) + ' · <b class="sv">save ' + BM.save(t) + '%</b> vs a ' + BM.money(BM.ONE_TIME.classic * ft) + ' one-time wash' : 'Enter your length to see your monthly price') + '</span>' +
       (t.pop && !opts.button ? '<span class="why">Our recommendation for boats in the water and used regularly: twice the care of Silver at a lower price per wash.</span>' : '') +
       (opts.button ? '' : '<ul><li>' + t.short + ' professional maintenance wash</li><li>Billed monthly on the 1st</li><li>Reminder the day before; text us to move a date</li><li>Cancel anytime before your next renewal</li></ul><a class="btn btn-navy choose-btn" href="#join" data-choose="' + t.id + '">Choose ' + t.name + '</a>') +
