@@ -40,11 +40,11 @@
       var rr = rng(7 + Math.floor(t * 24));
       for (y = -6; y <= H + 6; y += 5) { var e3 = edgeX(y, p, t);
         for (var b = 0; b < 3; b++) { var bx = e3 - 8 + rr() * 20, by = y + (rr() - .5) * 6, br = 2.5 + rr() * 8, bg = f.createRadialGradient(bx - br * .35, by - br * .35, br * .1, bx, by, br);
-          bg.addColorStop(0, 'rgba(255,255,255,.98)'); bg.addColorStop(.7, 'rgba(238,246,255,.85)'); bg.addColorStop(1, 'rgba(120,160,255,.6)');
+          bg.addColorStop(0, 'rgba(255,255,255,.98)'); bg.addColorStop(.7, 'rgba(238,246,255,.85)'); bg.addColorStop(1, 'rgba(31,81,255,.45)');
           f.fillStyle = bg; f.beginPath(); f.arc(bx, by, br, 0, Math.PI * 2); f.fill(); } }
       var rd = rng(99);
       for (var q = 0; q < 26; q++) { var ph = ((t * 1.6 + rd()) % 1), yy = rd() * H, e4 = edgeX(yy, p, t);
-        f.fillStyle = 'rgba(120,160,255,' + (.85 * (1 - ph)).toFixed(2) + ')'; f.beginPath(); f.ellipse(e4 + 10 + ph * 60, yy - 20 * ph + 40 * ph * ph, 2.2, 3.2, 0, 0, Math.PI * 2); f.fill(); }
+        f.fillStyle = 'rgba(31,81,255,' + (.7 * (1 - ph)).toFixed(2) + ')'; f.beginPath(); f.ellipse(e4 + 10 + ph * 60, yy - 20 * ph + 40 * ph * ph, 2.2, 3.2, 0, 0, Math.PI * 2); f.fill(); }
     }
     var s = clamp((t - 2.05) / .6, 0, 1);
     if (s > 0 && s < 1) { var sx = -120 + s * (W + 240), sh = f.createLinearGradient(sx - 60, 0, sx + 60, 0);

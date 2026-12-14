@@ -1,28 +1,18 @@
-/* Site experience layer (Dec 14): pressed buttons burst like a bubble, cards squish, sections glide in, bubbles rise in the hero.
-   Purely visual: never changes forms, links or data. Everything is skipped when the visitor prefers reduced motion. */
+/* Site effects (Dec 14): buttons burst like a bubble when clicked, cards squish, electric blue bubbles drift up in the background.
+   Purely visual: never changes forms, links or data. Skipped when the visitor prefers reduced motion. */
 (function () {
   'use strict';
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return;
-  document.documentElement.classList.add('fx');
-
-  /* 1. buttons: swell, then pop like a soap bubble (a thin film ring in the button's own shape), then re-form */
-  var BURST = '.btn, .pc-cta';
-  var SQUISH = '.pc, .bs span, .divs a, .lc-btn';
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var BURST = '.btn, .pc-cta', SQUISH = '.pc, .bs span, .divs a, .lc-btn';
   function burst(btn) {
     if (btn.classList.contains('fx-burst')) return;
-    var r = btn.getBoundingClientRect(), cs = getComputedStyle(btn);
-    var ring = document.createElement('span'); ring.className = 'fx-film';
-    ring.style.left = r.left + 'px'; ring.style.top = r.top + 'px'; ring.style.width = r.width + 'px'; ring.style.height = r.height + 'px';
-    ring.style.borderRadius = cs.borderRadius;
-    document.body.appendChild(ring); setTimeout(function () { ring.remove(); }, 950);
+    var r = btn.getBoundingClientRect(), film = document.createElement('span'); film.className = 'fx-film';
+    film.style.left = r.left + 'px'; film.style.top = r.top + 'px'; film.style.width = r.width + 'px'; film.style.height = r.height + 'px'; film.style.borderRadius = getComputedStyle(btn).borderRadius;
+    document.body.appendChild(film); setTimeout(function () { film.remove(); }, 950);
     btn.classList.add('fx-burst');
     setTimeout(function () { btn.classList.remove('fx-burst'); btn.classList.add('fx-reform'); setTimeout(function () { btn.classList.remove('fx-reform'); }, 620); }, 520);
   }
-  function squish(el) {
-    el.classList.remove('fx-press'); void el.offsetWidth; el.classList.add('fx-press');
-    setTimeout(function () { el.classList.remove('fx-press'); }, 560);
-  }
+  function squish(el) { el.classList.remove('fx-press'); void el.offsetWidth; el.classList.add('fx-press'); setTimeout(function () { el.classList.remove('fx-press'); }, 520); }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest(BURST);
     if (b && !b.disabled) {
@@ -37,29 +27,13 @@
     }
     var s = e.target.closest && e.target.closest(SQUISH); if (s) squish(s);
   });
-
-
-  /* 2. sections and cards glide in as they scroll into view */
-  var items = document.querySelectorAll('main section .wrap > *, .pc, .divs > a, .po, .steps3 li, .faq details');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('fx-in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach(function (el, i) {
-      var r = el.getBoundingClientRect(); if (r.top < window.innerHeight) return;
-      el.classList.add('fx-up'); el.style.transitionDelay = ((i % 4) * 70) + 'ms'; io.observe(el);
-    });
+  var layer = document.createElement('div'); layer.className = 'fx-bg'; layer.setAttribute('aria-hidden', 'true');
+  var n = window.innerWidth < 700 ? 12 : 22;
+  for (var i = 0; i < n; i++) {
+    var b = document.createElement('span'), sz = 5 + Math.random() * 18;
+    b.style.width = b.style.height = sz + 'px'; b.style.left = (Math.random() * 100) + '%';
+    b.style.animationDuration = (12 + Math.random() * 14) + 's'; b.style.animationDelay = (-Math.random() * 26) + 's'; b.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
+    layer.appendChild(b);
   }
-
-  /* 3. bubbles drifting up across the whole page (a light fixed layer, transforms only) */
-  var layer = document.createElement('div'); layer.className = 'fx-rise fx-rise-all'; layer.setAttribute('aria-hidden', 'true');
-  var count = window.innerWidth < 700 ? 12 : 22;
-  for (var i = 0; i < count; i++) {
-    var bb = document.createElement('span'); var sz = 5 + Math.random() * 18;
-    bb.style.width = bb.style.height = sz + 'px'; bb.style.left = (Math.random() * 100) + '%';
-    bb.style.animationDuration = (12 + Math.random() * 14) + 's'; bb.style.animationDelay = (-Math.random() * 26) + 's';
-    bb.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
-    layer.appendChild(bb);
-  }
-  document.body.appendChild(layer);
+  document.body.insertBefore(layer, document.body.firstChild);
 })();
