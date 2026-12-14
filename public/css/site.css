@@ -641,3 +641,24 @@ body { background: var(--tint); }
 .btn-bubble:hover { background: var(--teal-ice); color: var(--navy); }
 .hero .cta-row { gap: 14px; flex-wrap: wrap; }
 @media (max-width: 600px) { .hero .btn-bubble { width: 100%; justify-content: center; } }
+/* Dec 14 round 3: teal only in the logo. Three base colors (navy, light marine blue, white/ice) + one standout accent */
+:root { --accent: #F47B5E; --accent-hover: #F68E75; --accent-ink: #102C43; --marine: #2E7DB8; }
+.btn-sky, .hdr nav .btn { background: var(--accent); color: var(--accent-ink); box-shadow: 0 10px 24px -14px rgba(16,44,67,.55); }
+.btn-sky:hover, .hdr nav .btn:hover { background: var(--accent-hover); color: var(--accent-ink); }
+.hero h1 span, .vc-hero h1 span, .dv-hero h1 span { color: var(--marine); }
+.kicker, .sky .kicker, .band:not(.navy) .kicker { color: var(--marine); }
+.kicker::before { background: var(--accent); }
+@media (min-width: 1101px) { .hdr nav a:not(.btn)::after { background: var(--accent); } }
+.hero-alt a, .faq p a, .fine a, .divs a:not(.main) .go, .divs .tag { color: var(--marine); }
+.divs a:not(.main) { border-top: 4px solid var(--sky); }
+.faq details { border-left-color: var(--sky); }
+.band.sky { background: linear-gradient(180deg, var(--ice) 0%, #E2F1FA 100%); }
+.hero:not(.has-photo) { background: url(/assets/mark-watermark-color.png) right -60px center / clamp(300px, 34vw, 520px) no-repeat, radial-gradient(70% 90% at 85% 5%, #BFE2F5 0%, rgba(191,226,245,0) 62%), linear-gradient(180deg, #E3F3FB 0%, #EEF8FC 100%); }
+:root { --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 46c120-26 240-26 360 0s240 26 360 0 240-26 360 0 240 26 360 0v44H0z' fill='%23F2F9FC'/%3E%3Cpath d='M0 40c120-26 240-26 360 0s240 26 360 0 240-26 360 0 240 26 360 0' fill='none' stroke='%2383C9ED' stroke-width='2' opacity='.8'/%3E%3C/svg%3E"); }
+.btn-bubble { border-color: var(--navy); } .btn-bubble svg { color: var(--navy); } .btn-bubble:hover { background: var(--sky-3); }
+.band.ask { background: var(--navy); } .band.ask p { color: #D3E1EE; } .band.ask .kicker { color: var(--sky); } .band.ask .kicker::before { background: var(--accent); }
+.band.ask .btn-white { background: var(--accent); color: var(--accent-ink); } .band.ask .btn-white:hover { background: var(--accent-hover); }
+/* chosen accent (Dec 14): electric blue */
+:root { --accent: #1F51FF; --accent-hover: #3D69FF; --accent-ink: #fff; }
+.btn-sky, .hdr nav .btn, .hdr nav a.btn, .band.ask .btn-white { color: #fff; box-shadow: 0 8px 24px -6px rgba(31,81,255,.55); }
+.btn-sky:hover, .hdr nav .btn:hover, .hdr nav a.btn:hover, .band.ask .btn-white:hover { color: #fff; }
