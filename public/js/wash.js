@@ -40,11 +40,11 @@
       var rr = rng(7 + Math.floor(t * 24));
       for (y = -6; y <= H + 6; y += 5) { var e3 = edgeX(y, p, t);
         for (var b = 0; b < 3; b++) { var bx = e3 - 8 + rr() * 20, by = y + (rr() - .5) * 6, br = 2.5 + rr() * 8, bg = f.createRadialGradient(bx - br * .35, by - br * .35, br * .1, bx, by, br);
-          bg.addColorStop(0, 'rgba(255,255,255,.98)'); bg.addColorStop(.7, 'rgba(238,246,255,.85)'); bg.addColorStop(1, 'rgba(31,81,255,.45)');
+          bg.addColorStop(0, 'rgba(255,255,255,.98)'); bg.addColorStop(.7, 'rgba(238,246,255,.85)'); bg.addColorStop(1, 'rgba(131,201,237,.65)');
           f.fillStyle = bg; f.beginPath(); f.arc(bx, by, br, 0, Math.PI * 2); f.fill(); } }
       var rd = rng(99);
       for (var q = 0; q < 26; q++) { var ph = ((t * 1.6 + rd()) % 1), yy = rd() * H, e4 = edgeX(yy, p, t);
-        f.fillStyle = 'rgba(31,81,255,' + (.7 * (1 - ph)).toFixed(2) + ')'; f.beginPath(); f.ellipse(e4 + 10 + ph * 60, yy - 20 * ph + 40 * ph * ph, 2.2, 3.2, 0, 0, Math.PI * 2); f.fill(); }
+        f.fillStyle = 'rgba(131,201,237,' + (.9 * (1 - ph)).toFixed(2) + ')'; f.beginPath(); f.ellipse(e4 + 10 + ph * 60, yy - 20 * ph + 40 * ph * ph, 2.2, 3.2, 0, 0, Math.PI * 2); f.fill(); }
     }
     var s = clamp((t - 2.05) / .6, 0, 1);
     if (s > 0 && s < 1) { var sx = -120 + s * (W + 240), sh = f.createLinearGradient(sx - 60, 0, sx + 60, 0);
@@ -52,7 +52,7 @@
       f.save(); f.translate(sx, H / 2); f.rotate(-.35); f.translate(-sx, -H / 2); f.fillStyle = sh; f.fillRect(sx - 60, -H, 120, H * 3); f.restore(); }
     [[.14, .18, 2.1], [.86, .22, 2.25], [.72, .78, 2.4], [.30, .86, 2.55], [.55, .10, 2.35]].forEach(function (k) {
       var lt = clamp((t - k[2]) / .7, 0, 1); if (lt <= 0 || lt >= 1) return; var sc = Math.sin(lt * Math.PI), x = k[0] * W, y2 = k[1] * H, R = 14 * sc;
-      f.save(); f.translate(x, y2); f.rotate(lt * 1.2); f.fillStyle = 'rgba(255,255,255,' + (.95 * sc).toFixed(2) + ')'; f.shadowColor = 'rgba(31,81,255,.9)'; f.shadowBlur = 10;
+      f.save(); f.translate(x, y2); f.rotate(lt * 1.2); f.fillStyle = 'rgba(255,255,255,' + (.95 * sc).toFixed(2) + ')'; f.shadowColor = 'rgba(131,201,237,.95)'; f.shadowBlur = 10;
       f.beginPath(); f.moveTo(0, -R); f.quadraticCurveTo(R * .12, -R * .12, R, 0); f.quadraticCurveTo(R * .12, R * .12, 0, R); f.quadraticCurveTo(-R * .12, R * .12, -R, 0); f.quadraticCurveTo(-R * .12, -R * .12, 0, -R); f.fill(); f.restore(); });
   }
   function start() {

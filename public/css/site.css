@@ -709,3 +709,12 @@ h1, h2, h3, h4, .hero h1, .vc-hero h1, .dv-hero h1, .pg-h h1 { color: var(--ocea
 }
 /* bubbles in light blue */
 .fx-bg span { background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.95), rgba(196,229,246,.5) 45%, rgba(131,201,237,.7) 100%) !important; box-shadow: inset 0 0 0 1px rgba(131,201,237,.9), 0 0 8px rgba(131,201,237,.35) !important; }
+
+/* =============== light blue replaces electric blue everywhere =============== */
+:root { --acc: #83C9ED; --acc-2: #9AD4F1; }
+.btn-sky, .hdr nav .btn, .hdr nav a.btn, .band.navy .btn-sky, .band.ask .btn-white, .offer .btn,
+.pc.rec .btn-navy, .pc.rec .pc-cta, button.pc[aria-pressed=true] .pc-cta {
+  background: var(--acc) !important; border-color: var(--acc) !important; color: var(--navy) !important; box-shadow: 0 8px 22px -10px rgba(46,149,214,.55) !important; }
+.btn-sky:hover, .hdr nav .btn:hover, .hdr nav a.btn:hover, .band.navy .btn-sky:hover, .band.ask .btn-white:hover, .offer .btn:hover, .pc.rec .pc-cta:hover { background: var(--acc-2) !important; color: var(--navy) !important; }
+.fx-film { box-shadow: 0 0 0 1px rgba(131,201,237,.8), inset 0 0 14px rgba(131,201,237,.5), 0 0 18px rgba(131,201,237,.45); }
+:root { --teal: #2E95D6; --teal-ink: #2E95D6; } .pc-perks li::before { color: var(--sky-deep); }
