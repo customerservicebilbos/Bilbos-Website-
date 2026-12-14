@@ -702,3 +702,44 @@ button.pc[aria-pressed=true] .pc-cta { background: var(--acc); border-color: var
 .band:not(.sky):not(.navy):not(.ask) { background: var(--mist); }
 @media (min-width: 901px) { .hero:not(.has-photo) { background-position: right -90px center, 0 0, 0 0; background-size: clamp(320px, 36vw, 560px), auto, auto; } }
 .pc-best { color: #fff; background: var(--acc); } .pc-saved { background: #EEF2FF; color: var(--acc); }
+
+/* =============== Dec 14 experience layer: vivid accent gradient, motion, page transitions =============== */
+:root { --g1: #1F51FF; --g2: #6A3BFF; --g3: #00B4FF; --grad: linear-gradient(110deg, var(--g1) 0%, var(--g2) 35%, var(--g3) 70%, var(--g1) 100%); }
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: fx-fade-out .28s ease both; } ::view-transition-new(root) { animation: fx-fade-in .42s ease both; }
+@keyframes fx-fade-out { to { opacity: 0; transform: translateY(-6px); } } @keyframes fx-fade-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fx-shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+/* gradient accent: main buttons and the key headline words */
+.btn-sky, .hdr nav .btn, .pc.rec .pc-cta, .pc.rec .btn-navy, .band.navy .btn-sky, .band.ask .btn-white, button.pc[aria-pressed=true] .pc-cta, .bs input:checked + span {
+  background: var(--grad) !important; background-size: 200% 100% !important; animation: fx-shimmer 6s linear infinite; border-color: transparent !important; color: #fff !important; }
+.btn-sky, .hdr nav .btn, .pc.rec .pc-cta, .band.navy .btn-sky, .band.ask .btn-white { box-shadow: 0 10px 28px -8px rgba(106,59,255,.55), 0 4px 14px -6px rgba(0,180,255,.5) !important; transition: transform .18s cubic-bezier(.2,.8,.2,1.4), box-shadow .2s; }
+.btn-sky:hover, .hdr nav .btn:hover, .pc.rec .pc-cta:hover, .band.navy .btn-sky:hover, .band.ask .btn-white:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 16px 36px -10px rgba(106,59,255,.7), 0 6px 18px -6px rgba(0,180,255,.6) !important; }
+.btn:active, .pc:active, .bs span:active { transform: scale(.97); }
+.hero h1 span, .vc-hero h1 span, .dv-hero h1 span, .band h2 span {
+  background: var(--grad); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent !important; animation: fx-shimmer 8s linear infinite; }
+/* Gold: a moving gradient frame */
+.pc.rec { border: 3px solid transparent !important; background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box !important; background-size: auto, 200% 100% !important; animation: fx-shimmer 6s linear infinite; }
+.pc.rec .pc-line { background: var(--grad); background-size: 200% 100%; animation: fx-shimmer 6s linear infinite; }
+.pc { transition: transform .25s cubic-bezier(.2,.8,.2,1.2), box-shadow .25s; } .pc:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(31,81,255,.55); }
+@media (min-width: 901px) { .plans .pc.rec:hover { transform: translateY(-18px) scale(1.04); } }
+.divs a { transition: transform .25s cubic-bezier(.2,.8,.2,1.2), box-shadow .25s; } .divs a:hover { transform: translateY(-6px); }
+/* the big logo floats like it's on the water */
+@keyframes fx-bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-14px) rotate(1.5deg); } }
+.fx .hero:not(.has-photo) { background-image: radial-gradient(45% 60% at 84% 50%, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 65%), linear-gradient(var(--mist), var(--mist)) !important; background-size: auto !important; }
+.fx .hero:not(.has-photo)::before { content: ""; position: absolute; right: -90px; top: 50%; width: clamp(320px, 36vw, 560px); aspect-ratio: 1; margin-top: calc(clamp(320px, 36vw, 560px) / -2); background: url(/assets/mark-watermark-white.png) center / contain no-repeat; animation: fx-bob 7s ease-in-out infinite; pointer-events: none; z-index: 0; }
+@media (max-width: 900px) { .fx .hero:not(.has-photo)::before { right: -40%; opacity: .7; } }
+.hero .wrap { z-index: 1; }
+/* bubbles rising through the hero */
+.fx-rise { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.fx-rise span { position: absolute; bottom: -40px; border-radius: 50%; background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.95), rgba(255,255,255,.25) 45%, rgba(106,59,255,.18) 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); animation: fx-rise linear infinite; }
+@keyframes fx-rise { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: .9; } 50% { transform: translate(14px, -50vh); } 90% { opacity: .8; } 100% { transform: translate(-10px, -100vh); opacity: 0; } }
+/* tap bubbles */
+.fx-bub { position: fixed; z-index: 9999; pointer-events: none; border-radius: 50%; transform: translate(-50%, -50%) scale(.4);
+  background: radial-gradient(circle at 32% 30%, #fff, rgba(255,255,255,.4) 40%, rgba(0,180,255,.55) 100%); box-shadow: 0 0 0 1px rgba(106,59,255,.35); animation: fx-pop .8s cubic-bezier(.15,.7,.3,1) forwards; }
+@keyframes fx-pop { 60% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1); opacity: 0; } }
+.fx-ring { position: fixed; z-index: 9998; pointer-events: none; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); border: 2px solid rgba(106,59,255,.7); animation: fx-ring .6s ease-out forwards; }
+@keyframes fx-ring { to { width: 90px; height: 90px; opacity: 0; border-color: rgba(0,180,255,0); } }
+/* glide in on scroll */
+.fx-up { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.fx-up.fx-in { opacity: 1; transform: none; }
+.kicker::before { background: var(--grad); }

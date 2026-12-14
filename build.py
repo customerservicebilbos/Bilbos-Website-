@@ -150,7 +150,7 @@ def build():
     for name, (title, desc, active) in PAGES.items():
         src = open(os.path.join(ROOT, 'src', name + '.html')).read()
         m = re.search(r'<!--scripts-->(.*)$', src, re.S); scripts = m.group(1) if m else ''; body = src[:m.start()] if m else src
-        out = head(title, desc, name) + header(active) + '<main>' + fill(body) + '</main>' + FOOTER + '<script src="/js/site.js"></script>' + scripts + '</body></html>\n'
+        out = head(title, desc, name) + header(active) + '<main>' + fill(body) + '</main>' + FOOTER + '<script src="/js/site.js"></script><script src="/js/fx.js" defer></script>' + scripts + '</body></html>\n'
         open(os.path.join(ROOT, 'public', name + '.html'), 'w').write(out)
     urls = [n for n in PAGES if n not in ('thanks',)]
     open(os.path.join(ROOT, 'public', 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{"/" if n == "index" else "/" + n}</loc></url>' for n in urls) + '</urlset>\n')
