@@ -600,3 +600,33 @@ fieldset.choice legend { margin-bottom: 4px; }
 .cp-out { align-self: flex-end; background: var(--navy); color: #fff; border-bottom-right-radius: 6px; }
 @media (max-width: 900px) { .care-wrap { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .care-list { grid-template-columns: 1fr; } .care-btns .btn { flex: 1 1 100%; justify-content: center; } }
+
+/* =============== Color update (Dec 14): three brand colors (navy, light marine blue, teal) with teal as the standout accent =============== */
+:root { --teal: #40B5B8; --teal-hover: #4FC2C5; --teal-deep: #1B7C80; --teal-ice: #E6F6F6; }
+/* primary actions in teal (navy text keeps strong contrast) */
+.btn-sky, .hdr nav .btn { background: var(--teal); color: var(--navy); box-shadow: 0 8px 22px -12px rgba(27,124,128,.65); }
+.btn-sky:hover, .hdr nav .btn:hover { background: var(--teal-hover); color: var(--navy); }
+.band.navy .btn-sky { background: var(--navy); color: #fff; } .band.navy .btn-sky:hover { background: var(--navy-2); }
+/* teal accents: section labels, underlines, links, highlighted words */
+.kicker::before { background: var(--teal); }
+@media (min-width: 1101px) { .hdr nav a:not(.btn)::after { background: var(--teal); } }
+.hero h1 span, .vc-hero h1 span, .dv-hero h1 span { color: var(--teal-deep); }
+.hero-alt a, .faq p a, .fine a { color: var(--teal-deep); }
+.divs .tag { color: var(--teal-deep); }
+.divs a:not(.main) { border-top: 4px solid var(--teal); }
+.divs a:not(.main) .go { color: var(--teal-deep); }
+.faq details { border-left: 3px solid var(--teal); padding-left: 14px; }
+/* a light-blue/teal wash on the soft bands so pages aren't all white */
+.band.sky { background: linear-gradient(180deg, var(--ice) 0%, var(--teal-ice) 100%); }
+.hero, .vc-hero, .dv-hero, .pg-h { background: radial-gradient(60% 80% at 90% 6%, rgba(64,181,184,.22) 0%, rgba(64,181,184,0) 60%), radial-gradient(70% 90% at 70% 0%, #C9E8F8 0%, rgba(201,232,248,0) 60%), linear-gradient(180deg, #EAF6FC 0%, #F6FBFE 100%); }
+/* home page: easy-to-find contact band */
+.band.ask { background: var(--teal-deep); color: #fff; padding: clamp(44px, 6vw, 72px) 0; }
+.band.ask .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; }
+.band.ask .wrap > div:first-child { flex: 1 1 460px; }
+.band.ask h2 { color: #fff; margin: 0 0 8px; font-size: clamp(26px, 3.4vw, 38px); }
+.band.ask p { color: #E3F4F4; margin: 0; max-width: 52ch; font-size: 18px; }
+.band.ask .kicker { color: #CFEFEF; } .band.ask .kicker::before { background: var(--sky); }
+.band.ask .cta-row { margin: 0; gap: 12px; flex-wrap: wrap; }
+.band.ask .btn-white { background: #fff; color: var(--navy); } .band.ask .btn-white:hover { background: var(--sky-3); }
+.band.ask .btn-ghost { color: #fff; border-color: rgba(255,255,255,.8); } .band.ask .btn-ghost:hover { background: rgba(255,255,255,.1); }
+@media (max-width: 600px) { .band.ask .cta-row .btn { width: 100%; } }
