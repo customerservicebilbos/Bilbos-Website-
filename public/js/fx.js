@@ -1,4 +1,4 @@
-/* Site effects (Dec 14): buttons burst like a bubble when clicked, cards squish, electric blue bubbles drift up in the background.
+/* Site effects (Dec 14): buttons burst like a bubble when clicked, cards squish.
    Purely visual: never changes forms, links or data. Skipped when the visitor prefers reduced motion. */
 (function () {
   'use strict';
@@ -27,13 +27,4 @@
     }
     var s = e.target.closest && e.target.closest(SQUISH); if (s) squish(s);
   });
-  var layer = document.createElement('div'); layer.className = 'fx-bg'; layer.setAttribute('aria-hidden', 'true');
-  var n = window.innerWidth < 700 ? 12 : 22;
-  for (var i = 0; i < n; i++) {
-    var b = document.createElement('span'), sz = 5 + Math.random() * 18;
-    b.style.width = b.style.height = sz + 'px'; b.style.left = (Math.random() * 100) + '%';
-    b.style.animationDuration = (12 + Math.random() * 14) + 's'; b.style.animationDelay = (-Math.random() * 26) + 's'; b.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
-    layer.appendChild(b);
-  }
-  document.body.insertBefore(layer, document.body.firstChild);
 })();

@@ -718,3 +718,61 @@ h1, h2, h3, h4, .hero h1, .vc-hero h1, .dv-hero h1, .pg-h h1 { color: var(--ocea
 .btn-sky:hover, .hdr nav .btn:hover, .hdr nav a.btn:hover, .band.navy .btn-sky:hover, .band.ask .btn-white:hover, .offer .btn:hover, .pc.rec .pc-cta:hover { background: var(--acc-2) !important; color: var(--navy) !important; }
 .fx-film { box-shadow: 0 0 0 1px rgba(131,201,237,.8), inset 0 0 14px rgba(131,201,237,.5), 0 0 18px rgba(131,201,237,.45); }
 :root { --teal: #2E95D6; --teal-ink: #2E95D6; } .pc-perks li::before { color: var(--sky-deep); }
+
+/* =============== Final color system (Dec 14) ===============
+   Navy #102C43: header, dark bands, footer, and the main buttons on light sections (white text).
+   Light blue #83C9ED: buttons on navy sections (navy text), outlines, badges, soft backgrounds.
+   Light-blue text accents: #2E95D6 for large headline words, #2378B5 for small labels and links.
+   Text: ocean #1F5A8A headings, #46657F body. Sections alternate white and ice #EEF7FC. No bubbles. */
+:root { --navy: #102C43; --sky: #83C9ED; --ice: #EEF7FC; --ocean: #1F5A8A; --ocean-2: #46657F; --sky-deep: #2E95D6; --sky-ink: #2378B5; --teal: #2378B5; --teal-ink: #2378B5; }
+.fx-bg { display: none !important; }
+body { color: var(--ocean-2); }
+p, .lead, .hero .lead { color: var(--ocean-2); }
+.band.sky, .sky { background: var(--ice); }
+.kicker, .sky .kicker, .band:not(.navy) .kicker { color: var(--sky-ink); } .kicker::before { background: var(--sky); }
+.hero-alt a, .faq p a, .fine a, .divs a:not(.main) .go, .divs .tag, .pc-save, .pc-note b, .pc-saved, .pc-perks li::before, .offer .offer-val b { color: var(--sky-ink) !important; }
+.hero h1 span, .vc-hero h1 span, .dv-hero h1 span, .band h2 span, .offer-h span { color: var(--sky-deep); }
+
+/* buttons: navy on light sections, light blue on navy sections */
+.btn-sky, .offer .btn, .pc.rec .btn-navy, .pc.rec .pc-cta, button.pc[aria-pressed=true] .pc-cta, .btn-navy {
+  background: var(--navy) !important; border-color: var(--navy) !important; color: #fff !important; box-shadow: 0 10px 24px -12px rgba(16,44,67,.55) !important; }
+.btn-sky:hover, .offer .btn:hover, .pc.rec .pc-cta:hover, .btn-navy:hover { background: #173A56 !important; color: #fff !important; }
+.hdr nav .btn, .hdr nav a.btn, .band.navy .btn-sky, .band.ask .btn-white, .band.ask .btn-sky, .ftr .btn {
+  background: var(--sky) !important; border-color: var(--sky) !important; color: var(--navy) !important; box-shadow: none !important; }
+.hdr nav .btn:hover, .hdr nav a.btn:hover, .band.ask .btn-white:hover { background: #9AD4F1 !important; color: var(--navy) !important; }
+.band.ask .btn-ghost { color: #fff !important; border-color: rgba(255,255,255,.75) !important; }
+.btn-bubble { background: #fff; color: var(--ocean); border-color: var(--sky); } .btn-bubble svg { color: var(--sky-ink); } .btn-bubble:hover { background: var(--ice); }
+.pc .btn-line, .pc .pc-cta { border-color: var(--sky); color: var(--ocean); }
+.m-cta { background: var(--navy) !important; color: #fff !important; }
+
+/* hero: ice with a soft light-blue glow */
+.hero.has-offer:not(.has-photo) { background: radial-gradient(60% 80% at 86% 12%, rgba(131,201,237,.45) 0%, rgba(131,201,237,0) 62%), linear-gradient(180deg, #EAF6FC 0%, #F7FBFE 100%); }
+
+/* offer card */
+.offer { background: #fff; border: 2px solid var(--sky); box-shadow: 0 28px 56px -30px rgba(35,120,181,.45); }
+.offer-tag { background: var(--sky); color: var(--navy); }
+.offer-h { color: var(--ocean); } .offer .offer-val { color: var(--ocean); }
+
+/* pricing: Gold framed in light blue, choices in navy */
+.pc { border-color: #D6E8F3; }
+.pc.rec { border: 2px solid var(--sky); background: linear-gradient(180deg, #F2FAFE 0%, #FFFFFF 46%); box-shadow: 0 26px 50px -26px rgba(35,120,181,.45); }
+.pc.rec .pc-line, .bs.best span::after { background: var(--sky); color: var(--navy); }
+.bs span { border-color: #C9E3F2; } .bs input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; } .bs input:checked + span small { color: #CFE6F5; }
+.lc-btn, .lc-num { border-color: var(--sky); } .lc-btn { color: var(--ocean); }
+.lc-range::-webkit-slider-runnable-track { background: #C4E5F6; } .lc-range::-moz-range-track { background: #C4E5F6; }
+.lc-range::-webkit-slider-thumb { background: var(--navy); } .lc-range::-moz-range-thumb { background: var(--navy); }
+
+/* service cards: Vessel Care in light blue, the others white with a light-blue edge */
+.divs a.main { background: var(--sky); border-color: var(--sky); color: var(--navy); } .divs a.main h3 { color: var(--navy); } .divs a.main p { color: #1E4560; } .divs a.main .tag, .divs a.main .go { color: var(--navy) !important; }
+.divs a:not(.main) { border-top: 4px solid var(--sky); }
+
+/* bands: contact band navy, closing band light blue */
+.band.ask { background: var(--navy); } .band.ask h2 { color: #fff; } .band.ask p { color: #CFE0EE; } .band.ask .kicker { color: var(--sky) !important; }
+.final { background: linear-gradient(180deg, #A8DAF2 0%, #83C9ED 100%) !important; } .final h2 { color: var(--navy) !important; } .final .lead { color: #1E4560 !important; }
+.final .btn-sky { background: var(--navy) !important; color: #fff !important; } .final .btn-ghost { color: var(--navy) !important; border-color: var(--navy) !important; }
+
+/* FAQ and details */
+.faq details { border-left: 3px solid var(--sky); } .faq summary::after { color: var(--sky-ink); }
+.band.navy.final .btn-sky { background: var(--navy) !important; border-color: var(--navy) !important; color: #fff !important; }
+.band.navy.final .btn-ghost { color: var(--navy) !important; border-color: var(--navy) !important; }
+.faq details { padding-left: 16px; }
