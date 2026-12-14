@@ -21,13 +21,28 @@
     var r = document.createElement('span'); r.className = 'fx-ring'; r.style.left = x + 'px'; r.style.top = y + 'px';
     document.body.appendChild(r); setTimeout(function () { r.remove(); }, 650);
   }
+  var PRESSABLE = '.btn, .pc, .bs span, .divs a, .lc-btn, .pc-cta, .hdr nav .btn';
+  function press(el) {   // the pressed control squishes and springs back like a bubble
+    var t = el.closest && el.closest(PRESSABLE); if (!t) return;
+    t.classList.remove('fx-press'); void t.offsetWidth; t.classList.add('fx-press');
+    setTimeout(function () { t.classList.remove('fx-press'); }, 560);
+  }
   document.addEventListener('pointerdown', function (e) {
     var t = e.target.closest && e.target.closest(TAPPABLE); if (!t) return;
-    pop(e.clientX, e.clientY);
+    pop(e.clientX, e.clientY); press(e.target);
   }, { passive: true });
+  /* links to another page wait a moment so the press can be seen before the page changes */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.btn, .divs a, .hdr nav a.btn'); if (!a || e.defaultPrevented) return;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (a.target && a.target !== '_self')) return;
+    var href = a.getAttribute('href') || ''; if (!href || href.charAt(0) === '#' || /^(tel|mailto|sms):/i.test(href)) return;
+    var url; try { url = new URL(href, location.href); } catch (er) { return; }
+    if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
+    e.preventDefault(); setTimeout(function () { location.href = url.href; }, 230);
+  });
   document.addEventListener('keydown', function (e) {   // keyboard users get the same pop at the focused control
     if (e.key !== 'Enter' && e.key !== ' ') return; var t = document.activeElement; if (!t || !t.matches || !t.matches(TAPPABLE)) return;
-    var r = t.getBoundingClientRect(); pop(r.left + r.width / 2, r.top + r.height / 2);
+    var r = t.getBoundingClientRect(); pop(r.left + r.width / 2, r.top + r.height / 2); press(t);
   });
 
   /* 2. sections and cards glide in as they scroll into view */

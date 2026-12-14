@@ -743,3 +743,13 @@ button.pc[aria-pressed=true] .pc-cta { background: var(--acc); border-color: var
 .fx-up { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
 .fx-up.fx-in { opacity: 1; transform: none; }
 .kicker::before { background: var(--grad); }
+/* the pressed control itself: squish, overshoot, settle, with a glossy flash */
+@keyframes fx-jelly { 0% { transform: scale(1, 1); } 25% { transform: scale(.88, .84); } 50% { transform: scale(1.1, 1.14); } 68% { transform: scale(.96, .97); } 84% { transform: scale(1.03, 1.02); } 100% { transform: scale(1, 1); } }
+@keyframes fx-gloss { 0% { opacity: 0; transform: translateX(-60%) skewX(-18deg); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateX(160%) skewX(-18deg); } }
+.fx-press { animation: fx-jelly .52s cubic-bezier(.3,.7,.3,1) both !important; position: relative; }
+.btn-sky.fx-press, .hdr nav .btn.fx-press, .pc.rec .pc-cta.fx-press, .band.ask .btn-white.fx-press, .band.navy .btn-sky.fx-press { animation: fx-jelly .52s cubic-bezier(.3,.7,.3,1) both, fx-shimmer 6s linear infinite !important; }
+.btn.fx-press, .pc-cta.fx-press { overflow: hidden; }
+.btn.fx-press::after, .pc-cta.fx-press::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.75), rgba(255,255,255,0)); pointer-events: none; animation: fx-gloss .5s ease-out forwards; }
+.pc.fx-press { animation: fx-jelly .55s cubic-bezier(.3,.7,.3,1) both !important; }
+.pc.rec.fx-press { animation: fx-jelly .55s cubic-bezier(.3,.7,.3,1) both, fx-shimmer 6s linear infinite !important; }
+.btn-bubble:hover { background: #F2F5FF; }
