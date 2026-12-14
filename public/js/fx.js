@@ -47,17 +47,19 @@
   /* page transition: a small boat drives up the screen and the whole page ripples like water, then the next page settles */
   var turb = document.getElementById('fx-turb'), disp = document.getElementById('fx-disp');
   var RIPPLE = 'main, .hdr, .ftr';
-  function setRipple(on) { document.querySelectorAll(RIPPLE).forEach(function (el) { el.style.filter = on ? 'url(#fx-water)' : ''; }); }
-  function waterTo(from, to, dur, done) {   // animate displacement strength while the ripples keep moving
-    if (!turb || !disp) { if (done) done(); return; }
-    var t0 = performance.now();
-    (function frame(now) {
-      var k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-      disp.setAttribute('scale', (from + (to - from) * e).toFixed(2));
-      var ph = now / 900; turb.setAttribute('baseFrequency', (0.006 + 0.0012 * Math.sin(ph)).toFixed(4) + ' ' + (0.022 + 0.004 * Math.cos(ph * 1.3)).toFixed(4));
-      if (k < 1) requestAnimationFrame(frame); else if (done) done();
-    })(t0);
+  var filt = document.getElementById('fx-water'), flood = document.getElementById('fx-flood');
+  /* only a band of the page ripples: the strip the wake is passing over (keeps it at full frame rate) */
+  function band(topPx, heightPx, strength) {
+    var m = document.querySelector('main'); if (!filt || !m || !disp || !turb) return;
+    var r = m.getBoundingClientRect(), vh = window.innerHeight, w = String(Math.ceil(r.width + 40));
+    filt.setAttribute('filterUnits', 'userSpaceOnUse'); filt.setAttribute('primitiveUnits', 'userSpaceOnUse');
+    filt.setAttribute('x', '-20'); filt.setAttribute('width', w);                       // whole screen stays drawn
+    filt.setAttribute('y', String(Math.floor(-r.top - 20))); filt.setAttribute('height', String(Math.ceil(vh + 40)));
+    var by = String(Math.round(topPx - r.top)), bh = String(Math.max(1, Math.round(heightPx)));
+    [turb, disp, flood].forEach(function (el) { if (!el) return; el.setAttribute('x', '-20'); el.setAttribute('width', w); el.setAttribute('y', by); el.setAttribute('height', bh); });   // only this strip ripples
+    disp.setAttribute('scale', (Math.round(strength * 2) / 2).toFixed(1));
   }
+  function setRipple(on) { var m = document.querySelector('main'); if (m) m.style.filter = on ? 'url(#fx-water)' : ''; }
   function boatRun(dur) {   // the boat and its wake, bottom to top
     var layer = document.createElement('div'); layer.className = 'fx-boatlayer'; layer.setAttribute('aria-hidden', 'true');
     layer.innerHTML = '<div class="fx-craft"><img class="fx-wakeimg" src="/assets/fx-wake.svg" alt=""><img class="fx-tboat" src="/assets/fx-boat-top.svg" alt=""></div>';
@@ -71,19 +73,31 @@
   function sail(href, delay) {
     try { sessionStorage.setItem('fx-sea', '1'); } catch (er) {}
     setTimeout(function () {
-      boatRun(1350);
-      setTimeout(function () { setRipple(true); waterTo(0, 20, 800); }, 380);
-      setTimeout(function () { location.href = href; }, 1260);
+      var dur = 1250, layer = boatRun(dur), craft = layer.firstChild, vh = window.innerHeight, t0 = performance.now(), gone = false;
+      setRipple(true);
+      (function frame(now) {
+        if (gone) return;
+        var k = Math.min(1, (now - t0) / dur), cr = craft.getBoundingClientRect();
+        var top = cr.top + cr.height * 0.6, h = Math.min(vh * 0.42, Math.max(0, vh - top));   // the strip just behind the boat
+        band(top, h, 16 * Math.min(1, k * 3));
+        if (k < 1) requestAnimationFrame(frame);
+      })(t0);
+      setTimeout(function () { gone = true; location.href = href; }, dur - 60);
     }, delay);
   }
-  function arrive() {
+  function arrive() {   // the tail of the wake rolls up through the new page and settles
     var root = document.documentElement; if (!root.classList.contains('fx-arrive')) return;
     try { sessionStorage.removeItem('fx-sea'); } catch (er) {}
-    setRipple(true); root.classList.remove('fx-arrive');   // the inline style keeps the page rippled from first paint
-    waterTo(20, 0, 1300, function () { setRipple(false); });
+    var vh = window.innerHeight, dur = 900, t0 = performance.now();
+    band(vh * 0.55, vh * 0.45, 14); setRipple(true); root.classList.remove('fx-arrive');
+    (function frame(now) {
+      var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      band(vh * (0.55 - 0.95 * e), vh * 0.45, 14 * (1 - e));
+      if (k < 1) requestAnimationFrame(frame); else setRipple(false);
+    })(t0);
   }
   arrive();
-  window.addEventListener('pageshow', function (ev) { if (ev.persisted) { document.querySelectorAll('.fx-boatlayer').forEach(function (x) { x.remove(); }); setRipple(false); if (disp) disp.setAttribute('scale', '26'); } });
+  window.addEventListener('pageshow', function (ev) { if (ev.persisted) { document.querySelectorAll('.fx-boatlayer').forEach(function (x) { x.remove(); }); setRipple(false);  } });
 
   /* 2. sections and cards glide in as they scroll into view */
   var items = document.querySelectorAll('main section .wrap > *, .pc, .divs > a, .po, .steps3 li, .faq details');
@@ -97,16 +111,15 @@
     });
   }
 
-  /* 3. bubbles drifting up through the hero */
-  var hero = document.querySelector('.hero, .vc-hero, .dv-hero, .pg-h');
-  if (hero) {
-    var layer = document.createElement('div'); layer.className = 'fx-rise'; layer.setAttribute('aria-hidden', 'true');
-    for (var i = 0; i < 16; i++) {
-      var bb = document.createElement('span'); var sz = 6 + Math.random() * 22;
-      bb.style.width = bb.style.height = sz + 'px'; bb.style.left = (45 + Math.random() * 55) + '%';
-      bb.style.animationDuration = (9 + Math.random() * 10) + 's'; bb.style.animationDelay = (-Math.random() * 18) + 's';
-      layer.appendChild(bb);
-    }
-    hero.insertBefore(layer, hero.firstChild);
+  /* 3. bubbles drifting up across the whole page (a light fixed layer, transforms only) */
+  var layer = document.createElement('div'); layer.className = 'fx-rise fx-rise-all'; layer.setAttribute('aria-hidden', 'true');
+  var count = window.innerWidth < 700 ? 12 : 22;
+  for (var i = 0; i < count; i++) {
+    var bb = document.createElement('span'); var sz = 5 + Math.random() * 18;
+    bb.style.width = bb.style.height = sz + 'px'; bb.style.left = (Math.random() * 100) + '%';
+    bb.style.animationDuration = (12 + Math.random() * 14) + 's'; bb.style.animationDelay = (-Math.random() * 26) + 's';
+    bb.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
+    layer.appendChild(bb);
   }
+  document.body.appendChild(layer);
 })();

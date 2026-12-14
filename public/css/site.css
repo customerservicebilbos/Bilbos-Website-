@@ -799,3 +799,9 @@ button.pc[aria-pressed=true] .pc-cta { background: var(--acc); border-color: var
 .fx-craft { width: clamp(64px, 7vw, 96px); }
 .fx-wakeimg { mix-blend-mode: normal; opacity: 1; filter: drop-shadow(0 0 2px rgba(11,27,43,.18)); }
 .fx-wakeimg { width: 760%; height: 420%; top: 88%; }
+/* bubbles across the whole site */
+.fx-rise-all { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+.fx-rise-all span { bottom: -30px; will-change: transform; animation-name: fx-rise-all; animation-timing-function: linear; animation-iteration-count: infinite; }
+@keyframes fx-rise-all { 0% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(16px, -55vh, 0); } 100% { transform: translate3d(-12px, -112vh, 0); } }
+.fx-arrive .hdr, .fx-arrive .ftr { filter: none !important; }
+.fx-arrive main { filter: none !important; }
