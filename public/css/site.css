@@ -668,3 +668,30 @@ main section > .wrap, main .band > .wrap, .hero .wrap, .hdr, .ftr { position: re
 @keyframes fx-rise-bg { 0% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(16px, -55vh, 0); } 100% { transform: translate3d(-12px, -112vh, 0); } }
 @media (prefers-reduced-motion: reduce) { .fx-bg { display: none; } }
 .hdr nav a.btn, .hdr nav a.btn:hover { color: #fff; }
+
+/* =============== Dec 14 palette balance: softer ocean-blue text, more light blue, electric blue only on the main buttons =============== */
+:root { --ocean: #1F5A8A; --ocean-2: #4F7392; --sky-deep: #2E95D6; }
+body { color: var(--ocean-2); }
+h1, h2, h3, h4, .hero h1, .vc-hero h1, .dv-hero h1, .pg-h h1 { color: var(--ocean); }
+.lead, .hero .lead, p { color: var(--ocean-2); }
+/* white text whenever navy is behind it */
+.band.navy h2, .band.navy h3, .band.ask h2, .ftr, .ftr a, .ftr p { color: #fff; }
+/* light blue takes the accent role */
+.hero h1 span, .vc-hero h1 span, .dv-hero h1 span, .band h2 span, .offer-h span { color: var(--sky-deep); }
+.kicker, .sky .kicker, .band:not(.navy) .kicker { color: var(--sky-deep); } .kicker::before { background: var(--sky); }
+@media (min-width: 1101px) { .hdr nav a:not(.btn)::after { background: var(--sky); } }
+.hdr nav a { color: var(--ocean); }
+.pc.rec { border-color: var(--sky); box-shadow: 0 26px 50px -26px rgba(46,149,214,.45); }
+.pc.rec .pc-line, .bs.best span::after { background: var(--sky); color: var(--ocean); }
+.bs input:checked + span { background: var(--ocean); border-color: var(--ocean); color: #fff; }
+.pc-save, .pc-note b, .pc-saved { color: var(--sky-deep); }
+.offer { border-color: var(--sky); box-shadow: 0 30px 60px -30px rgba(46,149,214,.45); }
+.offer-tag { background: var(--sky); color: var(--ocean); }
+.offer .offer-val { color: var(--ocean); } .offer .offer-val b { color: var(--sky-deep); }
+.btn-bubble { border-color: var(--ocean); color: var(--ocean); } .btn-bubble svg { color: var(--ocean); }
+.hero-alt a { color: var(--ocean); }
+.band.ask .kicker::before { background: var(--sky); }
+/* electric blue stays only on the main action buttons (Find my plan, Join, Claim, Choose Gold, Send a message) */
+.pc.rec .btn-navy, .pc.rec .pc-cta, button.pc[aria-pressed=true] .pc-cta { background: var(--acc); border-color: var(--acc); color: #fff; }
+.final h2 { color: var(--ocean) !important; } .final .lead { color: var(--ocean-2) !important; }
+.offer-h, .pc h3, .pc-price b, .faq summary, .divs a:not(.main) h3, .steps3 h3, .po h3, .lc-num input, .bill-sel legend { color: var(--ocean); }
