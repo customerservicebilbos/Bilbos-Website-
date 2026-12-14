@@ -695,3 +695,17 @@ h1, h2, h3, h4, .hero h1, .vc-hero h1, .dv-hero h1, .pg-h h1 { color: var(--ocea
 .pc.rec .btn-navy, .pc.rec .pc-cta, button.pc[aria-pressed=true] .pc-cta { background: var(--acc); border-color: var(--acc); color: #fff; }
 .final h2 { color: var(--ocean) !important; } .final .lead { color: var(--ocean-2) !important; }
 .offer-h, .pc h3, .pc-price b, .faq summary, .divs a:not(.main) h3, .steps3 h3, .po h3, .lc-num input, .bill-sel legend { color: var(--ocean); }
+
+/* =============== header: navy with the all-white logo and white menu =============== */
+.hdr { background: var(--navy) !important; border-bottom: 1px solid rgba(255,255,255,.08) !important; }
+.hdr nav a, .hdr nav a.mm { color: #fff !important; }
+.hdr nav a:not(.btn):hover { color: var(--sky) !important; }
+@media (min-width: 1101px) { .hdr nav a:not(.btn)::after { background: var(--sky); } }
+.hdr .menu-btn span { background: #fff !important; }
+.hdr .menu-btn { border-color: rgba(255,255,255,.4) !important; background: transparent !important; }
+@media (max-width: 1100px) {
+  .hdr nav { background: var(--navy) !important; border-bottom-color: rgba(255,255,255,.1) !important; }
+  .hdr nav a { border-bottom-color: rgba(255,255,255,.12) !important; }
+}
+/* bubbles in light blue */
+.fx-bg span { background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.95), rgba(196,229,246,.5) 45%, rgba(131,201,237,.7) 100%) !important; box-shadow: inset 0 0 0 1px rgba(131,201,237,.9), 0 0 8px rgba(131,201,237,.35) !important; }

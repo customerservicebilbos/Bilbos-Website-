@@ -131,7 +131,7 @@ def head(title, desc, name='index'):
 def header(active):
     links = ''.join(f'<a href="/{k}"{" aria-current=\"page\"" if k == active else ""}>' + (f'<span class="nl">{l}</span><span class="ns" aria-hidden="true">{sh}</span>' if sh else l) + '</a>' for k, l, sh in NAV)
     return f'''<header class="hdr"><div class="wrap">
-<a class="logo" href="/" aria-label="Bilbo's Marine home"><img src="/assets/mark.png" alt="" width="56" height="56"><img class="wm" src="/assets/wordmark.svg" alt="Bilbo's Marine" width="170" height="56"></a>
+<a class="logo" href="/" aria-label="Bilbo's Marine home"><img src="/assets/mark-white.png" alt="" width="56" height="56"><img class="wm" src="/assets/wordmark-white.svg" alt="Bilbo's Marine" width="170" height="56"></a>
 <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav>{links}<a class="mm" href="/manage">Manage my service</a><a class="btn btn-navy" href="/vessel-care#join">Join Vessel Care</a></nav>
 </div></header>'''
