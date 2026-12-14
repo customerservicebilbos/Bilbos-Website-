@@ -805,3 +805,29 @@ button.pc[aria-pressed=true] .pc-cta { background: var(--acc); border-color: var
 @keyframes fx-rise-all { 0% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(16px, -55vh, 0); } 100% { transform: translate3d(-12px, -112vh, 0); } }
 .fx-arrive .hdr, .fx-arrive .ftr { filter: none !important; }
 .fx-arrive main { filter: none !important; }
+
+/* =============== Home welcome: truck + trailer ramp scene and the welcome offer card =============== */
+.hero.has-offer { padding-bottom: 0; }
+.hero.has-offer .wrap.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); gap: 40px; align-items: center; padding-bottom: clamp(24px, 4vw, 48px); }
+.fx .hero.has-offer::before { display: none; }   /* the offer takes the big logo's place on the home page */
+.offer { position: relative; z-index: 2; background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box; border: 3px solid transparent; border-radius: 24px; padding: 26px 26px 24px; box-shadow: 0 30px 60px -30px rgba(31,81,255,.6); }
+.offer-tag { display: inline-block; font: 800 12px/1 'DM Sans', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--grad); background-size: 200% 100%; animation: fx-shimmer 6s linear infinite; padding: 8px 12px; border-radius: 999px; }
+.offer-h { font-size: clamp(26px, 2.6vw, 34px); margin: 14px 0 10px; color: #0B1B2B; }
+.offer p { color: #2B3F55; margin: 0 0 10px; font-size: 1rem; } .offer .offer-g { font-size: .95rem; }
+.offer .btn { margin-top: 8px; width: 100%; }
+.intro-run .offer { visibility: hidden; }
+.ramp { position: relative; height: clamp(130px, 17vw, 220px); margin-top: -10px; pointer-events: none; }
+.ramp-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.intro-done .ramp #rig { display: none; }
+@media (max-width: 900px) { .hero.has-offer .wrap.hero-grid { grid-template-columns: 1fr; gap: 26px; } }
+.hero.has-offer .wrap.hero-grid { padding-top: clamp(28px, 4.5vw, 64px); padding-bottom: 8px; }
+.hero.has-offer h1 { font-size: clamp(34px, 5.6vw, 74px); margin-bottom: 16px; }
+.hero.has-offer .cta-row { margin-top: 22px; }
+.ramp { height: clamp(120px, 15vw, 200px); margin-top: 0; }
+/* the scene plays inside the offer's own spot */
+.offer-stage { position: relative; }
+.offer-stage .ramp { position: absolute; left: -6%; right: -6%; bottom: 0; height: 62%; margin: 0; z-index: 1; transition: opacity .35s ease; }
+.intro-done .offer-stage .ramp { opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; }
+@media (max-width: 900px) { .offer-stage .ramp { left: -4%; right: -4%; height: 70%; } }
+.offer-stage .ramp { left: -8%; right: -8%; height: 82%; }
+@media (max-width: 900px) { .offer-stage .ramp { top: -6px; bottom: auto; height: 190px; left: -4%; right: -4%; } }
