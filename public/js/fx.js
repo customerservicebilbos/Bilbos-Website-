@@ -44,41 +44,46 @@
   });
 
 
-  /* the sea layer: water with a foamy wake edge, and the boat riding that edge */
-  function makeSea() {
-    var sea = document.createElement('div'); sea.className = 'fx-sea'; sea.setAttribute('aria-hidden', 'true');
-    sea.innerHTML = '<div class="fx-water"></div><div class="fx-wake"></div><img class="fx-boat" src="/assets/fx-boat.svg" alt="">';
-    document.body.appendChild(sea); return sea;
+  /* page transition: a small boat drives up the screen and the whole page ripples like water, then the next page settles */
+  var turb = document.getElementById('fx-turb'), disp = document.getElementById('fx-disp');
+  var RIPPLE = 'main, .hdr, .ftr';
+  function setRipple(on) { document.querySelectorAll(RIPPLE).forEach(function (el) { el.style.filter = on ? 'url(#fx-water)' : ''; }); }
+  function waterTo(from, to, dur, done) {   // animate displacement strength while the ripples keep moving
+    if (!turb || !disp) { if (done) done(); return; }
+    var t0 = performance.now();
+    (function frame(now) {
+      var k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      disp.setAttribute('scale', (from + (to - from) * e).toFixed(2));
+      var ph = now / 900; turb.setAttribute('baseFrequency', (0.006 + 0.0012 * Math.sin(ph)).toFixed(4) + ' ' + (0.022 + 0.004 * Math.cos(ph * 1.3)).toFixed(4));
+      if (k < 1) requestAnimationFrame(frame); else if (done) done();
+    })(t0);
   }
-  function run(sea, from, to, dur, done) {   // move the wake edge (and boat) from x% to x%, covering or uncovering the water behind it
-    var water = sea.querySelector('.fx-water'), wake = sea.querySelector('.fx-wake'), boat = sea.querySelector('.fx-boat');
-    var covering = from === 0 && to === 100 && !sea.dataset.covered;
-    var ease = 'cubic-bezier(.45,.05,.25,1)';
-    var clipA = covering ? 'inset(0 100% 0 0)' : 'inset(0 0 0 0%)', clipB = covering ? 'inset(0 0% 0 0)' : 'inset(0 0 0 100%)';
-    water.animate([{ clipPath: clipA }, { clipPath: clipB }], { duration: dur, easing: ease, fill: 'forwards' });
-    var vw = window.innerWidth, bw = boat.getBoundingClientRect().width || 220;
-    wake.animate([{ transform: 'translateX(' + (-40) + 'px)' }, { transform: 'translateX(' + (vw + 40) + 'px)' }], { duration: dur, easing: ease, fill: 'forwards' });
-    var anim = boat.animate([{ transform: 'translateX(' + (-bw * 0.35) + 'px) rotate(-2deg)' }, { transform: 'translateX(' + (vw * 0.5 - bw * 0.35) + 'px) rotate(1deg)', offset: 0.5 }, { transform: 'translateX(' + (vw - bw * 0.35) + 'px) rotate(-1deg)' }],
-      { duration: dur, easing: ease, fill: 'forwards' });
-    anim.onfinish = done;
+  function boatRun(dur) {   // the boat and its wake, bottom to top
+    var layer = document.createElement('div'); layer.className = 'fx-boatlayer'; layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML = '<div class="fx-craft"><img class="fx-wakeimg" src="/assets/fx-wake.svg" alt=""><img class="fx-tboat" src="/assets/fx-boat-top.svg" alt=""></div>';
+    document.body.appendChild(layer);
+    var craft = layer.firstChild, vh = window.innerHeight;
+    craft.style.left = (window.innerWidth < 700 ? 62 : 68) + '%';
+    craft.animate([{ transform: 'translate(-50%,' + (vh + 40) + 'px) rotate(-3deg)' }, { transform: 'translate(-50%,' + (vh * 0.45) + 'px) rotate(2deg)', offset: .55 }, { transform: 'translate(-50%,' + (-vh * 0.9 - 260) + 'px) rotate(-2deg)' }],
+      { duration: dur, easing: 'cubic-bezier(.4,.05,.3,1)', fill: 'forwards' });
+    return layer;
   }
   function sail(href, delay) {
     try { sessionStorage.setItem('fx-sea', '1'); } catch (er) {}
     setTimeout(function () {
-      var sea = makeSea();
-      run(sea, 0, 100, 620, function () { location.href = href; });
-      setTimeout(function () { location.href = href; }, 1600);   // safety: never strand the visitor
+      boatRun(1350);
+      setTimeout(function () { setRipple(true); waterTo(0, 20, 800); }, 380);
+      setTimeout(function () { location.href = href; }, 1260);
     }, delay);
   }
   function arrive() {
     var root = document.documentElement; if (!root.classList.contains('fx-arrive')) return;
     try { sessionStorage.removeItem('fx-sea'); } catch (er) {}
-    var sea = makeSea(); sea.dataset.covered = '1'; sea.querySelector('.fx-water').style.clipPath = 'inset(0 0 0 0%)';
-    root.classList.remove('fx-arrive');
-    requestAnimationFrame(function () { run(sea, 0, 100, 900, function () { sea.remove(); }); });
+    setRipple(true); root.classList.remove('fx-arrive');   // the inline style keeps the page rippled from first paint
+    waterTo(20, 0, 1300, function () { setRipple(false); });
   }
   arrive();
-  window.addEventListener('pageshow', function (ev) { if (ev.persisted) { document.querySelectorAll('.fx-sea').forEach(function (x) { x.remove(); }); document.documentElement.classList.remove('fx-arrive'); } });
+  window.addEventListener('pageshow', function (ev) { if (ev.persisted) { document.querySelectorAll('.fx-boatlayer').forEach(function (x) { x.remove(); }); setRipple(false); if (disp) disp.setAttribute('scale', '26'); } });
 
   /* 2. sections and cards glide in as they scroll into view */
   var items = document.querySelectorAll('main section .wrap > *, .pc, .divs > a, .po, .steps3 li, .faq details');

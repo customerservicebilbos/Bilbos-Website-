@@ -786,3 +786,16 @@ button.pc[aria-pressed=true] .pc-cta { background: var(--acc); border-color: var
 .fx-boat { position: absolute; left: 0; top: 50%; width: clamp(150px, 22vw, 300px); margin-top: calc(clamp(150px, 22vw, 300px) * -.3); filter: drop-shadow(0 10px 18px rgba(0,0,0,.35)); }
 .fx-boat { animation: fx-bounce .45s ease-in-out infinite alternate; }
 @keyframes fx-bounce { from { margin-top: calc(clamp(150px, 22vw, 300px) * -.3); } to { margin-top: calc(clamp(150px, 22vw, 300px) * -.3 - 6px); } }
+/* page transition v2: small boat + the page itself rippling (replaces the blue water sweep) */
+.fx-sea { display: none !important; }
+.fx-arrive::after { content: none !important; }
+.fx-arrive main, .fx-arrive .hdr, .fx-arrive .ftr { filter: url(#fx-water); animation: fx-calm 0s linear 2.5s forwards; }
+@keyframes fx-calm { to { filter: none; } }
+.fx-boatlayer { position: fixed; inset: 0; z-index: 10000; pointer-events: none; overflow: hidden; }
+.fx-craft { position: absolute; top: 0; width: clamp(46px, 5.5vw, 70px); }
+.fx-tboat { position: relative; display: block; width: 100%; filter: drop-shadow(0 8px 10px rgba(11,27,43,.35)); animation: fx-yaw .7s ease-in-out infinite alternate; }
+@keyframes fx-yaw { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+.fx-wakeimg { position: absolute; left: 50%; top: 92%; width: 520%; height: 560%; transform: translateX(-50%); opacity: .9; mix-blend-mode: screen; }
+.fx-craft { width: clamp(64px, 7vw, 96px); }
+.fx-wakeimg { mix-blend-mode: normal; opacity: 1; filter: drop-shadow(0 0 2px rgba(11,27,43,.18)); }
+.fx-wakeimg { width: 760%; height: 420%; top: 88%; }
