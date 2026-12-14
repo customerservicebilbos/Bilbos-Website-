@@ -831,3 +831,13 @@ button.pc[aria-pressed=true] .pc-cta { background: var(--acc); border-color: var
 @media (max-width: 900px) { .offer-stage .ramp { left: -4%; right: -4%; height: 70%; } }
 .offer-stage .ramp { left: -8%; right: -8%; height: 82%; }
 @media (max-width: 900px) { .offer-stage .ramp { top: -6px; bottom: auto; height: 190px; left: -4%; right: -4%; } }
+
+/* =============== Home welcome v2: wash reveal (replaces the truck scene) =============== */
+.offer-stage .wash-grime, .offer-stage .wash-fx { position: absolute; left: 0; top: 0; pointer-events: none; border-radius: 24px; z-index: 3; }
+.offer-stage.wash-run .offer .btn { pointer-events: none; }
+.offer-h { font-size: clamp(28px, 2.8vw, 36px); line-height: 1.08; }
+.offer-h span { background: var(--grad); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: fx-shimmer 8s linear infinite; }
+.offer .offer-val { font-size: 1rem; color: #0B1B2B; } .offer .offer-val b { color: var(--acc); }
+.offer .offer-fine { margin: 10px 0 0; text-align: center; font-size: .88rem; color: #5A6F84; }
+/* floating bubbles in electric blue */
+.fx-rise-all span { background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.95), rgba(120,150,255,.45) 45%, rgba(31,81,255,.55) 100%) !important; box-shadow: inset 0 0 0 1px rgba(31,81,255,.55), 0 0 10px rgba(31,81,255,.25) !important; }
