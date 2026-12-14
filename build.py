@@ -125,7 +125,7 @@ def head(title, desc, name='index'):
 <link rel="preload" href="/fonts/dmsans.woff" as="font" type="font/woff" crossorigin>
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.css">
-''' + (f'<script type="application/ld+json">{json.dumps(BIZ)}</script>' if name == 'index' else '') + '''
+''' + (f'<script type="application/ld+json">{json.dumps(BIZ)}</script>\n<meta name="facebook-domain-verification" content="s2asobcb4rk0pwt09bfz5etb9e7tbw">' if name == 'index' else '') + '''
 </head><body>'''
 
 def header(active):

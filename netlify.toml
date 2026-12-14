@@ -15,6 +15,243 @@
   to = "/vessel-care#join"
   status = 301
 
+# Old WordPress addresses (bilbosmarine.com until Dec 2026): only to a page with the same subject.
+# Anything without a related page (engine and repair services, general tags, date archives, the blog index) stays 404 by design.
+[[redirects]]
+  from = "/services/boat-detailing-services"
+  to = "/detailing"
+  status = 301
+
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/is-antifouling-bottom-paint-best-for-freshwater"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/bottom-paint-your-boat"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/how-to-fiberglass-boat-blister-repair"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/how-to-restore-gelcoat-on-a-boat-bilbos-marine"
+  to = "/detailing"
+  status = 301
+
+[[redirects]]
+  from = "/the-importance-of-waxing-your-boat"
+  to = "/detailing"
+  status = 301
+
+[[redirects]]
+  from = "/boat-detailing-south-florida"
+  to = "/detailing"
+  status = 301
+
+[[redirects]]
+  from = "/how-often-you-should-clean-your-boat-hull"
+  to = "/vessel-care"
+  status = 301
+
+[[redirects]]
+  from = "/boat-cleaning-tips"
+  to = "/vessel-care"
+  status = 301
+
+[[redirects]]
+  from = "/simple-steps-to-maintain-any-type-of-watercraft"
+  to = "/vessel-care"
+  status = 301
+
+[[redirects]]
+  from = "/how-saltwater-affects-the-integrity-of-your-hull"
+  to = "/vessel-care"
+  status = 301
+
+[[redirects]]
+  from = "/category/boat-detailing"
+  to = "/detailing"
+  status = 301
+
+[[redirects]]
+  from = "/category/boat-painting"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/category/maintenance"
+  to = "/vessel-care"
+  status = 301
+
+[[redirects]]
+  from = "/tag/ablative-paint"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/antifouling-paint"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/boat-bottom-paint"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/bottom-paint"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/bottom-paint-choice"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/choosing-the-best-bottom-paint"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/freshwater-bottom-paint"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/saltwater-bottom-paint"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/which-bottom-paint-should-i-use"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/blister-repair"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/boat-blisters"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/fiberglass-repair"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/boat-paint"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/boat-painting"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/boat-painting-near-me"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/boat-painting-south-florida"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/boat-painters"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/professional-boat-paint"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/professional-boat-painters"
+  to = "/bottom-painting"
+  status = 301
+
+[[redirects]]
+  from = "/tag/boat-detailing"
+  to = "/detailing"
+  status = 301
+
+[[redirects]]
+  from = "/tag/boat-detailing-in-south-florida"
+  to = "/detailing"
+  status = 301
+
+[[redirects]]
+  from = "/tag/yacht-detailing"
+  to = "/detailing"
+  status = 301
+
+[[redirects]]
+  from = "/tag/yacht-detailing-south-florida"
+  to = "/detailing"
+  status = 301
+
+[[redirects]]
+  from = "/tag/boat-cleaning"
+  to = "/vessel-care"
+  status = 301
+
+[[redirects]]
+  from = "/tag/cleaning-tips"
+  to = "/vessel-care"
+  status = 301
+
+[[redirects]]
+  from = "/tag/boat-upkeep"
+  to = "/vessel-care"
+  status = 301
+
+[[redirects]]
+  from = "/tag/tips-for-your-boat"
+  to = "/vessel-care"
+  status = 301
+
+[[redirects]]
+  from = "/tag/boat-tips"
+  to = "/vessel-care"
+  status = 301
+
+[[redirects]]
+  from = "/sitemap_index.xml"
+  to = "/sitemap.xml"
+  status = 301
+
+[[redirects]]
+  from = "/page-sitemap.xml"
+  to = "/sitemap.xml"
+  status = 301
+
+[[redirects]]
+  from = "/post-sitemap.xml"
+  to = "/sitemap.xml"
+  status = 301
+
+[[redirects]]
+  from = "/wp-sitemap.xml"
+  to = "/sitemap.xml"
+  status = 301
+
 [[redirects]]
   from = "/services"
   to = "/"
