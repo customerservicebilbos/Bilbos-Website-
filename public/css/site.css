@@ -662,3 +662,43 @@ body { background: var(--tint); }
 :root { --accent: #1F51FF; --accent-hover: #3D69FF; --accent-ink: #fff; }
 .btn-sky, .hdr nav .btn, .hdr nav a.btn, .band.ask .btn-white { color: #fff; box-shadow: 0 8px 24px -6px rgba(31,81,255,.55); }
 .btn-sky:hover, .hdr nav .btn:hover, .hdr nav a.btn:hover, .band.ask .btn-white:hover { color: #fff; }
+
+/* =============== Dec 14 final palette: blue mist background, navy, white, electric blue accent; white logo mark =============== */
+:root { --mist: #C2D3F0; --mist-2: #D2DFF5; --ink-dark: #0B1B2B; --acc: #1F51FF; --acc-2: #3D69FF; --ice: #D2DFF5; --sky-3: #D2DFF5;
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 46c120-26 240-26 360 0s240 26 360 0 240-26 360 0 240 26 360 0v44H0z' fill='%23C2D3F0'/%3E%3C/svg%3E"); }
+html, body { background: var(--mist); }
+.band:not(.navy):not(.ask) { background: var(--mist); }
+.band.sky { background: var(--mist-2); }
+h1, h2, h3 { color: var(--ink-dark); }
+.hero:not(.has-photo), .vc-hero, .dv-hero, .pg-h { background: radial-gradient(55% 70% at 86% 40%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 62%), var(--mist); }
+.hero:not(.has-photo) { background: url(/assets/mark-watermark-white.png) right -20px center / clamp(340px, 40vw, 600px) no-repeat, radial-gradient(45% 60% at 84% 50%, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 65%), var(--mist); }
+.hero h1 span, .vc-hero h1 span, .dv-hero h1 span, .band h2 span { color: var(--acc); }
+.kicker, .sky .kicker, .band:not(.navy) .kicker { color: var(--acc); } .kicker::before { background: var(--acc); }
+.hero-alt a, .faq p a, .fine a, .divs a:not(.main) .go, .divs .tag { color: var(--acc); }
+.divs a:not(.main) { border-top: 4px solid var(--acc); }
+.divs a.main { background: var(--ink-dark); border-color: var(--ink-dark); color: #fff; } .divs a.main h3 { color: #fff; } .divs a.main p { color: #C9D3E0; } .divs a.main .tag, .divs a.main .go { color: #8FAAFF; }
+.faq details { border-left-color: var(--acc); }
+.btn-bubble { background: #fff; border-color: var(--ink-dark); }
+.band.ask, .final { background: var(--ink-dark) !important; } .final h2 { color: #fff !important; } .final .lead { color: #C9D3E0 !important; }
+.band.navy .btn-sky { background: var(--acc); color: #fff; } .band.navy .btn-ghost { color: #fff; border-color: #fff; }
+.vc-hero::after { background-image: var(--wave); }
+/* pricing: electric blue controls, Gold as the clear standout */
+.lc-btn, .lc-num { border-color: var(--acc); } .lc-btn { color: var(--acc); } .lc-btn:hover { background: #EEF2FF; }
+.lc-num:focus-within { border-color: var(--acc); box-shadow: 0 0 0 4px rgba(31,81,255,.22); }
+.lc-range::-webkit-slider-runnable-track { background: #A9BCEB; } .lc-range::-moz-range-track { background: #A9BCEB; }
+.lc-range::-webkit-slider-thumb { background: var(--acc); } .lc-range::-moz-range-thumb { background: var(--acc); }
+.bs span { border-color: #A9BCEB; } .bs input:checked + span { background: var(--acc); border-color: var(--acc); color: #fff; } .bs input:checked + span small { color: #DCE5FF; }
+.bs.best span::after { background: var(--acc); }
+.pc { border-color: rgba(11,27,43,.10); box-shadow: 0 14px 34px -24px rgba(11,27,43,.45); }
+.pc.rec { border: 3px solid var(--acc); background: linear-gradient(180deg, #EEF2FF 0%, #FFFFFF 42%); box-shadow: 0 0 0 6px rgba(31,81,255,.12), 0 30px 60px -28px rgba(31,81,255,.65); }
+.pc.rec .pc-line { background: var(--acc); color: #fff; }
+.pc.rec .btn-navy, .pc.rec .pc-cta { background: var(--acc); border-color: var(--acc); color: #fff; box-shadow: 0 10px 24px -8px rgba(31,81,255,.6); }
+.pc .btn-line, .pc .pc-cta { border-color: var(--ink-dark); color: var(--ink-dark); }
+button.pc[aria-pressed=true] .pc-cta { background: var(--acc); border-color: var(--acc); color: #fff; }
+@media (min-width: 901px) { .plans .pc.rec { transform: translateY(-14px) scale(1.03); } }
+/* teal now lives only in the logo artwork: every former teal accent follows electric blue */
+:root { --teal: #1F51FF; --teal-ink: #1F51FF; --teal-deep: #1F51FF; --teal-ice: #EEF2FF; --ok: #1F51FF; }
+.pc-save, .pc-note b, .pc-saved, .pc-best, .pc-perks li::before { color: var(--acc); }
+.band:not(.sky):not(.navy):not(.ask) { background: var(--mist); }
+@media (min-width: 901px) { .hero:not(.has-photo) { background-position: right -90px center, 0 0, 0 0; background-size: clamp(320px, 36vw, 560px), auto, auto; } }
+.pc-best { color: #fff; background: var(--acc); } .pc-saved { background: #EEF2FF; color: var(--acc); }
