@@ -127,7 +127,7 @@ window.BM = (function () {
       const p = location.pathname.replace(/\.html$/, '');
       if (/^\/(cancel|manage|thanks|terms|privacy)$/.test(p) || (() => { try { return sessionStorage.getItem('bm-enrolled'); } catch (e) { return null; } })()) m.remove();
       else {
-        if (/vessel-care$/.test(p)) { m.textContent = 'Choose my membership'; m.href = '#join'; }
+        if (/vessel-care$/.test(p)) { m.href = '#join'; m.setAttribute('data-wl', '#join'); }
         const hide = new Set(); const upd = () => m.classList.toggle('off', hide.size > 0 || scrollY < 200);
         try { const io = new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? hide.add(e.target) : hide.delete(e.target)); upd(); });
           document.querySelectorAll('#join, #estimate, #plans, footer').forEach((x) => io.observe(x)); } catch (e) {}

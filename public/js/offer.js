@@ -15,6 +15,7 @@
     val.innerHTML = 'On your ' + n + ' ft boat, that\'s <b>' + BM.money(g) + '</b> free on Gold.';
     document.querySelectorAll('[data-ho=pay],[data-ho=save]').forEach((x) => { x.textContent = BM.money(g); });
     go.href = '/vessel-care?plan=gold&ft=' + n + '#join';
+    const mc = document.getElementById('mcta'); if (mc && !/#join$/.test(location.pathname) && mc.getAttribute('href').indexOf('/vessel-care') === 0) mc.href = '/vessel-care?plan=gold&ft=' + n + '#join';
     if (touched) ['ft', 'len'].forEach((id) => { const f = document.getElementById(id); if (f && f.value !== String(n)) { f.value = n; f.dispatchEvent(new Event('input')); } });
   };
   inp.addEventListener('input', () => { touched = true; draw(); });

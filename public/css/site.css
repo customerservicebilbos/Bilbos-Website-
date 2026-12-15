@@ -1277,3 +1277,72 @@ html.wl-on .wl { visibility: visible; transform: none; transition: none; }
   .area .lead { font-size: 16px !important; }
 }
 @media (max-width: 600px) { #plans .lc-tip { display: none; } }
+
+/* ===== Phones, take two: fewer things, more room, one big button ===== */
+@media (max-width: 600px) {
+  body { font-size: 17.5px; }
+  .band { padding-top: 64px !important; padding-bottom: 64px !important; }
+  .band h2 { font-size: 32px !important; line-height: 1.08 !important; margin-bottom: 14px !important; }
+  /* top: headline, one line, the offer */
+  .hero.has-offer .wrap { padding-top: 36px !important; padding-bottom: 56px !important; }
+  .hero.has-offer .wrap.hero-grid { gap: 28px !important; }
+  .hero.has-offer h1 { font-size: 42px !important; line-height: 1.02 !important; margin-bottom: 14px !important; }
+  .hero.has-offer .hero-main .lead { font-size: 17.5px !important; line-height: 1.5 !important; }
+  .hero.has-offer .offer { padding: 26px 22px 24px !important; }
+  .hero.has-offer .offer-h, .oc-plans, .offer-text, .offer-spots { display: none !important; }
+  .hero.has-offer .offer-tag { margin-bottom: 4px; }
+  .hero.has-offer .offer-calc { background: none !important; border: 0 !important; padding: 0 !important; margin-top: 12px !important; }
+  .hero.has-offer .oc-big { font-size: 44px !important; margin: 6px 0 22px !important; }
+  .hero.has-offer .oc-lab { font-size: 17px; margin-bottom: 12px; }
+  .hero.has-offer .oc-row button { width: 60px; height: 64px; }
+  .hero.has-offer .oc-in input { height: 64px; font-size: 30px; }
+  .hero.has-offer .oc-val { font-size: 16px; margin-top: 14px !important; }
+  .hero.has-offer .offer .btn { margin-top: 22px !important; padding: 19px !important; font-size: 18px !important; }
+  .hero.has-offer .offer-fine { margin-top: 14px !important; font-size: 14.5px !important; }
+  /* how it works: an airy numbered list, no boxes */
+  .ho-steps { grid-template-columns: 1fr !important; gap: 0 !important; margin-top: 24px !important; }
+  .ho-steps::before { display: none; }
+  .ho-steps li { display: grid !important; grid-template-columns: 44px 1fr; column-gap: 16px; padding: 0 0 22px !important; border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
+  .ho-steps li > * { grid-column: 2; }
+  .ho-steps li .ho-n { grid-column: 1; grid-row: 1 / span 3; width: 44px !important; height: 44px !important; font-size: 18px !important; margin: 0 !important; border-radius: 50% !important; }
+  .ho-steps h3 { font-size: 19px !important; margin: 8px 0 4px !important; } .ho-steps p { font-size: 16px !important; }
+  .ho-more { display: none !important; }
+  .how-offer .cta-row { margin-top: 8px; } .how-offer .cta-row .btn { width: 100%; justify-content: center; }
+  /* reviews: just the featured review and a swipe */
+  .rv-feat blockquote { font-size: 19px !important; }
+  /* what you get: a clean list */
+  .wg-grid { grid-template-columns: 1fr !important; gap: 0 !important; margin-top: 24px !important; }
+  .wg-grid li { display: grid !important; grid-template-columns: 44px 1fr; column-gap: 16px; align-items: center; padding: 14px 0 !important; border: 0 !important; border-bottom: 1px solid rgba(131, 201, 237, .15) !important; border-radius: 0 !important; background: none !important; }
+  .wg-grid li:last-child { border-bottom: 0 !important; }
+  .wg-i { margin: 0 !important; grid-row: 1 / span 2; }
+  .wg-grid h3 { font-size: 18px !important; }
+  .wg-grid p { display: block !important; font-size: 15px !important; grid-column: 2; margin-top: 2px !important; }
+  /* price: just length, how to pay and the plans */
+  .fit-pick, .fit-out { display: none !important; }
+  #homePlans .pc { flex-basis: 86%; }
+  /* sections a phone visitor can skip */
+  #payoff { display: none !important; }
+  .svx .svc-c { flex-basis: 78%; }
+  /* the button that's always there */
+  .m-cta { left: 16px !important; right: 16px !important; transform: none !important; width: auto !important; bottom: calc(12px + env(safe-area-inset-bottom)) !important; text-align: center;
+    padding: 18px 20px !important; border-radius: 16px !important; font-size: 18px !important; font-weight: 800 !important; background: var(--sky) !important; color: var(--deep) !important;
+    box-shadow: 0 16px 36px -12px rgba(6, 25, 43, .6) !important; }
+  .m-cta.off { transform: translateY(16px) !important; }
+  .ftr { padding-bottom: 110px !important; }
+  /* sign-up step 1: plans as simple rows */
+  #pick { display: grid !important; grid-template-columns: 1fr !important; gap: 10px !important; }
+  #pick .pc { padding: 16px 18px !important; display: grid !important; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; text-align: left; border-radius: 18px !important; }
+  #pick .pc > * { grid-column: 1; margin: 0 !important; }
+  #pick .pc .pc-line, #pick .pc .fq-w, #pick .pc .pc-win, #pick .pc .pc-sub, #pick .pc .pc-note, #pick .pc .pc-perks, #pick .pc .pc-fit, #pick .pc .pc-fq span, #pick .pc .pc-pay, #pick .pc .pc-best { display: none !important; }
+  #pick .pc h3 { font-size: 20px !important; }
+  #pick .pc .pc-fq b { font-size: 15px !important; font-weight: 700; color: #4A6378 !important; }
+  #pick .pc .pc-price { grid-column: 2; grid-row: 1 / span 3; text-align: right; }
+  #pick .pc .pc-price b { font-size: 22px !important; } #pick .pc .pc-price span { display: block; font-size: 12.5px; }
+  #pick .pc .pc-cta { display: none !important; }
+  #pick .pc[aria-pressed=true] { outline: 3px solid var(--blue); outline-offset: 0; background: #F2FAFE !important; }
+  #pick .pc.rec::before { content: 'Recommended'; position: absolute; top: -10px; right: 16px; padding: 4px 9px; border-radius: 999px; background: var(--sky); color: var(--deep); font: 800 11px/1 'DM Sans', system-ui, sans-serif; }
+  #join .lc-tip, #planSub, #join details.cmp-d, #join .cmp-wrap { display: none !important; }
+  #join .wiz-top { padding: 20px !important; } #join .wiz-top h2 { font-size: 26px !important; }
+  #join .f input, #join .f select { font-size: 17px !important; min-height: 52px; }
+  #join .nav-row .btn-lg { width: 100%; }
+}
