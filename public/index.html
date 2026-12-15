@@ -97,6 +97,8 @@
 </div>
     </div>
     <div data-billsel></div>
+    <div class="fit-pick" role="group" aria-label="Which plan fits me"><span>Not sure which plan? How often do you use your boat?</span><button type="button" data-fit="silver">Now and then</button><button type="button" data-fit="gold">Most weekends</button><button type="button" data-fit="platinum">A few times a week</button></div>
+    <p class="fit-out" aria-live="polite"></p>
     <div class="plans" id="homePlans"></div>
     <p class="fine">Every new member's first month is free. Monthly: your first payment covers your second month, then you're billed in advance on the 1st. Yearly: one payment for 13 months of care. Cancel early and we refund what you paid minus the washes you've received, at your plan's per-wash price. Need us for just one wash? <a href="/vessel-care#one-time">See one-time washes</a> (Classic $10/ft, Premium $15/ft). <a href="/vessel-care#compare">Compare plans in detail</a></p>
   </div>
@@ -140,14 +142,14 @@
 </div></section>
 
 
-<section class="band sky">
+<section class="band svc-band">
   <div class="wrap">
     <span class="kicker">What we do</span>
-    <h2>Three services, done exceptionally well.</h2>
-    <div class="divs">
-      <a class="main" href="/vessel-care"><span class="tag">Our flagship membership</span><h3>Vessel Care</h3><p>Recurring professional maintenance washes on a set schedule. Silver, Gold or Platinum, priced by length.</p><span class="go">Find my plan →</span></a>
-      <a href="/detailing"><span class="tag">Restore and protect</span><h3>Detailing &amp; Ceramic Coating</h3><p>Clean &amp; Protect, Correct &amp; Protect and Restore &amp; Protect for the hull, topside or full vessel, plus ceramic coating.</p><span class="go">Get my detailing estimate →</span></a>
-      <a href="/bottom-painting"><span class="tag">Below the waterline</span><h3>Bottom Painting &amp; Haul-Outs</h3><p>Antifouling bottom paint, surface preparation, blister repairs and hands-off haul-outs.</p><span class="go">Request my bottom paint estimate →</span></a>
+    <h2>Three services. <span>One team.</span></h2>
+    <div class="svx">
+      <a class="svc-c svc-main" href="/vessel-care"><span class="svc-badge">Our flagship · first month free</span><span class="svc-i"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h18l-2.5 4.5a1 1 0 0 1-.9.5H6.4a1 1 0 0 1-.9-.5z"/><path d="M6 15V9h8l3 6"/><path d="M9 9V5h3"/></svg></span><h3>Vessel Care</h3><p>Boat washes on a set schedule, at your marina, dock or lift.</p><span class="go">See my price →</span></a>
+      <a class="svc-c" href="/detailing"><span class="svc-i"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><h3>Detailing &amp; Ceramic Coating</h3><p>Three detailing packages and ceramic coating, for the hull, topside or full vessel.</p><span class="go">Get my estimate →</span></a>
+      <a class="svc-c" href="/bottom-painting"><span class="svc-i"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8c2 0 2-1.5 4-1.5S8 8 10 8s2-1.5 4-1.5S16 8 18 8s2-1.5 4-1.5"/><path d="M4 12h16v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 15h16"/></svg></span><h3>Bottom Painting &amp; Haul-Outs</h3><p>Antifouling bottom paint, surface prep, blister repairs and haul-outs.</p><span class="go">Get my estimate →</span></a>
     </div>
   </div>
 </section>
@@ -235,7 +237,14 @@
   const ft = document.getElementById('ft'), out = document.getElementById('homePlans');
   const draw = () => { const n = Math.max(0, Math.min(120, Math.round(parseFloat(ft.value) || 0))); const ok = n >= 10;
     out.innerHTML = BM.TIERS.map((t) => BM.card(t, ok ? n : 0, { href: (x) => '/vessel-care?plan=' + x.id + (ok ? '&ft=' + n : '') + '&bill=' + BM.getBilling() + '#join' })).join(''); };
-  ft.addEventListener('input', draw); document.addEventListener('bm:billing', draw); draw();
+  let fit = '';
+  const FIT = { silver: 'Silver fits: one wash a month keeps a covered or lightly used boat clean.', gold: 'Gold fits: a wash every 2 weeks stops salt from building up between trips. It\'s what most owners choose.', platinum: 'Platinum fits: a wash every week keeps a busy boat spotless.' };
+  const showFit = () => { out.querySelectorAll('.pc').forEach((c, i) => c.classList.toggle('fit-hi', !!fit && BM.TIERS[i].id === fit)); };
+  document.querySelectorAll('[data-fit]').forEach((b) => b.addEventListener('click', () => { fit = b.dataset.fit;
+    document.querySelectorAll('[data-fit]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelector('.fit-out').textContent = FIT[fit]; showFit(); }));
+  const draw2 = () => { draw(); showFit(); };
+  ft.addEventListener('input', draw2); document.addEventListener('bm:billing', draw2); draw2();
   try { new IntersectionObserver((es, o) => { if (es.some((x) => x.isIntersecting)) { sessionStorage.setItem('bm-ev-pricing', Date.now()); o.disconnect(); } }).observe(out); } catch (e) {}
 }
 </script>

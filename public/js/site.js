@@ -46,7 +46,9 @@ window.BM = (function () {
   /* one plan card, used on the home page and as stage 1 of enrollment. `ft` 0 = no length yet. */
   function card(t, ft, o = {}) {
     const p = price(t, ft || 0); const sel = o.selected === t.id; const term = TERM[o.billing || billing] || 1; const q = ft ? quote(t, ft, term) : null; const ok = offered(t, term);
-    const head = '<span class="pc-line">' + t.line + '</span><h3>' + t.name + '</h3><p class="pc-freq">' + t.freq + '</p>';
+    const FQ = { silver: { w: [1, 0, 0, 0], big: 'Once a month', sub: '1 wash a month' }, gold: { w: [1, 0, 1, 0], big: 'Every 2 weeks', sub: '2 to 3 washes a month' }, platinum: { w: [1, 1, 1, 1], big: 'Every week', sub: '4 washes a month' } }[t.id];
+    const fq = FQ ? '<div class="pc-fq"><div class="fq-w" aria-hidden="true">' + FQ.w.map((x, i) => '<i class="' + (x ? 'on' : '') + '"><small>Wk ' + (i + 1) + '</small></i>').join('') + '</div><b>' + FQ.big + '</b><span>' + FQ.sub + '</span></div>' : '<p class="pc-freq">' + t.freq + '</p>';
+    const head = '<span class="pc-line">' + t.line + '</span><h3>' + t.name + '</h3>' + fq;
     let amt;
     if (!ft) amt = '<p class="pc-price"><b>$' + t.perFt + '</b><span>per foot, per wash</span></p><div class="pc-win pc-win-s"><span>New members</span><b>First month free</b></div><p class="pc-sub">Enter your boat length to see your price and your savings.</p>';
     else if (q.term > 1) amt = '<p class="pc-price"><b>' + money(q.total) + '</b><span> for the year</span></p>' +
@@ -133,5 +135,13 @@ window.BM = (function () {
       }
     }
   });
+  /* simple scroll reveal: sections and cards rise in as they come into view (off for reduced motion) */
+  try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    const go = () => document.querySelectorAll('.ho-steps li, .wg-grid li, .po, .svc-c, .faq details, .care-phone').forEach((el) => {
+      if (el.closest('.hero')) return; const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+      el.classList.add('rv'); el.style.transitionDelay = Math.min(sib, 5) * 70 + 'ms'; io.observe(el); });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  } } catch (e) {}
   return { TIERS, ONE_TIME, PREPAY, ANNUAL, TERM, quote, offered, perks, getBilling, setBilling, billingSelector, save, money, price, card, place, lengths, firstCharge, esc, source, submit };
 })();
