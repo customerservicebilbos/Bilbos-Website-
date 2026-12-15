@@ -1,0 +1,115 @@
+{
+  "about": "The one source of truth for Vessel Care membership rules. The Command Center and the website both use this file; change it here only.",
+  "updated": "2026-12-15",
+  "tiers": {
+    "silver": {
+      "name": "Silver",
+      "perFt": 8,
+      "washesPerYear": 12,
+      "freeWashes": 1,
+      "stepDays": 0
+    },
+    "gold": {
+      "name": "Gold",
+      "perFt": 7,
+      "washesPerYear": 26,
+      "freeWashes": 2,
+      "stepDays": 14
+    },
+    "platinum": {
+      "name": "Platinum",
+      "perFt": 6,
+      "washesPerYear": 48,
+      "freeWashes": 4,
+      "stepDays": 7
+    }
+  },
+  "oneTime": {
+    "classic": 10,
+    "premium": 15
+  },
+  "lengthFt": {
+    "min": 10,
+    "max": 120
+  },
+  "prepaidPct": {
+    "silver": {
+      "6": 5,
+      "12": 10
+    },
+    "gold": {
+      "6": 8,
+      "12": 15
+    },
+    "platinum": {
+      "6": 12,
+      "12": 20
+    }
+  },
+  "prepaidOffered": {
+    "silver": true,
+    "gold": true,
+    "platinum": false
+  },
+  "annualBenefits": {
+    "silver": {
+      "detailing": 7.5,
+      "ceramic": 5
+    },
+    "gold": {
+      "detailing": 10,
+      "ceramic": 7.5
+    },
+    "platinum": {
+      "detailing": 15,
+      "ceramic": 10
+    }
+  },
+  "memberDetailing": 5,
+  "memberWaitDays": 60,
+  "referral": {
+    "wash60": {
+      "pct": 50,
+      "cap": 150,
+      "days": 60,
+      "basis": "one wash at the referrer's per-wash price, earned 60 days after the friend's first payment"
+    },
+    "month50": {
+      "pct": 50,
+      "cap": 200,
+      "afterPayments": 2,
+      "yearlyAfterMonths": 1,
+      "basis": "the referrer's next month, earned after the friend's second payment (a yearly friend: one month into their paid year)"
+    }
+  },
+  "terms": {
+    "current": "VC-TERMS-2026-12D",
+    "versions": {
+      "VC-TERMS-2026-12B": {
+        "offer": null,
+        "prepaidTerms": [],
+        "refunds": "prorated",
+        "referral": "wash60"
+      },
+      "VC-TERMS-2026-12C": {
+        "offer": null,
+        "prepaidTerms": [
+          6,
+          12
+        ],
+        "refunds": "prorated",
+        "referral": "wash60"
+      },
+      "VC-TERMS-2026-12D": {
+        "offer": "firstMonthFree",
+        "prepaidTerms": [
+          12
+        ],
+        "refunds": "none",
+        "referral": "month50",
+        "pauseMonths": 1,
+        "transferToNewBoat": true
+      }
+    }
+  }
+}

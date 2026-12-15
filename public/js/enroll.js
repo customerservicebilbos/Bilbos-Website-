@@ -6,7 +6,7 @@
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const form = $('#wiz'); if (!form) throw new Error('no form');
-  const TERMS_VERSION = 'VC-TERMS-2026-12C';
+  const TERMS_VERSION = window.BM_RULES.terms.current;   // the terms the visitor accepts, from the shared rules
   const SMS_TEXT = "Yes, text me about my Vessel Care service: scheduling, reminders and service updates from Bilbo's Marine Customer Care. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.";
   const st = { step: 1, tier: null, kept: null, dates: [], invite: null, editContact: false, startedAt: new Date().toISOString(), reached: 0 };
 

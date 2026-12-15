@@ -1,0 +1,16 @@
+name: Membership rules parity
+# The website's prices, offer, billing, referral and terms version come from src/data/membership-rules.json, a copy of the
+# Command Center's web/shared/membership-rules.json (published at the address below). This fails if they differ, or if the
+# committed pages were not rebuilt from them.
+on: [push, pull_request]
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsS https://bilbos-marine-command-center.web.app/shared/membership-rules.json -o /tmp/cc-rules.json
+          python3 -c "import json,sys; a=json.load(open('src/data/membership-rules.json')); b=json.load(open('/tmp/cc-rules.json')); sys.exit(0 if a==b else 'website rules differ from the Command Center rules')"
+          mkdir -p /tmp/cc/web/shared && cp /tmp/cc-rules.json /tmp/cc/web/shared/membership-rules.json
+          BM_CC_DIR=/tmp/cc python3 build.py
+          git diff --exit-code -- public || (echo 'public/ was not rebuilt from the rules: run python3 build.py and commit'; exit 1)

@@ -1,20 +1,23 @@
 /* Shared by every page: menu, membership pricing, and the marketing source of each visit.
-   Pricing matches the Command Center exactly (monthly membership, billed in advance on the 1st, Dec 2026). Change it there and here together. */
+   Every price, discount, offer and terms version comes from window.BM_RULES (/js/rules.js), which build.py generates from
+   src/data/membership-rules.json, a copy of the Command Center's web/shared/membership-rules.json. The build refuses to run if
+   the two differ. Change the rules in the Command Center only. */
 'use strict';
 window.BM = (function () {
+  const R = window.BM_RULES; const RT = R.tiers; const CUR = R.terms.versions[R.terms.current];
   const TIERS = [
-    { id: 'silver', name: 'Silver', perFt: 8, washesYear: 12, freq: 'One wash a month', line: 'Essential monthly care', fit: 'For boats that are covered or used now and then.', step: 0, max: 1 },
-    { id: 'gold', name: 'Gold', perFt: 7, washesYear: 26, freq: 'A wash every 14 days', line: 'Recommended', fit: 'For boats in the water and used regularly. Twice the care of Silver at a lower price per wash.', pop: true, step: 14, max: 3 },
-    { id: 'platinum', name: 'Platinum', perFt: 6, washesYear: 48, freq: 'Four washes every calendar month', line: 'Our highest frequency', fit: 'For boats used often, or kept spotless at all times.', step: 7, max: 4 }
+    { id: 'silver', name: 'Silver', perFt: RT.silver.perFt, washesYear: RT.silver.washesPerYear, freeWashes: RT.silver.freeWashes, freq: 'One wash a month', line: 'Essential monthly care', fit: 'For boats that are covered or used now and then.', step: 0, max: 1 },
+    { id: 'gold', name: 'Gold', perFt: RT.gold.perFt, washesYear: RT.gold.washesPerYear, freeWashes: RT.gold.freeWashes, freq: 'A wash every 14 days', line: 'Recommended', fit: 'For boats in the water and used regularly. Twice the care of Silver at a lower price per wash.', pop: true, step: 14, max: 3 },
+    { id: 'platinum', name: 'Platinum', perFt: RT.platinum.perFt, washesYear: RT.platinum.washesPerYear, freeWashes: RT.platinum.freeWashes, freq: 'Four washes every calendar month', line: 'Our highest frequency', fit: 'For boats used often, or kept spotless at all times.', step: 7, max: 4 }
   ];
   const money = (n) => '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
   const r2 = (x) => Math.round(x * 100) / 100;
-  const ONE_TIME = { classic: 10, premium: 15 };   // one-time washes, $/ft (Dec 2026)
+  const ONE_TIME = R.oneTime;   // one-time washes, $/ft
   const save = (t) => Math.round((1 - t.perFt / ONE_TIME.classic) * 100);   // per wash, against a Classic one-time wash
   /* Prepaid terms (Bryce, Dec 11 2026): % off the standard price, paid once for the term. Platinum prepaid isn't offered at launch.
      12-month prepaid members also get % off eligible detailing and ceramic coating. Same numbers as the Command Center (shared/vessel-care.js). */
-  const PREPAY = { silver: { 6: 5, 12: 10 }, gold: { 6: 8, 12: 15 }, platinum: {} };
-  const ANNUAL = { silver: { detailing: 7.5, ceramic: 5 }, gold: { detailing: 10, ceramic: 7.5 } };
+  const PREPAY = {}; TIERS.forEach((t) => { PREPAY[t.id] = {}; if (R.prepaidOffered[t.id]) CUR.prepaidTerms.forEach((n) => { PREPAY[t.id][n] = R.prepaidPct[t.id][String(n)]; }); });   // only the terms offered now
+  const ANNUAL = { silver: R.annualBenefits.silver, gold: R.annualBenefits.gold };
   const TERM = { monthly: 1, prepaid_12: 12 };   // launch offer (Dec 14 2026 preview): monthly or yearly only
   const offered = (t, term) => term === 1 || PREPAY[t.id][term] != null;
   function quote(t, ft, term) {   // what this plan costs on this billing option
