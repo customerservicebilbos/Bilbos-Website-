@@ -1080,3 +1080,19 @@ footer p, footer li, footer span, footer a, .ft p, .ft li, .ft span, .ft a { col
 .vc-top .checks li { position: relative; padding-left: 32px; margin: 0 0 10px; color: rgba(234, 246, 252, .85) !important; font-size: 17px; }
 .vc-top .checks li::before { content: '✓'; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--sky); background: rgba(131, 201, 237, .16); }
 .vc-top .hi { color: var(--head); }
+
+/* ===== Waterline transition: deep navy water rises bottom to top with the white logo ===== */
+.wl { position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100dvh; z-index: 9999; background: var(--deep, #06192B); pointer-events: none;
+  transform: translate3d(0, 115%, 0); visibility: hidden; will-change: transform; }
+.wl.up { visibility: visible; transform: translate3d(0, 0, 0); transition: transform .52s cubic-bezier(.65, 0, .35, 1); pointer-events: auto; }
+.wl.out { transform: translate3d(0, -115%, 0); transition: transform .72s cubic-bezier(.65, 0, .35, 1); }
+html.wl-on .wl { visibility: visible; transform: none; transition: none; }
+.wl-wave { position: absolute; left: 0; width: 200%; height: 64px; fill: var(--deep, #06192B); animation: wl-sway 2.4s linear infinite; }
+.wl-top { top: -62px; } .wl-bot { bottom: -62px; transform: scaleY(-1); animation-name: wl-sway-b; }
+@keyframes wl-sway { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes wl-sway-b { from { transform: scaleY(-1) translateX(-50%); } to { transform: scaleY(-1) translateX(0); } }
+.wl-body { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; opacity: 0; transition: opacity .25s ease; }
+.wl.up .wl-body, html.wl-on .wl-body { opacity: 1; transition-delay: .18s; }
+.wl.out .wl-body { opacity: 0; transition-delay: 0s; }
+.wl-body img:first-child { width: clamp(84px, 9vw, 120px); height: auto; }
+.wl-body img:last-child { width: clamp(170px, 16vw, 230px); height: auto; }

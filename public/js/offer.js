@@ -32,7 +32,11 @@
   draw();
 
   /* on the Vessel Care page the sign-up form is right below: fill it in and go there instead of reloading */
-  go.addEventListener('click', (e) => { const j = document.getElementById('join'), len = document.getElementById('len'); if (!j || !len) return;
-    e.preventDefault(); touched = true; draw(); const g = document.querySelector('#pick [data-tier=gold]'); if (g && g.getAttribute('aria-pressed') !== 'true') g.click();
-    scrollTo({ top: j.getBoundingClientRect().top + scrollY - 72, behavior: 'smooth' }); });
+  go.addEventListener('click', (e) => {
+    const j = document.getElementById('join'), len = document.getElementById('len'), plans = document.getElementById('plans');
+    const t = j && len ? j : plans; if (!t) return;   // Vessel Care page: the sign-up form; home page: Your price
+    e.preventDefault(); e.stopImmediatePropagation(); touched = true; draw();
+    const land = () => { if (t === j) { const g = document.querySelector('#pick [data-tier=gold]'); if (g && g.getAttribute('aria-pressed') !== 'true') g.click(); }
+      scrollTo({ top: t.getBoundingClientRect().top + scrollY - (t.id === 'join' ? 72 : 0), behavior: window.BMwater ? 'instant' : 'smooth' }); };
+    if (window.BMwater) window.BMwater(land); else land(); }, true);
 })();

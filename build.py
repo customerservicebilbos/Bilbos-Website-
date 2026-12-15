@@ -116,7 +116,7 @@ def head(title, desc, name='index'):
     url = SITE + ('/' if name == 'index' else '/' + name)
     return f'''<!DOCTYPE html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><script>try{{if(sessionStorage.getItem('bm-wl')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('wl-on')}}catch(e){{}}</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
@@ -131,7 +131,7 @@ def head(title, desc, name='index'):
 
 def header(active):
     links = ''.join(f'<a href="/{k}"{" aria-current=\"page\"" if k == active else ""}>' + (f'<span class="nl">{l}</span><span class="ns" aria-hidden="true">{sh}</span>' if sh else l) + '</a>' for k, l, sh in NAV)
-    return f'''<header class="hdr"><div class="wrap">
+    return f'''<div class="wl" id="wl" aria-hidden="true"><svg class="wl-wave wl-top" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 46 C 180 10 360 10 540 46 S 900 82 1080 46 S 1440 10 1440 10 V90 H0 Z"/><path d="M1440 46 C 1620 10 1800 10 1980 46 S 2340 82 2520 46 S 2880 10 2880 10 V90 H1440 Z"/></svg><div class="wl-body"><img src="/assets/mark-white.png" alt="" width="96" height="96"><img src="/assets/wordmark-white.svg" alt="" width="200" height="66"></div><svg class="wl-wave wl-bot" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 46 C 180 10 360 10 540 46 S 900 82 1080 46 S 1440 10 1440 10 V90 H0 Z"/><path d="M1440 46 C 1620 10 1800 10 1980 46 S 2340 82 2520 46 S 2880 10 2880 10 V90 H1440 Z"/></svg></div><header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="Bilbo's Marine home"><img src="/assets/mark-white.png" alt="" width="56" height="56"><img class="wm" src="/assets/wordmark-white.svg" alt="Bilbo's Marine" width="170" height="56"></a>
 <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav>{links}<a class="mm" href="/manage">Manage my service</a><a class="btn btn-navy" href="/vessel-care#join">Join Vessel Care</a></nav>
