@@ -869,9 +869,25 @@ h1, h2, .offer-h, .pc h3 { letter-spacing: -.035em !important; }
 .pc.rec .pc-win span { color: var(--sky) !important; } .pc.rec .pc-win b { color: #fff !important; } .pc.rec .pc-win small { color: rgba(234, 246, 252, .7) !important; }
 .bill-sel .bs span { border-radius: 14px !important; }
 .sum .win { background: var(--deep) !important; } .sum .win span { color: #fff !important; } .sum .win span:last-child { color: var(--sky) !important; font-size: 26px !important; }
-/* large white logo, behind the glass offer panel */
+/* the offer: backlit, with a light that keeps traveling around its edge */
+@property --edge { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 .hero.has-offer .offer-stage { position: relative; }
-.hero.has-offer .offer { position: relative; z-index: 1; }
-.hero-mark { position: absolute; z-index: 0; top: -110px; right: -120px; width: clamp(300px, 30vw, 440px); height: auto; opacity: .95; pointer-events: none;
-  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .35)); }
-@media (max-width: 900px) { .hero-mark { display: none; } }
+.hero.has-offer .offer { position: relative; z-index: 1;
+  box-shadow: 0 0 0 1px rgba(131, 201, 237, .18), 0 0 60px -6px rgba(131, 201, 237, .35), 0 40px 80px -40px rgba(0, 0, 0, .7) !important;
+  animation: backlight 4.5s ease-in-out infinite; }
+.hero.has-offer .offer::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 2;
+  background: conic-gradient(from var(--edge), transparent 0deg, transparent 250deg, rgba(131, 201, 237, .25) 290deg, var(--sky) 330deg, #fff 350deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: edge-run 5s linear infinite; }
+@keyframes edge-run { to { --edge: 360deg; } }
+@keyframes backlight { 0%, 100% { box-shadow: 0 0 0 1px rgba(131, 201, 237, .18), 0 0 48px -10px rgba(131, 201, 237, .28), 0 40px 80px -40px rgba(0, 0, 0, .7); }
+  50% { box-shadow: 0 0 0 1px rgba(131, 201, 237, .28), 0 0 90px -4px rgba(131, 201, 237, .5), 0 40px 80px -40px rgba(0, 0, 0, .7); } }
+@media (prefers-reduced-motion: reduce) { .hero.has-offer .offer, .hero.has-offer .offer::before { animation: none; } }
+.hero.has-offer .offer { overflow: visible !important; }
+.hero.has-offer .offer::before { padding: 3px; inset: -2px;
+  background: conic-gradient(from var(--edge), transparent 0deg, transparent 220deg, rgba(131, 201, 237, .35) 280deg, var(--sky) 325deg, #fff 348deg, transparent 360deg); }
+.hero.has-offer .offer::after { content: ''; position: absolute; inset: -16px; border-radius: 40px; padding: 18px; pointer-events: none; z-index: 0;
+  background: conic-gradient(from var(--edge), transparent 0deg, transparent 240deg, rgba(131, 201, 237, .5) 300deg, rgba(190, 230, 250, .95) 345deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: blur(12px); opacity: .85; animation: edge-run 5s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .hero.has-offer .offer::after { animation: none; } }
