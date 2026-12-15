@@ -65,6 +65,10 @@
       "ceramic": 10
     }
   },
+  "newSignups": {
+    "open": true,
+    "about": "The switch for the new member offer. false: website sign-ups under the offer's terms are held for Bryce (no membership, no message); members who already joined keep their terms, billing, referral and records."
+  },
   "memberDetailing": 5,
   "memberWaitDays": 60,
   "referral": {
