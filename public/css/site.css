@@ -1376,3 +1376,4 @@ html.wl-on .wl { visibility: visible; transform: none; transition: none; }
   #payoff .po p { color: rgba(234, 246, 252, .75) !important; font-size: 15px !important; margin: 0 !important; }
   #payoff .po .po-who { color: var(--sky) !important; font-size: 13px !important; margin-top: 6px !important; }
 }
+@media (max-width: 600px) { .hero.has-offer .offer-h { display: block !important; font-size: 30px !important; line-height: 1.05 !important; margin: 12px 0 0 !important; } .hero.has-offer .oc-big { font-size: 34px !important; margin: 18px 0 18px !important; color: var(--sky) !important; } }
