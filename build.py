@@ -33,14 +33,21 @@ def photo(slot, alt):
     return ''
 def has_photo(slot): return any(os.path.exists(os.path.join(PHOTOS, slot + '.' + e)) for e in ('webp', 'jpg', 'jpeg'))
 def reviews():
-    # verified reviews only: src/data/reviews.json = [{"text", "name", "source", "url"}] copied from Google or Facebook. No file, no section.
-    f = os.path.join(ROOT, 'src', 'data', 'reviews.json'); work = sorted(x for x in os.listdir(PHOTOS) if x.startswith('work-')) if os.path.isdir(PHOTOS) else []
+    # verified reviews only: src/data/reviews.json, copied word for word from Google (first name and last initial, month, 5 stars). No file, no section.
+    f = os.path.join(ROOT, 'src', 'data', 'reviews.json')
     rv = json.load(open(f)) if os.path.exists(f) else []
-    if not rv and not work: return ''
-    out = '<section class="band"><div class="wrap"><span class="kicker">Our work</span><h2>Real boats. Real reviews.</h2>'
-    if work: out += '<div class="gallery">' + ''.join(f'<img src="/assets/photos/{w}" alt="Boat maintained by Bilbo\'s Marine" loading="lazy" decoding="async">' for w in work[:6]) + '</div>'
-    if rv: out += '<div class="reviews">' + ''.join(f'<figure><blockquote>{html.escape(r["text"])}</blockquote><figcaption>{html.escape(r["name"])} · <a href="{html.escape(r.get("url", "#"))}" rel="noopener">{html.escape(r.get("source", "Google review"))}</a></figcaption></figure>' for r in rv[:6]) + '</div>'
-    return out + '</div></section>'
+    if not rv: return ''
+    star = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z" fill="currentColor"/></svg>'
+    stars = lambda n: '<span class="rv-stars" aria-label="' + str(n) + ' out of 5 stars">' + star * n + '</span>'
+    feat = next((r for r in rv if r.get('featured')), rv[0])
+    cards = ''.join(f'<figure class="rv-card">{stars(r.get("stars", 5))}<blockquote>{html.escape(r["text"])}</blockquote><figcaption><b>{html.escape(r["name"])}</b><span>{html.escape(r.get("source", "Google review"))} · {html.escape(r.get("date", ""))}</span></figcaption></figure>' for r in rv if r is not feat)
+    return (f'''<section class="band rv-band" id="reviews"><div class="wrap">
+<span class="kicker">Reviews</span><h2>Boat owners say it <span>best.</span></h2>
+<div class="rv-top"><figure class="rv-feat">{stars(feat.get("stars", 5))}<blockquote>{html.escape(feat["text"])}</blockquote><figcaption><b>{html.escape(feat["name"])}</b><span>{html.escape(feat.get("source", "Google review"))} · {html.escape(feat.get("date", ""))}</span></figcaption></figure>
+<div class="rv-sum"><b class="rv-n">{len(rv)}</b><span>five-star Google reviews shown here</span><div class="rv-nav"><button type="button" class="rv-btn" data-rv="-1" aria-label="Previous reviews">←</button><button type="button" class="rv-btn" data-rv="1" aria-label="More reviews">→</button></div></div></div>
+<div class="rv-strip" tabindex="0" aria-label="More reviews">{cards}</div>
+</div></section>
+<script>document.querySelectorAll('[data-rv]').forEach(function (b) {{ b.addEventListener('click', function () {{ var s = document.querySelector('.rv-strip'); s.scrollBy({{ left: (s.clientWidth * .8) * +b.dataset.rv, behavior: 'smooth' }}); }}); }});</script>''')
 def before_after():
     # real before/after pairs only: assets/photos/ba-<name>-before.jpg and ba-<name>-after.jpg of the same boat. No pairs, no section.
     if not os.path.isdir(PHOTOS): return ''
