@@ -166,11 +166,12 @@
         "washSchedule": "per calendar month (tiers.washesPerMonth); paid months get exactly that many",
         "firstWashWithinMonths": 1,
         "failedPayments": {
-          "graceDays": 7,
+          "model": "paymentFirst",
           "retryDays": [
             3,
             7
           ],
+          "suspendOnDay": 8,
           "cancelAfterUnpaidMonths": 2
         }
       }
