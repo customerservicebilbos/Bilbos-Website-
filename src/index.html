@@ -13,8 +13,12 @@
       <span class="offer-tag">New member offer</span>
       <h2 class="offer-h">Two months of boat care. <span>Pay for one.</span></h2>
       <p>Join Vessel Care and your first month is free.</p>
-      <p class="offer-val">On a 35 ft boat on Gold, your free month is worth <b>$530.83.</b></p>
-      <a class="btn btn-sky" href="#plans">See my price</a>
+      <div class="offer-calc">
+        <label for="offerFt">How long is your boat?</label>
+        <div class="oc-row"><button type="button" data-oc="-1" aria-label="Shorter">−</button><input id="offerFt" type="number" inputmode="numeric" min="10" max="120" value="35" aria-label="Boat length in feet"><button type="button" data-oc="1" aria-label="Longer">+</button><em>feet</em></div>
+        <div class="oc-out" aria-live="polite"><span>Your free month on Gold</span><b id="offerVal">$530.83</b><small id="offerAll">On Silver $280 · on Platinum $840</small></div>
+      </div>
+      <a class="btn btn-sky btn-lg" id="offerGo" href="/vessel-care?plan=gold&amp;ft=35#join">Claim my free month</a>
       <p class="offer-fine">No contract. Cancel anytime.</p>
       <p class="offer-spots"><b>January: 20 spots for new boats.</b> We add a limited number of boats each month so every member keeps their schedule.</p>
     </aside>
@@ -121,6 +125,21 @@
 </section>
 <!--scripts-->
 <script src="/js/wash.js" defer></script>
+<script>
+{
+  const inp = document.getElementById('offerFt'), val = document.getElementById('offerVal'), all = document.getElementById('offerAll'), go = document.getElementById('offerGo');
+  const T = (id) => BM.TIERS.find((t) => t.id === id);
+  const draw = () => { const n = Math.max(10, Math.min(120, Math.round(parseFloat(inp.value) || 0)));
+    if (!(parseFloat(inp.value) >= 10)) { val.textContent = '—'; all.textContent = 'Enter a length from 10 to 120 feet.'; return; }
+    val.textContent = BM.money(BM.price(T('gold'), n).monthly);
+    all.textContent = 'On Silver ' + BM.money(BM.price(T('silver'), n).monthly) + ' · on Platinum ' + BM.money(BM.price(T('platinum'), n).monthly);
+    go.href = '/vessel-care?plan=gold&ft=' + n + '#join';
+    const ft = document.getElementById('ft'); if (ft && ft.value !== String(n)) { ft.value = n; ft.dispatchEvent(new Event('input')); } };
+  inp.addEventListener('input', draw);
+  document.querySelectorAll('[data-oc]').forEach((b) => b.addEventListener('click', () => { inp.value = Math.max(10, Math.min(120, (parseInt(inp.value, 10) || 35) + parseInt(b.dataset.oc, 10))); draw(); }));
+  draw();
+}
+</script>
 <script>
 {
   const ft = document.getElementById('ft'), out = document.getElementById('homePlans');

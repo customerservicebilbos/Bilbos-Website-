@@ -48,11 +48,11 @@ window.BM = (function () {
     const p = price(t, ft || 0); const sel = o.selected === t.id; const term = TERM[o.billing || billing] || 1; const q = ft ? quote(t, ft, term) : null; const ok = offered(t, term);
     const head = '<span class="pc-line">' + t.line + '</span><h3>' + t.name + '</h3><p class="pc-freq">' + t.freq + '</p>';
     let amt;
-    if (!ft) amt = '<p class="pc-price"><b>$' + t.perFt + '</b><span>per foot, per wash</span></p><p class="pc-free">Your first month is free</p><p class="pc-sub">Enter your boat length to see your price.</p>';
+    if (!ft) amt = '<p class="pc-price"><b>$' + t.perFt + '</b><span>per foot, per wash</span></p><div class="pc-win"><span>New members</span><b>First month free</b></div><p class="pc-sub">Enter your boat length to see your price and your savings.</p>';
     else if (q.term > 1) amt = '<p class="pc-price"><b>' + money(q.total) + '</b><span> for the year</span></p>' +
       '<p class="pc-pay">13 months of care · like ' + money(q.eqAll) + ' a month</p>' +
-      (t.id === 'gold' ? '<p class="pc-best">Best value</p>' : '') + '<p class="pc-saved">You save ' + money(q.totalSave) + '</p><p class="pc-sub">First month free (' + money(q.free) + ') + paying for the year (' + money(q.save) + ')</p>';
-    else amt = '<p class="pc-price"><b>' + money(p.monthly) + '</b><span>/month</span></p><p class="pc-free">Your first month is free: a ' + money(p.monthly) + ' value</p><p class="pc-sub">' + money(p.per) + ' a wash · one-time wash ' + money(ONE_TIME.classic * ft) + '</p>' +
+      '<div class="pc-win"><span>' + (t.id === 'gold' ? 'Best value · ' : '') + 'You save</span><b>' + money(q.totalSave) + '</b><small>First month free ' + money(q.free) + ' + paying for the year ' + money(q.save) + '</small></div>';
+    else amt = '<p class="pc-price"><b>' + money(p.monthly) + '</b><span>/month</span></p><div class="pc-win"><span>First month free · you save</span><b>' + money(p.monthly) + '</b></div><p class="pc-sub">' + money(p.per) + ' a wash · one-time wash ' + money(ONE_TIME.classic * ft) + '</p>' +
       (term > 1 && !ok ? '<p class="pc-note">Billed monthly. Yearly isn\'t offered on Platinum.</p>' : '') +
       (term === 1 && PREPAY[t.id][12] ? (() => { const a = quote(t, ft, 12); return '<p class="pc-note">Pay for the year and save <b>' + money(a.save) + '</b> more</p>'; })() : '');
     const pk = ok ? perks(t, term) : []; amt += pk.length ? '<ul class="pc-perks">' + pk.map((x) => '<li>' + x + '</li>').join('') + '</ul>' : '';

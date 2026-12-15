@@ -785,3 +785,27 @@ p, .lead, .hero .lead { color: var(--ocean-2); }
 .sum .off span:last-child { color: var(--ocean); font-weight: 700; }
 .sum .win { background: var(--sky); }
 .sum .win span { font: 800 19px 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--navy); }
+
+/* The offer: the value right in front of you (Dec 14 2026 preview) */
+.offer .offer-val { display: none; }
+.offer-calc { margin: 14px 0 6px; padding: 14px 16px 16px; border-radius: 18px; background: var(--ice); border: 1px solid var(--sky); }
+.offer-calc label { display: block; font-weight: 700; color: var(--navy); font-size: 15px; margin-bottom: 8px; }
+.oc-row { display: flex; align-items: center; gap: 8px; }
+.oc-row button { width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid var(--sky); background: #fff; color: var(--navy); font: 800 22px/1 'DM Sans', system-ui, sans-serif; cursor: pointer; }
+.oc-row input { width: 96px; height: 44px; border-radius: 12px; border: 2px solid var(--navy); text-align: center; font: 800 22px 'DM Sans', system-ui, sans-serif; color: var(--navy); background: #fff; }
+.oc-row em { font-style: normal; font-weight: 700; color: var(--ocean); }
+.oc-out { margin-top: 14px; }
+.oc-out span { display: block; font: 800 12px/1.2 'DM Sans', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--ocean); }
+.oc-out b { display: block; font: 800 clamp(44px, 4.6vw, 58px)/1.02 'DM Sans', system-ui, sans-serif; letter-spacing: -.03em; color: var(--navy); margin: 4px 0 2px; }
+.oc-out small { display: block; color: var(--ink-2); font-size: 13.5px; }
+
+/* savings on plan cards, in brand colors */
+.pc-win { margin: 12px 0 6px; padding: 12px 14px; border-radius: 14px; background: var(--ice); border: 1.5px solid var(--sky); display: flex; flex-direction: column; gap: 2px; }
+.pc-win span { font: 800 11.5px/1.2 'DM Sans', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--ocean); }
+.pc-win b { font: 800 32px/1.1 'DM Sans', system-ui, sans-serif; letter-spacing: -.02em; color: var(--navy); }
+.pc-win small { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+.pc.rec .pc-win { background: var(--sky); border-color: var(--sky); }
+
+/* savings in the sign-up receipt */
+.sum .win span { font: 800 22px 'DM Sans', system-ui, sans-serif !important; color: var(--navy) !important; }
+@media (max-width: 860px) { .hero.has-offer .offer-stage { order: -1; margin-bottom: 26px; } .hero.has-offer .hero-grid { display: flex; flex-direction: column; } }
