@@ -48,7 +48,7 @@ window.BM = (function () {
     const p = price(t, ft || 0); const sel = o.selected === t.id; const term = TERM[o.billing || billing] || 1; const q = ft ? quote(t, ft, term) : null; const ok = offered(t, term);
     const head = '<span class="pc-line">' + t.line + '</span><h3>' + t.name + '</h3><p class="pc-freq">' + t.freq + '</p>';
     let amt;
-    if (!ft) amt = '<p class="pc-price"><b>$' + t.perFt + '</b><span>per foot, per wash</span></p><div class="pc-win"><span>New members</span><b>First month free</b></div><p class="pc-sub">Enter your boat length to see your price and your savings.</p>';
+    if (!ft) amt = '<p class="pc-price"><b>$' + t.perFt + '</b><span>per foot, per wash</span></p><div class="pc-win pc-win-s"><span>New members</span><b>First month free</b></div><p class="pc-sub">Enter your boat length to see your price and your savings.</p>';
     else if (q.term > 1) amt = '<p class="pc-price"><b>' + money(q.total) + '</b><span> for the year</span></p>' +
       '<p class="pc-pay">13 months of care · like ' + money(q.eqAll) + ' a month</p>' +
       '<div class="pc-win"><span>' + (t.id === 'gold' ? 'Best value · ' : '') + 'You save</span><b>' + money(q.totalSave) + '</b><small>First month free ' + money(q.free) + ' + paying for the year ' + money(q.save) + '</small></div>';
