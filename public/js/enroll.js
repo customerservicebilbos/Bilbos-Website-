@@ -73,15 +73,21 @@
   form.addEventListener('change', (e) => { if (e.target.name === 'kept') { st.kept = e.target.value; err(''); } });
   BM.place(form);
 
-  /* first-wash dates: weekdays from two business days out, three weeks ahead; Operations confirms against real capacity */
-  function holiday(d) {   // New Year's, Memorial Day, July 4, Labor Day, Thanksgiving, Christmas Eve and Day
-    const m = d.getMonth() + 1, day = d.getDate(), w = d.getDay(), nth = Math.ceil(day / 7), last = day + 7 > new Date(d.getFullYear(), m, 0).getDate();
-    return (m === 1 && day === 1) || (m === 7 && day === 4) || (m === 12 && (day === 24 || day === 25)) || (m === 5 && w === 1 && last) || (m === 9 && w === 1 && nth === 1) || (m === 11 && w === 4 && nth === 4);
+  /* first-wash dates: weekdays from two business days out, up to one month from today (the same limit the Command Center
+     applies), skipping the days closed every year (shared membership rules); Operations confirms against real capacity */
+  function holiday(d) {
+    const m = d.getMonth() + 1, day = d.getDate(), w = d.getDay(), dim = new Date(d.getFullYear(), m, 0).getDate();
+    return (window.BM_RULES.closedEveryYear || []).some((h) => h.month === m && (h.day ? h.day === day : h.weekday === w && (h.nth === -1 ? day + 7 > dim : Math.ceil(day / 7) === h.nth)));
+  }
+  function lastDay() {   // one month from today: the same date next month, or that month's last day
+    const n = (window.BM_RULES.terms.versions[window.BM_RULES.terms.current] || {}).firstWashWithinMonths || 1;
+    const t = new Date(); t.setHours(12, 0, 0, 0); const y = t.getFullYear(), mo = t.getMonth() + n; const dim = new Date(y, mo + 1, 0).getDate();
+    return new Date(y, mo, Math.min(t.getDate(), dim), 12);
   }
   function choices() {
-    const out = []; const d = new Date(); d.setHours(12, 0, 0, 0); let skip = 2;
+    const out = []; const d = new Date(); d.setHours(12, 0, 0, 0); let skip = 2; const end = lastDay();
     while (skip > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) skip--; }
-    while (out.length < 12) { if (d.getDay() % 6 && !holiday(d)) out.push(new Date(d)); d.setDate(d.getDate() + 1); }
+    while (d <= end && out.length < 23) { if (d.getDay() % 6 && !holiday(d)) out.push(new Date(d)); d.setDate(d.getDate() + 1); }
     return out;
   }
   const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');

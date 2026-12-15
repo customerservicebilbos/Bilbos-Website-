@@ -69,6 +69,46 @@
     "open": true,
     "about": "The switch for the new member offer. false: website sign-ups under the offer's terms are held for Bryce (no membership, no message); members who already joined keep their terms, billing, referral and records."
   },
+  "closedEveryYear": [
+    {
+      "name": "New Year's Day",
+      "month": 1,
+      "day": 1
+    },
+    {
+      "name": "Memorial Day",
+      "month": 5,
+      "weekday": 1,
+      "nth": -1
+    },
+    {
+      "name": "Independence Day",
+      "month": 7,
+      "day": 4
+    },
+    {
+      "name": "Labor Day",
+      "month": 9,
+      "weekday": 1,
+      "nth": 1
+    },
+    {
+      "name": "Thanksgiving",
+      "month": 11,
+      "weekday": 4,
+      "nth": 4
+    },
+    {
+      "name": "Christmas Eve",
+      "month": 12,
+      "day": 24
+    },
+    {
+      "name": "Christmas Day",
+      "month": 12,
+      "day": 25
+    }
+  ],
   "memberDetailing": 5,
   "memberWaitDays": 60,
   "referral": {
