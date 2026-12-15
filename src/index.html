@@ -75,6 +75,7 @@
     <div data-billsel></div>
     <div class="fit-pick" role="group" aria-label="Which plan fits me"><span>Not sure which plan? How often do you use your boat?</span><button type="button" data-fit="silver">Now and then</button><button type="button" data-fit="gold">Most weekends</button><button type="button" data-fit="platinum">A few times a week</button></div>
     <p class="fit-out" aria-live="polite"></p>
+    <p class="swipe-hint">Swipe to compare plans →</p>
     <div class="plans" id="homePlans"></div>
     <p class="fine">Every new member's first month is free. Monthly: your first payment covers your second month, then you're billed in advance on the 1st. Yearly: one payment for 13 months of care. Payments aren't refundable. Monthly: cancel anytime before your next billing date. Yearly: move your membership to a new boat, or pause once for up to a month. Need us for just one wash? <a href="/vessel-care#one-time">See one-time washes</a> (Classic $10/ft, Premium $15/ft). <a href="/vessel-care#compare">Compare plans in detail</a></p>
   </div>
@@ -151,6 +152,9 @@
     document.querySelector('.fit-out').textContent = FIT[fit]; showFit(); }));
   const draw2 = () => { draw(); showFit(); };
   ft.addEventListener('input', draw2); document.addEventListener('bm:billing', draw2); draw2();
+  // phones: the plan row opens on Gold
+  const toGold = () => { if (innerWidth <= 600) { const g = out.querySelector('.pc.rec'); if (g) out.scrollLeft = g.offsetLeft - (out.clientWidth - g.clientWidth) / 2; } };
+  toGold(); addEventListener('load', toGold);
   try { new IntersectionObserver((es, o) => { if (es.some((x) => x.isIntersecting)) { sessionStorage.setItem('bm-ev-pricing', Date.now()); o.disconnect(); } }).observe(out); } catch (e) {}
 }
 </script>
