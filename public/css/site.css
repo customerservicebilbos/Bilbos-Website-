@@ -809,3 +809,63 @@ p, .lead, .hero .lead { color: var(--ocean-2); }
 /* savings in the sign-up receipt */
 .sum .win span { font: 800 22px 'DM Sans', system-ui, sans-serif !important; color: var(--navy) !important; }
 @media (max-width: 860px) { .hero.has-offer .offer-stage { order: -1; margin-bottom: 26px; } .hero.has-offer .hero-grid { display: flex; flex-direction: column; } }
+
+/* ===== Simple + futuristic (Dec 14 2026 preview) ===== */
+:root { --deep: #06192B; --deep-2: #0B2740; --line-d: rgba(131, 201, 237, .22); --glass: rgba(255, 255, 255, .055); }
+body { font-feature-settings: 'tnum' 1, 'ss01' 1; }
+h1, h2, .offer-h, .pc h3 { letter-spacing: -.035em !important; }
+
+/* hero: deep navy, a slow drifting light, a faint grid */
+.hero.has-offer, .hero.has-offer:not(.has-photo) { background: var(--deep) !important; color: #fff; isolation: isolate; }
+.hero.has-offer::before { content: ''; position: absolute; inset: -20%; z-index: 0; pointer-events: none;
+  background: radial-gradient(38% 46% at 72% 30%, rgba(131, 201, 237, .30), transparent 70%), radial-gradient(30% 40% at 18% 80%, rgba(46, 149, 214, .22), transparent 70%);
+  animation: drift 18s ease-in-out infinite alternate; }
+.hero.has-offer::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; height: auto !important;
+  background-image: linear-gradient(rgba(131, 201, 237, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(131, 201, 237, .07) 1px, transparent 1px);
+  background-size: 56px 56px; -webkit-mask-image: radial-gradient(70% 70% at 60% 40%, #000 30%, transparent 85%); mask-image: radial-gradient(70% 70% at 60% 40%, #000 30%, transparent 85%); }
+@keyframes drift { from { transform: translate3d(-3%, -2%, 0) scale(1); } to { transform: translate3d(4%, 3%, 0) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .hero.has-offer::before { animation: none; } }
+.hero.has-offer .wrap { position: relative; z-index: 1; }
+.hero.has-offer h1 { color: #fff !important; font-size: clamp(40px, 6.4vw, 88px) !important; line-height: .98; font-weight: 800; }
+.hero.has-offer h1 span { color: var(--sky) !important; }
+.hero.has-offer .lead, .hero.has-offer p { color: rgba(234, 246, 252, .78) !important; }
+.hero.has-offer .hero-note { color: rgba(234, 246, 252, .55) !important; }
+.hero.has-offer .hero-alt a { color: var(--sky) !important; }
+.hero.has-offer .cta-row .btn-sky { background: var(--sky) !important; color: var(--deep) !important; border-color: var(--sky) !important; }
+.hero.has-offer .btn-bubble { background: transparent !important; color: #fff !important; border: 1px solid rgba(255, 255, 255, .35) !important; }
+.hero.has-offer .btn-bubble:hover { border-color: var(--sky) !important; color: var(--sky) !important; }
+@media (min-width: 901px) { .hero.has-offer .wrap.hero-grid { grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr) !important; gap: clamp(28px, 4vw, 64px); } }
+@media (max-width: 900px) { .hero.has-offer .wrap.hero-grid { display: flex !important; flex-direction: column; grid-template-columns: none !important; } .hero.has-offer .offer-stage { order: -1; width: 100%; } .hero.has-offer h1 { font-size: clamp(40px, 11vw, 64px) !important; } }
+
+/* the offer: a glass panel, the free month as the biggest thing on the page */
+.hero.has-offer .offer { background: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .03)) !important; border: 1px solid var(--line-d) !important;
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+  padding: clamp(24px, 3vw, 38px) !important; border-radius: 28px !important; color: #fff; }
+.hero.has-offer .offer-tag { background: transparent !important; color: var(--sky) !important; border: 1px solid var(--line-d); letter-spacing: .14em; }
+.hero.has-offer .offer-h { color: #fff !important; font-size: clamp(30px, 3.2vw, 44px) !important; line-height: 1.02; }
+.hero.has-offer .offer-h span { color: var(--sky) !important; }
+.hero.has-offer .offer-calc { background: rgba(6, 25, 43, .55); border: 1px solid var(--line-d); border-radius: 22px; padding: 18px 20px 20px; margin-top: 20px; }
+.hero.has-offer .offer-calc label { color: rgba(234, 246, 252, .85); }
+.hero.has-offer .oc-row button { background: transparent; color: #fff; border: 1px solid var(--line-d); }
+.hero.has-offer .oc-row button:hover { border-color: var(--sky); color: var(--sky); }
+.hero.has-offer .oc-row input { background: transparent; color: #fff; border: 1px solid var(--sky); }
+.hero.has-offer .oc-row em { color: rgba(234, 246, 252, .7); }
+.hero.has-offer .oc-out { margin-top: 18px; }
+.hero.has-offer .oc-out span { color: var(--sky); letter-spacing: .14em; }
+.hero.has-offer .oc-out b { color: #fff; white-space: nowrap; font-size: clamp(56px, 6.2vw, 96px) !important; line-height: .95; letter-spacing: -.045em; margin: 8px 0 6px; }
+.hero.has-offer .oc-out small { color: rgba(234, 246, 252, .6); font-size: 14px; }
+.hero.has-offer .offer .btn { background: var(--sky) !important; color: var(--deep) !important; border: 0 !important; font-size: 18px; padding: 18px 24px; border-radius: 16px; margin-top: 18px; }
+.hero.has-offer .offer .btn:hover { background: #fff !important; }
+.hero.has-offer .offer-fine, .hero.has-offer .offer .offer-fine { color: rgba(234, 246, 252, .55) !important; }
+.hero.has-offer .offer-spots { color: rgba(234, 246, 252, .7) !important; border-top: 1px solid var(--line-d) !important; }
+.hero.has-offer .offer-spots b { color: #fff; }
+
+/* crisper cards and numbers across the site */
+.pc { border-radius: 24px !important; border: 1px solid #D7E6F1 !important; box-shadow: 0 1px 0 rgba(16, 44, 67, .04), 0 24px 48px -32px rgba(16, 44, 67, .35) !important; }
+.pc.rec { border: 1px solid var(--sky) !important; background: linear-gradient(180deg, #F4FBFF, #fff 50%) !important; }
+.pc-price b { font-size: clamp(34px, 3.4vw, 44px) !important; letter-spacing: -.04em; }
+.pc-win b { font-size: clamp(32px, 3.2vw, 40px) !important; letter-spacing: -.04em; }
+.pc.rec .pc-win { background: var(--deep) !important; border-color: var(--deep) !important; }
+.pc.rec .pc-win span { color: var(--sky) !important; } .pc.rec .pc-win b { color: #fff !important; } .pc.rec .pc-win small { color: rgba(234, 246, 252, .7) !important; }
+.bill-sel .bs span { border-radius: 14px !important; }
+.sum .win { background: var(--deep) !important; } .sum .win span { color: #fff !important; } .sum .win span:last-child { color: var(--sky) !important; font-size: 26px !important; }
