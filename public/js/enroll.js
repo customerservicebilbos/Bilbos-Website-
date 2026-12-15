@@ -31,7 +31,7 @@
   const term = () => BM.TERM[BM.getBilling()] || 1;
   const q = () => { const t = tierObj(); return t ? BM.quote(t, ft(), term()) : null; };   // monthly when the plan has no prepaid option
   function authText() { const el = $('#authText'); if (!el) return; const x = q();
-    el.textContent = x && x.term > 1 ? 'I authorize Bilbo\'s Marine to charge my payment method on file with Boatyard ' + BM.money(x.total) + ', once, for my ' + x.term + '-month prepaid membership (' + x.washes + ' washes). Nothing renews or is charged automatically after that. No other fees.' : 'I authorize Bilbo\'s Marine to charge my payment method on file with Boatyard for the first charge shown above and then the monthly membership price, in advance on the 1st of each month, until I cancel. No other fees.'; }
+    el.textContent = x && x.term > 1 ? 'I authorize Bilbo\'s Marine to charge my payment method on file with Boatyard ' + BM.money(x.total) + ', once, for my yearly membership: 13 months of care, the first month free (' + x.washes + ' paid washes plus my free first month). Nothing renews or is charged automatically after that. No other fees.' : 'I authorize Bilbo\'s Marine to charge my payment method on file with Boatyard one month\'s price to start (it pays for my second month; my first month is free), and then the monthly membership price, in advance on the 1st of each month, until I cancel. No other fees.'; }
   if (location.hash === '#join') requestAnimationFrame(() => { const j = document.getElementById('join'); if (j) scrollTo({ top: j.getBoundingClientRect().top + scrollY - 72, behavior: 'instant' }); });
 
   /* steps */
@@ -60,7 +60,7 @@
 
   function drawPick() {
     const n = ft() >= 10 && ft() <= 120 ? ft() : 0;
-    $('#planSub').textContent = n ? 'Your monthly price for a ' + n + ' ft boat is shown on each plan. Choose the one that suits you.' : 'Tell us your boat length above to see your monthly price on each plan.';
+    $('#planSub').textContent = n ? 'Your price for a ' + n + ' ft boat is shown on each plan, and your first month is free. Choose the one that suits you.' : 'Tell us your boat length above to see your monthly price on each plan.';
     $('#pick').innerHTML = BM.TIERS.map((t) => BM.card(t, n, { button: true, selected: st.tier })).join('');
     if (n) $('#planSub').textContent = 'Your price for a ' + n + ' ft boat is shown on each plan' + (term() > 1 ? ', paid once for ' + term() + ' months' : ', billed monthly') + '. Choose the one that suits you.';
   }
@@ -103,7 +103,7 @@
   /* the selected membership, always visible on stages 2 and 3 */
   function miniSum() {
     const t = tierObj(); if (!t) return; const p = BM.price(t, ft()); const x = q();
-    $$('[data-sum]').forEach((el) => { el.innerHTML = '<span><b>' + t.name + '</b> · ' + t.freq.toLowerCase() + ' · ' + ft() + ' ft' + (x.term > 1 ? ' · ' + x.term + ' months prepaid' : '') + '</span><span class="ms-p">' + (x.term > 1 ? BM.money(x.total) + '<small> today</small>' : BM.money(p.monthly) + '<small>/month</small>') + '</span><button type="button" class="ms-ch" data-change>Change</button>'; });
+    $$('[data-sum]').forEach((el) => { el.innerHTML = '<span><b>' + t.name + '</b> · ' + t.freq.toLowerCase() + ' · ' + ft() + ' ft' + (x.term > 1 ? ' · yearly' : ' · first month free') + '</span><span class="ms-p">' + (x.term > 1 ? BM.money(x.total) + '<small> for the year</small>' : BM.money(p.monthly) + '<small>/month</small>') + '</span><button type="button" class="ms-ch" data-change>Change</button>'; });
   }
   form.addEventListener('click', (e) => { if (e.target.closest('[data-change]')) show(1); });
   function drawSum() {
@@ -113,14 +113,16 @@
       row('Contact', c.known ? 'On file' + (c.first ? ' for ' + c.first : '') : [c.first + ' ' + c.last, digits(c.phone).replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3'), c.email].join(' · ')) +
       row('Location', [({ 'Marina': 'At a marina', 'Private dock': 'At my home dock', 'Boat lift': 'On a lift at home', 'Dry storage': 'In dry storage', 'Trailer': 'On a trailer' })[st.kept] || st.kept, form.address.value, form.city.value, form.slip.value && 'Slip ' + form.slip.value].filter(Boolean).join(', ')) +
       row('Preferred first wash days', (st.dates.map(nice).join(', ') || 'Choose above') + (form.flexible.checked ? ' (flexible)' : '')) +
-      (q().term > 1 ? row('Billing', q().term + ' months prepaid · ' + q().washes + ' washes · ' + BM.money(q().eff) + ' per wash') + (BM.perks(t, q().term).length ? row('Member savings', BM.perks(t, q().term).join(' · ')) : '') + row('You save', BM.money(q().save) + ' (' + q().pct + '%)') + row('Pay today', BM.money(q().total), 'tot')
-        : row('Membership', BM.money(p.monthly) + ' / month', 'tot'));
+      '<div class="rc-h"><span>Your savings</span></div>' +
+      (q().term > 1
+        ? row('13 months of care', BM.money(q().regular)) + row('Your first month, free', '−' + BM.money(q().free), 'off') + row('Paying for the year', '−' + BM.money(q().save), 'off') +
+          row('Your payment', BM.money(q().total), 'tot') + row('You save', BM.money(q().totalSave), 'win') + (BM.perks(t, q().term).length ? row('Member savings', BM.perks(t, q().term).join(' · ')) : '')
+        : row('Your first two months', BM.money(2 * p.monthly)) + row('Your first month, free', '−' + BM.money(p.monthly), 'off') +
+          row('Your first payment', BM.money(p.monthly) + ' (for your second month)', 'tot') + row('You save', BM.money(p.monthly), 'win') + row('Then', BM.money(p.monthly) + ' a month, billed on the 1st'));
     authText();
-    if (q().term > 1) { const x = q(); $('#firstCharge').innerHTML = '<b>What happens next.</b> Nothing is charged today. We confirm your first wash date and send you a secure request from Boatyard, our payment provider, to add your payment method. Your prepaid payment of <b>' + BM.money(x.total) + '</b> covers ' + x.washes + ' washes over ' + x.term + ' months, starting with your first wash, which is confirmed once it\'s paid. We\'ll remind you 30 days before your last prepaid wash; nothing renews or charges automatically. If you cancel early, we refund what you paid minus the washes you\'ve received at the monthly rate.'; return; }
-    const fc = BM.firstCharge(t, ft(), st.dates.slice().sort()[0]);
-    $('#firstCharge').innerHTML = '<b>What happens next.</b> Nothing is charged today. We confirm your first wash date and send you a secure request from Boatyard, our payment provider, to add your payment method. Your first wash is confirmed once your first payment is made. ' +
-      (fc ? 'If your first wash is ' + nice(st.dates.slice().sort()[0]) + ', your first charge is <b>' + BM.money(fc.amount) + '</b>' + (fc.washes > 1 ? ' for the ' + fc.washes + ' washes left in ' + fc.month : ' for that wash') + ' (we confirm the exact amount with your reserved date). ' : 'Your first charge covers the washes left in the month of your first wash, never more than one month\'s fee. ') +
-      'After that, ' + BM.money(p.monthly) + ' is billed in advance on the 1st of each month until you cancel.';
+    if (q().term > 1) { const x = q(); $('#firstCharge').innerHTML = '<b>What happens next.</b> Nothing is charged today. We confirm your first wash date and send you a secure request from Boatyard, our payment provider. Your yearly payment of <b>' + BM.money(x.total) + '</b> covers 13 months of care: your free first month, then ' + x.washes + ' paid washes. Your first wash is confirmed once it\'s paid. We\'ll remind you 30 days before your year ends; nothing renews or charges automatically. If you cancel early, we refund what you paid minus the washes you\'ve received, at your plan\'s per-wash price.'; return; }
+    $('#firstCharge').innerHTML = '<b>What happens next.</b> Nothing is charged today. We confirm your first wash date and send you a secure request from Boatyard, our payment provider. Your first payment is <b>' + BM.money(p.monthly) + '</b>: it pays for your second month, and your first month is free. Your first wash is confirmed once it\'s paid. ' +
+      'After that, ' + BM.money(p.monthly) + ' is billed in advance on the 1st of each month until you cancel. Cancel during your free month and we refund your payment minus the washes you\'ve had, at your plan\'s per-wash price.';
   }
 
   function validate(n) {
@@ -180,6 +182,7 @@
     try {
       await BM.submit('vessel-care-enrollment', f);
       const txt = f.sms_consent === 'yes' ? 'by text' : 'by email';
+      { const dt = $('#doneTitle'); const sv = q(); if (dt && sv) dt.textContent = 'You\'re in. Your first month is on us, and you save ' + BM.money(sv.totalSave) + '.'; }
       $('#doneText').textContent = 'Your ' + f.tier + ' membership request is in. Next, we\'ll confirm your first wash date ' + txt + ' and send a secure request from Boatyard, our payment provider, to set up your payment. Your first wash is confirmed once your first payment is complete. Nothing has been charged.';
       try { sessionStorage.setItem('bm-enrolled', f.submitted_at); } catch (x) {}
       show(4);

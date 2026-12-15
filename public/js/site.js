@@ -15,13 +15,14 @@ window.BM = (function () {
      12-month prepaid members also get % off eligible detailing and ceramic coating. Same numbers as the Command Center (shared/vessel-care.js). */
   const PREPAY = { silver: { 6: 5, 12: 10 }, gold: { 6: 8, 12: 15 }, platinum: {} };
   const ANNUAL = { silver: { detailing: 7.5, ceramic: 5 }, gold: { detailing: 10, ceramic: 7.5 } };
-  const TERM = { monthly: 1, prepaid_6: 6, prepaid_12: 12 };
+  const TERM = { monthly: 1, prepaid_12: 12 };   // launch offer (Dec 14 2026 preview): monthly or yearly only
   const offered = (t, term) => term === 1 || PREPAY[t.id][term] != null;
   function quote(t, ft, term) {   // what this plan costs on this billing option
     const per = r2(t.perFt * ft), monthly = r2(per * t.washesYear / 12);
-    if (term === 1 || !offered(t, term)) return { term: 1, per, monthly, washes: null, total: null, save: 0, pct: 0, eff: per };
+    /* Launch offer: every new member's first month is free; they pay for their second month to start. Yearly = 12 paid months + the free month. */
+    if (term === 1 || !offered(t, term)) return { term: 1, per, monthly, washes: null, total: null, save: 0, pct: 0, eff: per, free: monthly, first: monthly, totalSave: monthly };
     const pct = PREPAY[t.id][term], washes = Math.round(t.washesYear * term / 12), full = r2(per * washes), total = r2(full * (1 - pct / 100));
-    return { term, pct, per, monthly, washes, full, total, save: r2(full - total), eff: r2(total / washes), eq: r2(total / term) };
+    return { term, pct, per, monthly, washes, full, total, save: r2(full - total), eff: r2(total / washes), eq: r2(total / term), free: monthly, months: term + 1, regular: r2(full + monthly), totalSave: r2(full - total + monthly), eqAll: r2(total / (term + 1)) };
   }
   let billing = 'monthly';   // monthly by default: no large upfront commitment is ever preselected   // the billing preference shown on every plan card (the selector changes it)
   try { const b = new URLSearchParams(location.search).get('bill'); if (TERM[b]) billing = b; } catch (e) {}
@@ -30,7 +31,7 @@ window.BM = (function () {
   /* the one billing selector */
   function billingSelector() {
     return '<fieldset class="bill-sel"><legend>How would you like to pay?</legend><div class="bs-opts">' +
-      [['monthly', 'Monthly', 'Billed on the 1st · cancel anytime'], ['prepaid_6', '6 months', 'Prepay and save up to 8%'], ['prepaid_12', '12 months', 'Save up to 15% + member savings']]
+      [['monthly', 'Monthly', 'First month free · cancel anytime'], ['prepaid_12', 'Yearly', '13 months of care · one payment']]
         .map(([v, a, b]) => '<label class="bs' + (v === 'prepaid_12' ? ' best' : '') + '"><input type="radio" name="billing" value="' + v + '"' + (v === billing ? ' checked' : '') + '><span><b>' + a + '</b><small>' + b + '</small></span></label>').join('') + '</div></fieldset>';
   }
   document.addEventListener('change', (e) => { if (e.target.name === 'billing') setBilling(e.target.value); });
@@ -47,13 +48,13 @@ window.BM = (function () {
     const p = price(t, ft || 0); const sel = o.selected === t.id; const term = TERM[o.billing || billing] || 1; const q = ft ? quote(t, ft, term) : null; const ok = offered(t, term);
     const head = '<span class="pc-line">' + t.line + '</span><h3>' + t.name + '</h3><p class="pc-freq">' + t.freq + '</p>';
     let amt;
-    if (!ft) amt = '<p class="pc-price"><b>$' + t.perFt + '</b><span>per foot, per wash</span></p><p class="pc-sub">' + (term > 1 && ok ? 'Save ' + PREPAY[t.id][term] + '% when you prepay ' + term + ' months. ' : '') + 'Enter your boat length to see your price.</p>';
-    else if (q.term > 1) amt = '<p class="pc-price"><s>' + money(q.monthly) + '</s> <b>' + money(q.eq) + '</b><span>/month</span></p>' +
-      '<p class="pc-pay">Pay <b>' + money(q.total) + '</b> today for ' + term + ' months · ' + q.washes + ' washes</p>' +
-      (t.id === 'gold' && term === 12 ? '<p class="pc-best">Our best savings package</p>' : '') + '<p class="pc-saved">You save ' + money(q.save) + ' (' + q.pct + '%)</p><p class="pc-sub">' + money(q.eff) + ' per wash · ' + money(ONE_TIME.classic * ft) + ' for a one-time wash</p>';
-    else amt = '<p class="pc-price"><b>' + money(p.monthly) + '</b><span>/month</span></p><p class="pc-sub">' + money(p.per) + ' per wash · <span class="pc-save">save ' + save(t) + '%</span> vs a ' + money(ONE_TIME.classic * ft) + ' one-time wash</p>' +
-      (term > 1 && !ok ? '<p class="pc-note">Billed monthly. Prepaid isn\'t offered on Platinum.</p>' : '') +
-      (term === 1 && PREPAY[t.id][12] ? (() => { const a = quote(t, ft, 12); return '<p class="pc-note">Prepay 12 months and save <b>' + money(a.save) + '</b> (' + a.pct + '%)</p>'; })() : '');
+    if (!ft) amt = '<p class="pc-price"><b>$' + t.perFt + '</b><span>per foot, per wash</span></p><p class="pc-free">Your first month is free</p><p class="pc-sub">Enter your boat length to see your price.</p>';
+    else if (q.term > 1) amt = '<p class="pc-price"><b>' + money(q.total) + '</b><span> for the year</span></p>' +
+      '<p class="pc-pay">13 months of care · like ' + money(q.eqAll) + ' a month</p>' +
+      (t.id === 'gold' ? '<p class="pc-best">Best value</p>' : '') + '<p class="pc-saved">You save ' + money(q.totalSave) + '</p><p class="pc-sub">First month free (' + money(q.free) + ') + paying for the year (' + money(q.save) + ')</p>';
+    else amt = '<p class="pc-price"><b>' + money(p.monthly) + '</b><span>/month</span></p><p class="pc-free">Your first month is free: a ' + money(p.monthly) + ' value</p><p class="pc-sub">' + money(p.per) + ' a wash · one-time wash ' + money(ONE_TIME.classic * ft) + '</p>' +
+      (term > 1 && !ok ? '<p class="pc-note">Billed monthly. Yearly isn\'t offered on Platinum.</p>' : '') +
+      (term === 1 && PREPAY[t.id][12] ? (() => { const a = quote(t, ft, 12); return '<p class="pc-note">Pay for the year and save <b>' + money(a.save) + '</b> more</p>'; })() : '');
     const pk = ok ? perks(t, term) : []; amt += pk.length ? '<ul class="pc-perks">' + pk.map((x) => '<li>' + x + '</li>').join('') + '</ul>' : '';
     const act = o.button ? '<span class="pc-cta">' + (sel ? 'Selected' : 'Choose ' + t.name) + '</span>' : '<a class="btn ' + (t.pop ? 'btn-navy' : 'btn-line') + '" href="' + o.href(t) + '">Choose ' + t.name + '</a>';
     const inner = head + amt + '<p class="pc-fit">' + t.fit + '</p>' + act;
@@ -88,11 +89,8 @@ window.BM = (function () {
   }
   /* the first charge, collected before the first wash: the washes left in that calendar month on the plan's cadence,
      never more than one month's fee. The Command Center recalculates it from the date actually reserved. */
-  function firstCharge(t, ft, firstIso) {
-    const p = price(t, ft); if (!firstIso) return null;
-    const d = new Date(firstIso + 'T12:00:00Z'); const m = d.getUTCMonth(); let n = 1;
-    while (t.step && n < t.max) { d.setUTCDate(d.getUTCDate() + t.step); if (d.getUTCMonth() !== m) break; n++; }
-    return { washes: n, amount: Math.min(p.monthly, r2(n * p.per)), month: new Date(firstIso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' }) };
+  function firstCharge(t, ft) {   // launch offer: the first payment is one month's price, for the second month; the first month is free
+    const p = price(t, ft); return { amount: p.monthly, free: p.monthly };
   }
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 

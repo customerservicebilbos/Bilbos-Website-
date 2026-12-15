@@ -71,15 +71,16 @@ def length_ctl(m):
 
 PAYOFF = """<section class="band payoff" id="payoff"><div class="wrap">
 <span class="kicker">Member benefits</span><h2>Membership pays off.</h2>
-<p class="lead">Every Vessel Care member pays less per wash than a one-time wash and saves on detailing. Prepay and you save more: Gold 12 months is our best savings package.</p>
+<p class="lead">Every new member's first month is free. After that, members pay less per wash than a one-time wash and save on detailing. Pay for the year and you save more: Gold yearly is our best value.</p>
 <div class="po-grid">
 <div class="po"><b class="po-big">Up to 40%</b><h3>Preferred wash pricing</h3><p>$8, $7 or $6 per foot per wash, against $10 for a one-time Classic wash.</p><p class="po-who">Every plan, any billing</p></div>
-<div class="po"><b class="po-big">Up to 15%</b><h3>Prepaid savings</h3><p>Pay for 6 or 12 months up front and save on every wash. Gold 12 months saves 15%.</p><p class="po-who">Silver and Gold · 6 or 12 months</p></div>
-<div class="po po-gold"><b class="po-big">Up to 10%</b><h3>Off eligible detailing</h3><p>Clean &amp; Protect, Correct &amp; Protect or Restore &amp; Protect: 5% for every member (monthly members after 60 days), 7.5% with Silver 12 months, 10% with Gold 12 months.</p><p class="po-who">All members</p></div>
-<div class="po po-gold"><b class="po-big">Up to 7.5%</b><h3>Off ceramic coating</h3><p>Lock in the finish: 7.5% off with Gold, 5% with Silver.</p><p class="po-who">12-month prepaid members</p></div>
-<div class="po"><b class="po-big">Up to $150</b><h3>Referral rewards</h3><p>Refer a friend who joins and get 50% off one of your washes once they've been a member for 60 days.</p><p class="po-who">All members</p></div>
+<div class="po"><b class="po-big">1 month free</b><h3>Your first month</h3><p>Two months of boat care, pay for one. Your first payment covers your second month.</p><p class="po-who">Every new member, every plan</p></div>
+<div class="po"><b class="po-big">13 months</b><h3>Pay for the year</h3><p>One payment, 13 months of care, and your rate is locked for the year. Gold saves 15%, Silver 10%.</p><p class="po-who">Silver and Gold</p></div>
+<div class="po po-gold"><b class="po-big">Up to 10%</b><h3>Off eligible detailing</h3><p>Clean &amp; Protect, Correct &amp; Protect or Restore &amp; Protect: 5% for every member (monthly members after 60 days), 7.5% with Silver yearly, 10% with Gold yearly.</p><p class="po-who">All members</p></div>
+<div class="po po-gold"><b class="po-big">Up to 7.5%</b><h3>Off ceramic coating</h3><p>Lock in the finish: 7.5% off with Gold, 5% with Silver.</p><p class="po-who">Yearly members</p></div>
+<div class="po"><b class="po-big">$150</b><h3>Referral rewards</h3><p>Give a friend their first month free and get $150 off your next month once they've been a member for 60 days.</p><p class="po-who">All members</p></div>
 </div>
-<p class="fine">Detailing and ceramic coating savings apply to eligible services for active members in good standing; prepaid members save right away, monthly members after 60 days of paid membership. Ceramic coating savings are for 12-month prepaid members. One referral reward per wash. They don't apply to subcontractor services, hauling, parts or specialty work, and can't be combined with other promotions. See the <a href="/terms">membership terms</a>.</p>
+<p class="fine">Detailing and ceramic coating savings apply to eligible services for active members in good standing; prepaid members save right away, monthly members after 60 days of paid membership. Ceramic coating savings are for yearly members. Referral rewards apply after your friend reaches 60 days and $500 of paid service. They don't apply to subcontractor services, hauling, parts or specialty work, and can't be combined with other promotions. See the <a href="/terms">membership terms</a>.</p>
 </div></section>"""
 CARE = """<section class="band care" id="customer-care"><div class="wrap care-wrap">
 <div class="care-copy">
@@ -144,7 +145,7 @@ FOOTER = '''<footer class="ftr"><div class="wrap">
 </div>
 <div class="legal"><span>&copy; <span data-year>2026</span> Bilbo's Marine</span><span><a href="/terms">Membership terms</a> &nbsp;·&nbsp; <a href="/cancel">Cancel membership</a> &nbsp;·&nbsp; <a href="/privacy">Privacy and text messaging</a></span></div>
 </div></footer>
-<a class="m-cta" href="/vessel-care#join" id="mcta">See my monthly pricing</a>'''
+<a class="m-cta" href="/vessel-care#join" id="mcta">See my price · first month free</a>'''
 
 def build():
     for name, (title, desc, active) in PAGES.items():
