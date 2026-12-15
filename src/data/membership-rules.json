@@ -5,21 +5,21 @@
     "silver": {
       "name": "Silver",
       "perFt": 8,
-      "washesPerYear": 12,
+      "washesPerMonth": 1,
       "freeWashes": 1,
       "stepDays": 0
     },
     "gold": {
       "name": "Gold",
       "perFt": 7,
-      "washesPerYear": 26,
+      "washesPerMonth": 2,
       "freeWashes": 2,
       "stepDays": 14
     },
     "platinum": {
       "name": "Platinum",
       "perFt": 6,
-      "washesPerYear": 48,
+      "washesPerMonth": 4,
       "freeWashes": 4,
       "stepDays": 7
     }
@@ -83,7 +83,7 @@
       "cap": 200,
       "afterPayments": 2,
       "yearlyAfterMonths": 1,
-      "basis": "the referrer's next month, earned after the friend's second payment (a yearly friend: one month into their paid year)"
+      "basis": "50% of the referring member's monthly membership payment (a yearly member: their yearly price / 12; anyone else: their monthly price), earned after the friend's second payment (a yearly friend: one month into their paid year)"
     }
   },
   "terms": {
@@ -93,7 +93,12 @@
         "offer": null,
         "prepaidTerms": [],
         "refunds": "prorated",
-        "referral": "wash60"
+        "referral": "wash60",
+        "washesPerYear": {
+          "silver": 12,
+          "gold": 26,
+          "platinum": 48
+        }
       },
       "VC-TERMS-2026-12C": {
         "offer": null,
@@ -102,7 +107,12 @@
           12
         ],
         "refunds": "prorated",
-        "referral": "wash60"
+        "referral": "wash60",
+        "washesPerYear": {
+          "silver": 12,
+          "gold": 26,
+          "platinum": 48
+        }
       },
       "VC-TERMS-2026-12D": {
         "offer": "firstMonthFree",
@@ -112,7 +122,9 @@
         "refunds": "none",
         "referral": "month50",
         "pauseMonths": 1,
-        "transferToNewBoat": true
+        "transferToNewBoat": true,
+        "washSchedule": "per calendar month (tiers.washesPerMonth); paid months get exactly that many",
+        "firstWashWithinMonths": 1
       }
     }
   }

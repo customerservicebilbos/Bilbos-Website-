@@ -6,9 +6,9 @@
 window.BM = (function () {
   const R = window.BM_RULES; const RT = R.tiers; const CUR = R.terms.versions[R.terms.current];
   const TIERS = [
-    { id: 'silver', name: 'Silver', perFt: RT.silver.perFt, washesYear: RT.silver.washesPerYear, freeWashes: RT.silver.freeWashes, freq: 'One wash a month', line: 'Essential monthly care', fit: 'For boats that are covered or used now and then.', step: 0, max: 1 },
-    { id: 'gold', name: 'Gold', perFt: RT.gold.perFt, washesYear: RT.gold.washesPerYear, freeWashes: RT.gold.freeWashes, freq: 'A wash every 14 days', line: 'Recommended', fit: 'For boats in the water and used regularly. Twice the care of Silver at a lower price per wash.', pop: true, step: 14, max: 3 },
-    { id: 'platinum', name: 'Platinum', perFt: RT.platinum.perFt, washesYear: RT.platinum.washesPerYear, freeWashes: RT.platinum.freeWashes, freq: 'Four washes every calendar month', line: 'Our highest frequency', fit: 'For boats used often, or kept spotless at all times.', step: 7, max: 4 }
+    { id: 'silver', name: 'Silver', perFt: RT.silver.perFt, washesYear: RT.silver.washesPerMonth * 12, freeWashes: RT.silver.freeWashes, freq: 'One wash every calendar month', line: 'Essential monthly care', fit: 'For boats that are covered or used now and then.', step: 0, max: 1 },
+    { id: 'gold', name: 'Gold', perFt: RT.gold.perFt, washesYear: RT.gold.washesPerMonth * 12, freeWashes: RT.gold.freeWashes, freq: 'Two washes every calendar month', line: 'Recommended', fit: 'For boats in the water and used regularly. Twice the care of Silver at a lower price per wash.', pop: true, step: 14, max: 3 },
+    { id: 'platinum', name: 'Platinum', perFt: RT.platinum.perFt, washesYear: RT.platinum.washesPerMonth * 12, freeWashes: RT.platinum.freeWashes, freq: 'Four washes every calendar month', line: 'Our highest frequency', fit: 'For boats used often, or kept spotless at all times.', step: 7, max: 4 }
   ];
   const money = (n) => '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
   const r2 = (x) => Math.round(x * 100) / 100;
@@ -49,7 +49,7 @@ window.BM = (function () {
   /* one plan card, used on the home page and as stage 1 of enrollment. `ft` 0 = no length yet. */
   function card(t, ft, o = {}) {
     const p = price(t, ft || 0); const sel = o.selected === t.id; const term = TERM[o.billing || billing] || 1; const q = ft ? quote(t, ft, term) : null; const ok = offered(t, term);
-    const FQ = { silver: { w: [1, 0, 0, 0], big: 'Once a month', sub: '1 wash a month' }, gold: { w: [1, 0, 1, 0], big: 'Every 2 weeks', sub: '2 washes a month' }, platinum: { w: [1, 1, 1, 1], big: 'Every week', sub: '4 washes a month' } }[t.id];
+    const FQ = { silver: { w: [1, 0, 0, 0], big: 'Once a month', sub: '1 wash a month' }, gold: { w: [1, 0, 1, 0], big: 'Twice a month', sub: '2 washes a month' }, platinum: { w: [1, 1, 1, 1], big: '4 times a month', sub: '4 washes a month' } }[t.id];
     const fq = FQ ? '<div class="pc-fq"><div class="fq-w" aria-hidden="true">' + FQ.w.map((x, i) => '<i class="' + (x ? 'on' : '') + '"><small>Wk ' + (i + 1) + '</small></i>').join('') + '</div><b>' + FQ.big + '</b><span>' + FQ.sub + '</span></div>' : '<p class="pc-freq">' + t.freq + '</p>';
     const head = '<span class="pc-line">' + t.line + '</span><h3>' + t.name + '</h3>' + fq;
     let amt;

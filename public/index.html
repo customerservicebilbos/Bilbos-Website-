@@ -52,9 +52,9 @@
     <span class="kicker">The new member offer</span>
     <h2>How it works. <span>No catch.</span></h2>
     <ol class="ho-steps">
-      <li><b class="ho-n">1</b><h3>You join and pay for one month.</h3><p>That's your plan's normal monthly price. <span class="ho-ex">On a 35 ft boat on Gold: <b data-ho="pay">$530.83</b>.</span></p></li>
+      <li><b class="ho-n">1</b><h3>You join and pay for one month.</h3><p>That's your plan's normal monthly price. <span class="ho-ex">On a 35 ft boat on Gold: <b data-ho="pay">$490</b>.</span></p></li>
       <li><b class="ho-n">2</b><h3>Your first month is free.</h3><p>We start washing your boat right away. You don't pay anything for this month.</p></li>
-      <li><b class="ho-n">3</b><h3>Your payment covers month two.</h3><p>So you get two months of boat care for the price of one. <span class="ho-ex">You save <b data-ho="save">$530.83</b>.</span></p></li>
+      <li><b class="ho-n">3</b><h3>Your payment covers month two.</h3><p>So you get two months of boat care for the price of one. <span class="ho-ex">You save <b data-ho="save">$490</b>.</span></p></li>
       <li><b class="ho-n">4</b><h3>Then it's month to month.</h3><p>You're billed on the 1st of each month. Stop anytime. No contract.</p></li>
     </ol>
     <div class="ho-more">
@@ -186,7 +186,7 @@
     <div class="faq">
       <h3>Questions</h3>
       <details><summary>What's included in a maintenance wash?</summary><p>A thorough professional wash of your boat's exterior and deck with marine-safe products, to keep salt, grime and buildup off between trips. Detailing, waxing and repairs are separate services.</p></details>
-      <details><summary>Which plan should I choose?</summary><p>For boats that stay in the water and get used regularly, we recommend Gold: a wash every 14 days, at a lower price per wash than Silver. Silver suits boats that are covered or used now and then. Platinum is for boats used often.</p></details>
+      <details><summary>Which plan should I choose?</summary><p>For boats that stay in the water and get used regularly, we recommend Gold: two washes every calendar month, at a lower price per wash than Silver. Silver suits boats that are covered or used now and then. Platinum is for boats used often.</p></details>
       <details><summary>How does billing work?</summary><p>Your first month is free. Your first payment, one month's price, pays for your second month and is collected through Boatyard, our secure payment provider, before your first wash. After that you're billed in advance on the 1st of each month. Or pay once for the year and get 13 months of care.</p></details>
       <details><summary>What if I cancel during my free month?</summary><p>You can cancel anytime before your next billing date. Payments aren't refunded, but you still get the month you paid for.</p></details>
       <details><summary>Can I get a refund on a yearly membership?</summary><p>No. Yearly memberships aren't refundable. If you sell or replace your boat, your membership moves to your new boat, and you can pause once for up to a month.</p></details>
@@ -221,7 +221,7 @@
   const draw = () => { const n = Math.max(0, Math.min(120, Math.round(parseFloat(ft.value) || 0))); const ok = n >= 10;
     out.innerHTML = BM.TIERS.map((t) => BM.card(t, ok ? n : 0, { href: (x) => '/vessel-care?plan=' + x.id + (ok ? '&ft=' + n : '') + '&bill=' + BM.getBilling() + '#join' })).join(''); };
   let fit = '';
-  const FIT = { silver: 'Silver fits: one wash a month keeps a covered or lightly used boat clean.', gold: 'Gold fits: a wash every 2 weeks stops salt from building up between trips. It\'s the plan we recommend.', platinum: 'Platinum fits: a wash every week keeps a busy boat spotless.' };
+  const FIT = { silver: 'Silver fits: one wash a month keeps a covered or lightly used boat clean.', gold: 'Gold fits: two washes a month stops salt from building up between trips. It\'s the plan we recommend.', platinum: 'Platinum fits: four washes a month keeps a busy boat spotless.' };
   const showFit = () => { out.querySelectorAll('.pc').forEach((c, i) => c.classList.toggle('fit-hi', !!fit && BM.TIERS[i].id === fit)); };
   document.querySelectorAll('[data-fit]').forEach((b) => b.addEventListener('click', () => { fit = b.dataset.fit;
     document.querySelectorAll('[data-fit]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
