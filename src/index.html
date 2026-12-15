@@ -14,9 +14,11 @@
       <h2 class="offer-h">Two months of boat care. <span>Pay for one.</span></h2>
       <p>Join Vessel Care and your first month is free.</p>
       <div class="offer-calc">
-        <label for="offerFt">How long is your boat?</label>
-        <div class="oc-row"><button type="button" data-oc="-1" aria-label="Shorter">−</button><input id="offerFt" type="number" inputmode="numeric" min="10" max="120" value="35" aria-label="Boat length in feet"><button type="button" data-oc="1" aria-label="Longer">+</button><em>feet</em></div>
-        <div class="oc-out" aria-live="polite"><span>Your free month on Gold</span><b id="offerVal">$530.83</b><small id="offerAll">On Silver $280 · on Platinum $840</small></div>
+        <p class="oc-big">First month free</p>
+        <ul class="oc-plans"><li><b>Silver</b><span>1 free wash</span></li><li class="g"><b>Gold</b><span>2 free washes</span></li><li><b>Platinum</b><span>4 free washes</span></li></ul>
+        <label for="offerFt" class="oc-lab">How long is your boat?</label>
+        <div class="oc-row"><button type="button" data-oc="-1" aria-label="Shorter">−</button><span class="oc-in"><input id="offerFt" type="number" inputmode="numeric" min="10" max="120" placeholder="35" aria-label="Boat length in feet"><em>ft</em></span><button type="button" data-oc="1" aria-label="Longer">+</button></div>
+        <p class="oc-val" aria-live="polite" id="offerVal">Enter your length to see what your free month is worth.</p>
       </div>
       <a class="btn btn-sky btn-lg" id="offerGo" href="/vessel-care?plan=gold&amp;ft=35#join">Claim my free month</a>
       <p class="offer-fine">No contract. Cancel anytime. <a href="#how-offer">How it works</a></p>
