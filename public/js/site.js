@@ -138,7 +138,7 @@ window.BM = (function () {
   /* simple scroll reveal: sections and cards rise in as they come into view (off for reduced motion) */
   try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    const go = () => document.querySelectorAll('.ho-steps li, .wg-grid li, .po, .svc-c, .faq details, .care-phone').forEach((el) => {
+    const go = () => document.querySelectorAll('.ho-steps li, .wg-grid li, .po, .svc-c, .care-phone').forEach((el) => {
       if (el.closest('.hero')) return; const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
       el.classList.add('rv'); el.style.transitionDelay = Math.min(sib, 5) * 70 + 'ms'; io.observe(el); });
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
