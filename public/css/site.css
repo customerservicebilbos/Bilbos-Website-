@@ -1080,3 +1080,13 @@ footer p, footer li, footer span, footer a, .ft p, .ft li, .ft span, .ft a { col
 .vc-top .checks li { position: relative; padding-left: 32px; margin: 0 0 10px; color: rgba(234, 246, 252, .85) !important; font-size: 17px; }
 .vc-top .checks li::before { content: '✓'; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--sky); background: rgba(131, 201, 237, .16); }
 .vc-top .hi { color: var(--head); }
+
+/* ===== Page transition: the header stays still, the page fades and glides into place ===== */
+@view-transition { navigation: auto; }
+.hdr { view-transition-name: site-header; }
+::view-transition-group(site-header), ::view-transition-old(site-header), ::view-transition-new(site-header) { animation: none; }
+::view-transition-old(root) { animation: vt-out .2s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in .42s cubic-bezier(.16, 1, .3, 1) .04s both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-8px); filter: blur(2px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

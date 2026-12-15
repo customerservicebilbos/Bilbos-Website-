@@ -21,7 +21,7 @@
       if (a && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && (!a.target || a.target === '_self')) {
         var href = a.getAttribute('href') || '', url = null;
         if (href && href.charAt(0) !== '#' && !/^(tel|mailto|sms):/i.test(href)) { try { url = new URL(href, location.href); } catch (er) {} }
-        if (url && url.origin === location.origin && !(url.pathname === location.pathname && url.hash)) { e.preventDefault(); setTimeout(function () { location.href = url.href; }, 430); }
+        if (url && url.origin === location.origin && !(url.pathname === location.pathname && url.hash)) { e.preventDefault(); setTimeout(function () { location.href = url.href; }, 160); }
       }
       return;
     }
