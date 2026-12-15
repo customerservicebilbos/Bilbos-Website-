@@ -1346,3 +1346,33 @@ html.wl-on .wl { visibility: visible; transform: none; transition: none; }
   #join .f input, #join .f select { font-size: 17px !important; min-height: 52px; }
   #join .nav-row .btn-lg { width: 100%; }
 }
+
+/* the free month, big, once a length is typed (computer and phone) */
+.hero.has-offer .oc-val.has { margin-top: 18px !important; }
+.oc-val .oc-k { display: block; font: 800 12.5px/1.2 'DM Sans', system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--sky) !important; }
+.oc-val .oc-amt { display: block; margin-top: 6px; font: 800 clamp(56px, 6vw, 88px)/.95 'DM Sans', system-ui, sans-serif !important; letter-spacing: -.045em; color: #fff !important; white-space: nowrap; }
+@media (max-width: 600px) { .oc-val .oc-amt { font-size: 60px !important; } }
+
+@media (max-width: 600px) {
+  /* no sideways swiping except the plans */
+  .rv-strip { display: grid !important; grid-auto-flow: row !important; grid-auto-columns: auto !important; grid-template-columns: 1fr !important; overflow: visible !important; gap: 12px !important; }
+  .rv-strip .rv-card:nth-child(n+4) { display: none; }
+  .rv-card blockquote { flex: none !important; }
+  .svx { display: grid !important; grid-template-columns: 1fr !important; overflow: visible !important; margin: 26px 0 0 !important; padding: 0 !important; gap: 14px !important; }
+  .svx .svc-c { padding: 22px 20px !important; }
+  .svx .svc-c p { margin-bottom: 14px !important; }
+  /* member benefits: back on phones, styled like 'Every visit, the same care' */
+  #payoff { display: block !important; position: relative; isolation: isolate; overflow: hidden; background: var(--deep) !important; }
+  #payoff::before { content: ''; position: absolute; inset: -20%; z-index: -1; pointer-events: none;
+    background: radial-gradient(34% 44% at 80% 20%, rgba(131, 201, 237, .22), transparent 70%), radial-gradient(30% 40% at 10% 90%, rgba(46, 149, 214, .2), transparent 70%); }
+  #payoff h2 { color: #fff !important; } #payoff h2 span { color: var(--sky) !important; }
+  #payoff .kicker { color: var(--sky) !important; } #payoff .kicker::before { background: var(--sky) !important; }
+  #payoff .lead { color: rgba(234, 246, 252, .82) !important; }
+  #payoff .po-grid { display: grid !important; grid-template-columns: 1fr !important; overflow: visible !important; margin: 22px 0 0 !important; padding: 0 !important; gap: 0 !important; }
+  #payoff .po { padding: 16px 0 !important; border: 0 !important; border-bottom: 1px solid rgba(131, 201, 237, .15) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+  #payoff .po:last-child { border-bottom: 0 !important; }
+  #payoff .po-big { display: block; font-size: 26px !important; color: var(--sky) !important; margin-bottom: 4px; }
+  #payoff .po h3 { color: #fff !important; font-size: 18px !important; margin: 0 0 4px !important; }
+  #payoff .po p { color: rgba(234, 246, 252, .75) !important; font-size: 15px !important; margin: 0 !important; }
+  #payoff .po .po-who { color: var(--sky) !important; font-size: 13px !important; margin-top: 6px !important; }
+}

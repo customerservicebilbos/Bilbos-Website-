@@ -10,9 +10,10 @@
   const draw = () => {
     const raw = parseFloat(inp.value), n = Math.round(raw);
     document.querySelectorAll('.ho-ex').forEach((x) => { if (n >= 10 && n <= 120) x.firstChild.textContent = x.firstChild.textContent.replace(/\d+ ft/, n + ' ft'); });
-    if (!(n >= 10 && n <= 120)) { val.innerHTML = inp.value ? 'Enter a length from 10 to 120 feet.' : 'Enter your length to see what your free month is worth.'; return; }
+    if (!(n >= 10 && n <= 120)) { val.classList.remove('has'); val.innerHTML = inp.value ? 'Enter a length from 10 to 120 feet.' : 'Enter your length to see what your free month is worth.'; return; }
     const g = BM.price(T('gold'), n).monthly;
-    val.innerHTML = 'On your ' + n + ' ft boat, that\'s <b>' + BM.money(g) + '</b> free on Gold.';
+    val.innerHTML = '<span class="oc-k">Your free month on Gold, ' + n + ' ft</span><b class="oc-amt">' + BM.money(g) + '</b>';
+    val.classList.add('has');
     document.querySelectorAll('[data-ho=pay],[data-ho=save]').forEach((x) => { x.textContent = BM.money(g); });
     go.href = '/vessel-care?plan=gold&ft=' + n + '#join';
     const mc = document.getElementById('mcta'); if (mc && !/#join$/.test(location.pathname) && mc.getAttribute('href').indexOf('/vessel-care') === 0) mc.href = '/vessel-care?plan=gold&ft=' + n + '#join';
