@@ -46,7 +46,7 @@ window.BM = (function () {
   /* one plan card, used on the home page and as stage 1 of enrollment. `ft` 0 = no length yet. */
   function card(t, ft, o = {}) {
     const p = price(t, ft || 0); const sel = o.selected === t.id; const term = TERM[o.billing || billing] || 1; const q = ft ? quote(t, ft, term) : null; const ok = offered(t, term);
-    const FQ = { silver: { w: [1, 0, 0, 0], big: 'Once a month', sub: '1 wash a month' }, gold: { w: [1, 0, 1, 0], big: 'Every 2 weeks', sub: '2 to 3 washes a month' }, platinum: { w: [1, 1, 1, 1], big: 'Every week', sub: '4 washes a month' } }[t.id];
+    const FQ = { silver: { w: [1, 0, 0, 0], big: 'Once a month', sub: '1 wash a month' }, gold: { w: [1, 0, 1, 0], big: 'Every 2 weeks', sub: '2 washes a month' }, platinum: { w: [1, 1, 1, 1], big: 'Every week', sub: '4 washes a month' } }[t.id];
     const fq = FQ ? '<div class="pc-fq"><div class="fq-w" aria-hidden="true">' + FQ.w.map((x, i) => '<i class="' + (x ? 'on' : '') + '"><small>Wk ' + (i + 1) + '</small></i>').join('') + '</div><b>' + FQ.big + '</b><span>' + FQ.sub + '</span></div>' : '<p class="pc-freq">' + t.freq + '</p>';
     const head = '<span class="pc-line">' + t.line + '</span><h3>' + t.name + '</h3>' + fq;
     let amt;
