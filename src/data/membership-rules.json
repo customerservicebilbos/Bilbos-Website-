@@ -164,7 +164,15 @@
         "pauseMonths": 1,
         "transferToNewBoat": true,
         "washSchedule": "per calendar month (tiers.washesPerMonth); paid months get exactly that many",
-        "firstWashWithinMonths": 1
+        "firstWashWithinMonths": 1,
+        "failedPayments": {
+          "graceDays": 7,
+          "retryDays": [
+            3,
+            7
+          ],
+          "cancelAfterUnpaidMonths": 2
+        }
       }
     }
   }

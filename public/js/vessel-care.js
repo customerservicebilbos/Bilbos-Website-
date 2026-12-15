@@ -43,7 +43,7 @@ var VesselCare = (function () {
       "versions": {
         "VC-TERMS-2026-12B": { "offer": null, "prepaidTerms": [], "refunds": "prorated", "referral": "wash60", "washesPerYear": { "silver": 12, "gold": 26, "platinum": 48 } },
         "VC-TERMS-2026-12C": { "offer": null, "prepaidTerms": [6, 12], "refunds": "prorated", "referral": "wash60", "washesPerYear": { "silver": 12, "gold": 26, "platinum": 48 } },
-        "VC-TERMS-2026-12D": { "offer": "firstMonthFree", "prepaidTerms": [12], "refunds": "none", "referral": "month50", "pauseMonths": 1, "transferToNewBoat": true, "washSchedule": "per calendar month (tiers.washesPerMonth); paid months get exactly that many", "firstWashWithinMonths": 1 }
+        "VC-TERMS-2026-12D": { "offer": "firstMonthFree", "prepaidTerms": [12], "refunds": "none", "referral": "month50", "pauseMonths": 1, "transferToNewBoat": true, "washSchedule": "per calendar month (tiers.washesPerMonth); paid months get exactly that many", "firstWashWithinMonths": 1, "failedPayments": { "graceDays": 7, "retryDays": [3, 7], "cancelAfterUnpaidMonths": 2 } }
       }
     }
   };
@@ -168,7 +168,7 @@ var VesselCare = (function () {
     // freeThrough: the planned day of the last complimentary wash; paidMonth: the billing month the first payment covers
     // the dates people see: weekends and the yearly holidays moved the way the Operations planner moves them (a regular wash day stays
     // in its month); one-off closures and full days can still move a wash when it is booked
-    var shownFree = sch.free.map(function (d, i) { return i === 0 ? d : openDay(d, false); }), shownPaid = sch.paid[0].dates.map(function (d) { return openDay(d, !sch.paid[0].spread); });
+    var shownFree = sch.free.map(function (d, i) { return i === 0 ? d : openDay(d, false); }), shownPaid = sch.paid[0].dates.map(function (d) { return openDay(d, true); });   // a paid wash stays in its month (or before it)
     var out = { terms: RULES.terms.current, offer: 'firstMonthFree', freeFrom: firstDate, freeThrough: shownFree[shownFree.length - 1], freeDates: shownFree, firstPaidDates: shownPaid, freeWashes: t.freeWashes, paidMonth: paidMonth, fee: fee, perWash: per };
     if (term) {
       if ((RULES.terms.versions[RULES.terms.current].prepaidTerms || []).indexOf(+term) < 0) return null;
@@ -182,25 +182,51 @@ var VesselCare = (function () {
     }
     return out;
   }
-  /* The new-offer wash entitlement (Option B, approved Dec 15), before weekend, holiday and capacity moves:
-     • free: the first N wash days from the first wash (Silver 1, Gold 2, Platinum 4), all complimentary;
-     • paid: one allocation of N washes per billing month, starting with the month after the month of the last free wash
-       (the month the first payment covers). When the free washes end partway through a month, that first paid allocation
-       is spread evenly from the last free wash to the first regular wash day of the month after it, so there is no break
-       in service and no extra wash; every later billing month is its calendar month's N regular wash days. */
+  /* The new-offer wash entitlement (Option B, approved Dec 15; even start "B2", built in preview Dec 15 on Bryce's approval),
+     before weekend, holiday and capacity moves:
+     • free: the first N washes (Silver 1, Gold 2, Platinum 4), all complimentary;
+     • the first paid allocation: the next N washes, which the first payment covers (billing month = the month before T);
+     • the free washes and the first paid allocation are spread evenly from the first wash to the first regular wash day of
+       month T, then every billing month from T on is that calendar month's N regular wash days.
+     T is the latest of the next four months whose even spacing is no longer than the plan's advertised average
+     (365 / washes a year) and no shorter than 60% of it or the minimum gap (Silver 21, Gold 10, Platinum 5 days).
+     Exact counts: N complimentary, then N per paid month; no prorating, no break in service and no crowding at the start. */
   function offerSchedule(tier, firstDate, paidMonths) {
-    var t = RULES.tiers[tier]; if (!t || !firstDate) return null; var N = t.washesPerMonth;
-    var seq = slotDates(tier, firstDate, N * (paidMonths + 3) + 4), free = seq.slice(0, N), lastFree = free[N - 1], M = lastFree.slice(0, 7), pm = addMonths(M, 1);
-    var leftover = seq.filter(function (d) { return d > lastFree && d.slice(0, 7) === M; }).length;
-    var monthSlots = function (ymS) { return seq.filter(function (d) { return d.slice(0, 7) === ymS; }); };
-    var paid = [], first;
-    if (leftover) {
-      var nextFirst = monthSlots(addMonths(pm, 1))[0], gap = daysBetween(lastFree, nextFirst); first = [];
-      for (var k = 1; k <= N; k++) first.push(addDays(lastFree, Math.round(k * gap / (N + 1))));
-    } else first = monthSlots(pm);
-    paid.push({ month: pm, dates: first, spread: !!leftover });
-    for (var i = 1; i < paidMonths; i++) { var mo = addMonths(pm, i); var ds = monthSlots(mo); if (ds.length < N) { seq = seq.concat(slotDates(tier, ds.length ? addDays(ds[ds.length - 1], 1) : mo + '-01', N * 2)); ds = monthSlots(mo); } paid.push({ month: mo, dates: ds.slice(0, N), spread: false }); }
-    return { tier: tier, perMonth: N, free: free, paid: paid };
+    var t = RULES.tiers[tier]; if (!t || !firstDate) return null; var N = t.washesPerMonth, a = +String(firstDate).slice(8, 10), avg = 365 / (12 * N);
+    var lo = Math.max(0.6 * avg, MIN_GAP[tier]);
+    var dayOf = function (ymS, d) { return ymS + '-' + (d < 10 ? '0' : '') + d; };
+    var best = null, k, Tm, S, W, iv;
+    for (k = 1; k <= 4; k++) { Tm = addMonths(firstDate.slice(0, 7), k); S = dayOf(Tm, slotDays(tier, a, Tm)[0]); W = daysBetween(firstDate, S); iv = W / (2 * N); if (iv >= lo && iv <= avg) best = { Tm: Tm, S: S, W: W }; }
+    if (!best) for (k = 1; k <= 6 && !best; k++) { Tm = addMonths(firstDate.slice(0, 7), k); S = dayOf(Tm, slotDays(tier, a, Tm)[0]); W = daysBetween(firstDate, S); if (W / (2 * N) >= lo) best = { Tm: Tm, S: S, W: W }; }
+    var even = [], i; for (i = 0; i < 2 * N; i++) even.push(addDays(firstDate, Math.round(i * best.W / (2 * N))));
+    var eom = endOfMonth(addMonths(best.Tm, -1) + '-01'), g0 = 0; while (!isOpen(eom) && g0++ < 14) eom = addDays(eom, -1);   // the first paid washes stay inside (or before) the month the first payment covers, on or before its last open day
+    if (even[2 * N - 1] > eom) { var W2 = daysBetween(firstDate, eom); if (W2 / (2 * N - 1) >= Math.min(0.6 * avg, 4)) { even = []; for (i = 0; i < 2 * N; i++) even.push(addDays(firstDate, Math.round(i * W2 / (2 * N - 1)))); } }
+    // each spread wash on an open day (weekdays, not a yearly holiday) near its even day, never crowding the one before it
+    for (i = 1; i < 2 * N; i++) {
+      var tgt = even[i], prev = even[i - 1], pick = null;
+      for (var need = Math.max(3, MIN_GAP[tier] - 1); need >= 3 && !pick; need--) for (var off = 0; off <= 3 && !pick; off++) [off, -off].forEach(function (o) { var x = addDays(tgt, o); if (!pick && isOpen(x) && daysBetween(prev, x) >= need && (i < N || x <= eom)) pick = x; });
+      if (pick) even[i] = pick;
+    }
+    var paid = [{ month: addMonths(best.Tm, -1), dates: even.slice(N), spread: true }];
+    for (var j = 0; j < paidMonths - 1; j++) { var mo = addMonths(best.Tm, j); paid.push({ month: mo, dates: slotDays(tier, a, mo).map(function (d) { return dayOf(mo, d); }), spread: false }); }
+    return { tier: tier, perMonth: N, free: even.slice(0, N), paid: paid };
+  }
+  /* Failed monthly payments (Bryce approved the policy Dec 15; members under VC-TERMS-2026-12D only, earlier members keep their terms):
+     a 7-day grace period with retries on days 3 and 7, washes continuing as planned; still unpaid after day 7, the rest of that
+     billing month's washes come off the schedule and that month is not charged (nothing piles up, nothing is made up later);
+     service resumes with the next payment on the 1st; two unpaid months in a row: the membership is up for cancellation (Bryce decides). */
+  function failurePolicy(m) { var b = (m && m.billing) || {}; if (b.model !== 'monthly_advance') return null; var r = termsRules(b.terms); return (r && r.failedPayments) || null; }
+  function failureStatus(m, today) {   // every failure with a month: its stage (grace | suspend: past the grace period, not yet applied | suspended | resolved)
+    var pol = failurePolicy(m); if (!pol) return [];
+    return (((m.billing || {}).failures) || []).filter(function (f) { return f && f.month; }).map(function (f) {
+      var at = typeof f.at === 'number' ? new Date(f.at).toISOString().slice(0, 10) : String(f.at || '').slice(0, 10); if (!/^\d{4}-\d{2}-\d{2}$/.test(at)) at = today === '9999-12-31' ? String(f.month).slice(0, 7) + '-01' : today; var end = addDays(at, pol.graceDays);
+      var stage = f.suspendedAt ? 'suspended' : f.resolved ? 'resolved' : daysBetween(at, today) > pol.graceDays ? 'suspend' : 'grace';
+      return { month: String(f.month).slice(0, 7), at: at, graceEnd: end, retries: pol.retryDays.map(function (n) { return addDays(at, n); }), stage: stage, f: f };
+    });
+  }
+  function unpaidMonthsInRow(m) {   // the longest run of consecutive suspended (unpaid) billing months, ending at the latest one
+    var ms = failureStatus(m, '9999-12-31').filter(function (x) { return x.stage === 'suspended'; }).map(function (x) { return x.month; }).sort(); if (!ms.length) return 0;
+    var n = 1; for (var i = ms.length - 1; i > 0 && addMonths(ms[i - 1], 1) === ms[i]; i--) n++; return n;
   }
   function isOpen(d) { var w = new Date(d + 'T12:00:00Z').getUTCDay(); return w !== 0 && w !== 6 && !yearlyClosure(d); }
   function openDay(d, keepMonth) {   // the next open weekday; keepMonth: if that leaves the month, the previous open weekday instead
@@ -275,6 +301,6 @@ var VesselCare = (function () {
   }
   function referralRewardMonth(referrerMonthly) { var r = RULES.referral.month50; return round2(Math.min(r.cap, num(referrerMonthly) * r.pct / 100)); }
   function firstOfNext(d) { var y = +String(d).slice(0, 4), mo = +String(d).slice(5, 7); mo++; if (mo > 12) { mo = 1; y++; } return y + '-' + (mo < 10 ? '0' : '') + mo + '-01'; }
-  return { RULES: RULES, availabilityDoc: availabilityDoc, planChangeEffective: planChangeEffective, feeFor: feeFor, openDay: openDay, offerSchedule: offerSchedule, daysBetween: daysBetween, yearlyClosure: yearlyClosure, firstWashBy: firstWashBy, slotDays: slotDays, slotDates: slotDates, washesFor: washesFor, offerMonthly: offerMonthly, memberWashesPerYear: memberWashesPerYear, cancelEffective: cancelEffective, addDays: addDays, termsRules: termsRules, memberRules: memberRules, offerPlan: offerPlan, complimentary: complimentary, refundFor: refundFor, referralRewardMonth: referralRewardMonth, monthlyFee: monthlyFee, endOfMonth: endOfMonth, addMonths: addMonths, PREPAID: PREPAID, PREPAID_OFFERED: PREPAID_OFFERED, ANNUAL_BENEFITS: ANNUAL_BENEFITS, prepaidQuote: prepaidQuote, isPrepaid: isPrepaid, prepaidRefund: prepaidRefund, memberBenefits: memberBenefits, MEMBER_DETAILING: MEMBER_DETAILING, MEMBER_WAIT_DAYS: MEMBER_WAIT_DAYS, REFERRAL: REFERRAL, referralReward: referralReward, isNew: isNew, initialCharge: initialCharge, firstOfNext: firstOfNext, ym: ym, round2: round2, createdMs: createdMs, TIER_WASHES: TIER_WASHES, tierOf: tierOf, washesPerYear: washesPerYear, perWash: perWash, monthly: monthly, hasCustom: hasCustom, flags: flags };
+  return { RULES: RULES, failurePolicy: failurePolicy, failureStatus: failureStatus, unpaidMonthsInRow: unpaidMonthsInRow, availabilityDoc: availabilityDoc, planChangeEffective: planChangeEffective, feeFor: feeFor, openDay: openDay, offerSchedule: offerSchedule, daysBetween: daysBetween, yearlyClosure: yearlyClosure, firstWashBy: firstWashBy, slotDays: slotDays, slotDates: slotDates, washesFor: washesFor, offerMonthly: offerMonthly, memberWashesPerYear: memberWashesPerYear, cancelEffective: cancelEffective, addDays: addDays, termsRules: termsRules, memberRules: memberRules, offerPlan: offerPlan, complimentary: complimentary, refundFor: refundFor, referralRewardMonth: referralRewardMonth, monthlyFee: monthlyFee, endOfMonth: endOfMonth, addMonths: addMonths, PREPAID: PREPAID, PREPAID_OFFERED: PREPAID_OFFERED, ANNUAL_BENEFITS: ANNUAL_BENEFITS, prepaidQuote: prepaidQuote, isPrepaid: isPrepaid, prepaidRefund: prepaidRefund, memberBenefits: memberBenefits, MEMBER_DETAILING: MEMBER_DETAILING, MEMBER_WAIT_DAYS: MEMBER_WAIT_DAYS, REFERRAL: REFERRAL, referralReward: referralReward, isNew: isNew, initialCharge: initialCharge, firstOfNext: firstOfNext, ym: ym, round2: round2, createdMs: createdMs, TIER_WASHES: TIER_WASHES, tierOf: tierOf, washesPerYear: washesPerYear, perWash: perWash, monthly: monthly, hasCustom: hasCustom, flags: flags };
 })();
 if (typeof self !== 'undefined') self.VesselCare = VesselCare;
