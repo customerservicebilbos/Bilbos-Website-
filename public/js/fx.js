@@ -15,21 +15,21 @@
   function squish(el) { el.classList.remove('fx-press'); void el.offsetWidth; el.classList.add('fx-press'); setTimeout(function () { el.classList.remove('fx-press'); }, 520); }
   /* Waterline (Dec 14): deep navy water rises from the bottom with the white logo, then keeps rising off the top.
      Transform-only animation (no blur), so it stays smooth on phones. */
-  var wl = document.getElementById('wl'), RISE = 520;
+  var wl = document.getElementById('wl'), RISE = 300;
   function water(dest) {   // dest: a URL to open, or a function to run while the screen is covered
     if (!wl) { if (typeof dest === 'function') dest(); else location.href = dest; return; }
     wl.classList.remove('out'); void wl.offsetWidth; wl.classList.add('up');
     setTimeout(function () {
-      if (typeof dest === 'function') { dest(); setTimeout(ebb, 160); }
+      if (typeof dest === 'function') { dest(); setTimeout(ebb, 60); }
       else { try { sessionStorage.setItem('bm-wl', '1'); } catch (er) {} location.href = dest; }
     }, RISE);
   }
-  function ebb() { wl.classList.add('out'); setTimeout(function () { wl.classList.remove('up', 'out'); }, 760); }
+  function ebb() { wl.classList.add('out'); setTimeout(function () { wl.classList.remove('up', 'out'); }, 480); }
   window.BMwater = water;
   // a page that opened under the water: let it rise off the top
   if (document.documentElement.classList.contains('wl-on') && wl) {
     try { sessionStorage.removeItem('bm-wl'); } catch (er) {}
-    wl.classList.add('up'); document.documentElement.classList.remove('wl-on'); void wl.offsetWidth; setTimeout(ebb, 120);
+    wl.classList.add('up'); document.documentElement.classList.remove('wl-on'); void wl.offsetWidth; setTimeout(ebb, 40);
   }
   window.addEventListener('pageshow', function (ev) { if (ev.persisted && wl) wl.classList.remove('up', 'out'); });   // back button: never come back to a covered page
   // nav links (not buttons) also ride the waterline

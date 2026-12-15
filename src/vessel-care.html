@@ -72,38 +72,18 @@
 .done .ok { width: 64px; height: 64px; border-radius: 50%; background: var(--sky); display: grid; place-items: center; margin: 0 auto 18px; }
 </style>
 
-<section class="hero has-offer vc-top">
-  <div class="wrap hero-grid">
-    <div class="hero-main">
-      <div class="hi" id="hi"></div>
-      <span class="kicker">Vessel Care membership</span>
-      <h1>Your boat. <span>Always taken care&nbsp;of.</span></h1>
-      <p class="lead">Professional boat washes at your marina, dock or lift, scheduled and managed for you.</p>
-      <ul class="checks">
-        <li>Washes on a set schedule</li>
-        <li>Before-and-after photos and a condition check every visit</li>
-        <li>Text Customer Care to move a date or ask for extra attention</li>
-        <li>If anything's not right, we fix it free</li>
-        <li>No contract: cancel before your next renewal</li>
-      </ul>
-      <div class="cta-row"><a class="btn btn-sky btn-lg" href="#join" data-wl="#join">Claim my free month</a></div>
+<section class="vc-intro">
+  <div class="wrap">
+    <div class="hi" id="hi"></div>
+    <p class="vc-flag"><span class="vc-flag-in"><b>New member offer</b> Your first month is free <a href="/#how-offer">How it works</a></span></p>
+    <h1>Pick your plan. <span>Your first month is on us.</span></h1>
+    <p class="lead">Boat washes at your marina, dock or lift, on a set schedule. Choose how often, and we take care of the rest.</p>
+    <div class="vt-row">
+      <button type="button" class="vt" data-go="silver"><span class="vt-name">Silver</span><span class="fq-w" aria-hidden="true"><i class="on"><small>Wk 1</small></i><i class=""><small>Wk 2</small></i><i class=""><small>Wk 3</small></i><i class=""><small>Wk 4</small></i></span><span class="vt-freq">Once a month</span><span class="vt-free">First month: <b>1 free wash</b></span><span class="vt-per">$8 per foot, per wash</span><span class="vt-go">Choose Silver →</span></button>
+      <button type="button" class="vt vt-rec" data-go="gold"><span class="vt-badge">Recommended</span><span class="vt-name">Gold</span><span class="fq-w" aria-hidden="true"><i class="on"><small>Wk 1</small></i><i class=""><small>Wk 2</small></i><i class="on"><small>Wk 3</small></i><i class=""><small>Wk 4</small></i></span><span class="vt-freq">Every 2 weeks</span><span class="vt-free">First month: <b>2 to 3 free washes</b></span><span class="vt-per">$7 per foot, per wash</span><span class="vt-go">Choose Gold →</span></button>
+      <button type="button" class="vt" data-go="platinum"><span class="vt-name">Platinum</span><span class="fq-w" aria-hidden="true"><i class="on"><small>Wk 1</small></i><i class="on"><small>Wk 2</small></i><i class="on"><small>Wk 3</small></i><i class="on"><small>Wk 4</small></i></span><span class="vt-freq">Every week</span><span class="vt-free">First month: <b>4 free washes</b></span><span class="vt-per">$6 per foot, per wash</span><span class="vt-go">Choose Platinum →</span></button>
     </div>
-    <div class="offer-stage">
-    <aside class="offer" id="offer" aria-label="New member offer">
-      <span class="offer-tag">New member offer</span>
-      <h2 class="offer-h">Two months of boat care. <span>Pay for one.</span></h2>
-      <p>Join Vessel Care and your first month is free.</p>
-      <div class="offer-calc">
-        <label for="offerFt">How long is your boat?</label>
-        <div class="oc-row"><button type="button" data-oc="-1" aria-label="Shorter">−</button><input id="offerFt" type="number" inputmode="numeric" min="10" max="120" value="35" aria-label="Boat length in feet"><button type="button" data-oc="1" aria-label="Longer">+</button><em>feet</em></div>
-        <div class="oc-out" aria-live="polite"><span>Your free month on Gold</span><b id="offerVal">$530.83</b><small id="offerAll">On Silver $280 · on Platinum $840</small></div>
-      </div>
-      <a class="btn btn-sky btn-lg" id="offerGo" href="/vessel-care?plan=gold&amp;ft=35#join">Claim my free month</a>
-      <p class="offer-fine">No contract. Cancel anytime. <a href="/#how-offer">How it works</a></p>
-      <a class="offer-text" href="sms:+17283006612?&amp;body=FREE%20MONTH">Rather text? Text <b>FREE MONTH</b> to (728) 300-6612</a>
-      <p class="offer-spots"><b>January: 20 spots for new boats.</b> We add a limited number of boats each month so every member keeps their schedule.</p>
-    </aside>
-    </div>
+    <ul class="vc-inc"><li>Photos every visit</li><li>Condition check before and after</li><li>We fix it free</li><li>No contract</li></ul>
   </div>
 </section>
 
@@ -282,6 +262,12 @@
   <input name="bot-field"><input name="invite"><input name="step"><input name="submitted_at"><input name="tier"><input name="length"><input name="first_name"><input name="phone"><input name="email"><input name="source"><input name="started_at"><textarea name="payload"></textarea>
 </form>
 <!--scripts-->
-<script src="/js/offer.js"></script>
+<script>
+/* plan tiles: ride the waterline down to the sign-up form with that plan picked */
+document.querySelectorAll('.vt[data-go]').forEach((t) => t.addEventListener('click', () => {
+  const land = () => { const c = document.querySelector('#pick [data-tier=' + t.dataset.go + ']'); if (c && c.getAttribute('aria-pressed') !== 'true') c.click();
+    const j = document.getElementById('join'); scrollTo({ top: j.getBoundingClientRect().top + scrollY - 72, behavior: window.BMwater ? 'instant' : 'smooth' }); };
+  if (window.BMwater) window.BMwater(land); else land(); }));
+</script>
 <script src="/js/enroll.js"></script>
 <script src="/js/onetime.js"></script>

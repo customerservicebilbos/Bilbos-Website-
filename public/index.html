@@ -211,7 +211,7 @@
   const draw = () => { const n = Math.max(0, Math.min(120, Math.round(parseFloat(ft.value) || 0))); const ok = n >= 10;
     out.innerHTML = BM.TIERS.map((t) => BM.card(t, ok ? n : 0, { href: (x) => '/vessel-care?plan=' + x.id + (ok ? '&ft=' + n : '') + '&bill=' + BM.getBilling() + '#join' })).join(''); };
   let fit = '';
-  const FIT = { silver: 'Silver fits: one wash a month keeps a covered or lightly used boat clean.', gold: 'Gold fits: a wash every 2 weeks stops salt from building up between trips. It\'s what most owners choose.', platinum: 'Platinum fits: a wash every week keeps a busy boat spotless.' };
+  const FIT = { silver: 'Silver fits: one wash a month keeps a covered or lightly used boat clean.', gold: 'Gold fits: a wash every 2 weeks stops salt from building up between trips. It\'s the plan we recommend.', platinum: 'Platinum fits: a wash every week keeps a busy boat spotless.' };
   const showFit = () => { out.querySelectorAll('.pc').forEach((c, i) => c.classList.toggle('fit-hi', !!fit && BM.TIERS[i].id === fit)); };
   document.querySelectorAll('[data-fit]').forEach((b) => b.addEventListener('click', () => { fit = b.dataset.fit;
     document.querySelectorAll('[data-fit]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));

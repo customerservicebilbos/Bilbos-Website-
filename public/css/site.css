@@ -1096,3 +1096,41 @@ html.wl-on .wl { visibility: visible; transform: none; transition: none; }
 .wl.out .wl-body { opacity: 0; transition-delay: 0s; }
 .wl-body img:first-child { width: clamp(84px, 9vw, 120px); height: auto; }
 .wl-body img:last-child { width: clamp(170px, 16vw, 230px); height: auto; }
+/* faster waterline */
+.wl.up { transition-duration: .3s !important; } .wl.out { transition-duration: .45s !important; }
+.wl.up .wl-body, html.wl-on .wl-body { transition-delay: .06s !important; transition-duration: .15s !important; }
+
+/* ===== Vessel Care page: bright, plan-first, clearly different from the home page ===== */
+.vc-intro { position: relative; isolation: isolate; overflow: hidden; text-align: center; padding: clamp(56px, 8vw, 96px) 0 clamp(64px, 8vw, 104px);
+  background: radial-gradient(60% 70% at 15% 0%, #CFEAF8 0%, transparent 60%), radial-gradient(55% 60% at 90% 10%, #DDF1FB 0%, transparent 60%), linear-gradient(180deg, #F4FBFF 0%, #FFFFFF 100%); }
+.vc-intro h1 { font-size: clamp(38px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -.04em; color: var(--head); margin: 18px auto 14px; max-width: 16ch; }
+.vc-intro h1 span { color: var(--blue); }
+.vc-intro .lead { margin: 0 auto; }
+.vc-intro .hi { text-align: left; }
+.vc-flag { margin: 0; }
+.vc-flag-in { position: relative; display: inline-flex; gap: 10px; align-items: center; padding: 10px 18px; border-radius: 999px; background: var(--deep); color: #fff; font-size: 15.5px; }
+.vc-flag-in b { color: var(--sky); text-transform: uppercase; letter-spacing: .1em; font-size: 12.5px; }
+.vc-flag-in a { color: #fff; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.vc-flag-in::before { content: ''; position: absolute; inset: -2px; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--edge), transparent 0deg, transparent 240deg, var(--sky) 320deg, #fff 350deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: edge-run 4s linear infinite; }
+.vt-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 40px auto 0; max-width: 1040px; text-align: left; }
+.vt { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 26px 24px 24px; border-radius: 26px; background: #fff; border: 1px solid #D3E4F0; cursor: pointer; font: inherit; color: var(--text);
+  box-shadow: 0 22px 48px -34px rgba(14, 42, 68, .5); transition: transform .2s, border-color .2s, box-shadow .2s; }
+.vt:hover { transform: translateY(-5px); border-color: var(--blue); box-shadow: 0 30px 60px -34px rgba(14, 42, 68, .55); }
+.vt .fq-w { margin: 6px 0 8px; }
+.vt-name { font-size: 26px; font-weight: 800; color: var(--head); letter-spacing: -.02em; }
+.vt-freq { font-size: 21px; font-weight: 800; color: var(--head); }
+.vt-free { font-size: 16.5px; } .vt-free b { color: var(--blue); }
+.vt-per { font-size: 14.5px; color: #5B7387; }
+.vt-go { margin-top: 12px; font-weight: 800; color: var(--blue); }
+.vt-rec { background: linear-gradient(160deg, var(--deep), #123A5C); border-color: var(--deep); color: #fff; }
+.vt-rec .vt-name, .vt-rec .vt-freq { color: #fff; } .vt-rec .vt-free, .vt-rec .vt-per { color: rgba(234, 246, 252, .78); } .vt-rec .vt-free b, .vt-rec .vt-go { color: var(--sky); }
+.vt-rec .fq-w i:not(.on) { background: rgba(255, 255, 255, .06); border-color: rgba(131, 201, 237, .35); }
+.vt-badge { position: absolute; top: -13px; left: 22px; padding: 7px 12px; border-radius: 999px; background: var(--sky); color: var(--deep); font: 800 12px/1 'DM Sans', system-ui, sans-serif; }
+.vc-inc { list-style: none; padding: 0; margin: 30px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; }
+.vc-inc li { position: relative; padding-left: 26px; font-weight: 700; color: var(--head); font-size: 16px; }
+.vc-inc li::before { content: '✓'; position: absolute; left: 0; top: 1px; width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; font-size: 11px; }
+@media (max-width: 860px) { .vt-row { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .vc-flag-in { flex-direction: column; gap: 2px; border-radius: 18px; padding: 10px 18px; font-size: 15px; } }
