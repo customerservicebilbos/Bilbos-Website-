@@ -254,8 +254,27 @@ var VesselCare = (function () {
     if (!months.length) return base;
     var after = addMonths(months[months.length - 1], 1) + '-01'; return after > base ? after : base;
   }
+  /* plan changes for month-to-month members (approved Dec 15): they start with the next billing month that isn't paid yet,
+     so paid months keep the washes they were paid for, nothing is billed twice, nothing is repriced backwards, and no new
+     complimentary month is given. Returns 'YYYY-MM'. */
+  function planChangeEffective(m, today) {
+    var b = (m && m.billing) || {}, next = addMonths(String(today).slice(0, 7), 1);
+    var paid = (b.payments || []).filter(function (p) { return !p.voided && p.month; }).map(function (p) { return String(p.month).slice(0, 7); }).sort();
+    var after = paid.length ? addMonths(paid[paid.length - 1], 1) : next;
+    return after > next ? after : next;
+  }
+  function feeFor(m, ymStr) { var b = (m && m.billing) || {}, c = b.planChange; return c && ymStr >= c.effective ? num(c.fee) : num(b.monthly); }
+  /* the one availability record (approved Dec 15): every closed day (yearly holidays + one-off closures from Operations) for
+     the next 400 days and every fully booked day in the next 45, published read-only as public_availability/current so the
+     website reads the same days the Command Center schedules by. Dates and closure names only: no customer data. */
+  function availabilityDoc(oneOffs, washesOn, cap, today) {
+    var closed = [], full = [], byDate = {}; (oneOffs || []).forEach(function (x) { if (x && x.date) byDate[x.date] = x.note || 'Closed'; });
+    for (var i = 0; i <= 400; i++) { var d = addDays(today, i), y = yearlyClosure(d); if (y || byDate[d]) closed.push({ date: d, note: y || byDate[d] }); }
+    for (var k = 1; k <= 45; k++) { var x = addDays(today, k), w = new Date(x + 'T12:00:00Z').getUTCDay(); if (w === 0 || w === 6 || yearlyClosure(x) || byDate[x]) continue; if (washesOn(x) >= cap) full.push(x); }
+    return { v: 1, from: today, through: addDays(today, 400), closed: closed, full: full, cap: cap };
+  }
   function referralRewardMonth(referrerMonthly) { var r = RULES.referral.month50; return round2(Math.min(r.cap, num(referrerMonthly) * r.pct / 100)); }
   function firstOfNext(d) { var y = +String(d).slice(0, 4), mo = +String(d).slice(5, 7); mo++; if (mo > 12) { mo = 1; y++; } return y + '-' + (mo < 10 ? '0' : '') + mo + '-01'; }
-  return { RULES: RULES, openDay: openDay, offerSchedule: offerSchedule, daysBetween: daysBetween, yearlyClosure: yearlyClosure, firstWashBy: firstWashBy, slotDays: slotDays, slotDates: slotDates, washesFor: washesFor, offerMonthly: offerMonthly, memberWashesPerYear: memberWashesPerYear, cancelEffective: cancelEffective, addDays: addDays, termsRules: termsRules, memberRules: memberRules, offerPlan: offerPlan, complimentary: complimentary, refundFor: refundFor, referralRewardMonth: referralRewardMonth, monthlyFee: monthlyFee, endOfMonth: endOfMonth, addMonths: addMonths, PREPAID: PREPAID, PREPAID_OFFERED: PREPAID_OFFERED, ANNUAL_BENEFITS: ANNUAL_BENEFITS, prepaidQuote: prepaidQuote, isPrepaid: isPrepaid, prepaidRefund: prepaidRefund, memberBenefits: memberBenefits, MEMBER_DETAILING: MEMBER_DETAILING, MEMBER_WAIT_DAYS: MEMBER_WAIT_DAYS, REFERRAL: REFERRAL, referralReward: referralReward, isNew: isNew, initialCharge: initialCharge, firstOfNext: firstOfNext, ym: ym, round2: round2, createdMs: createdMs, TIER_WASHES: TIER_WASHES, tierOf: tierOf, washesPerYear: washesPerYear, perWash: perWash, monthly: monthly, hasCustom: hasCustom, flags: flags };
+  return { RULES: RULES, availabilityDoc: availabilityDoc, planChangeEffective: planChangeEffective, feeFor: feeFor, openDay: openDay, offerSchedule: offerSchedule, daysBetween: daysBetween, yearlyClosure: yearlyClosure, firstWashBy: firstWashBy, slotDays: slotDays, slotDates: slotDates, washesFor: washesFor, offerMonthly: offerMonthly, memberWashesPerYear: memberWashesPerYear, cancelEffective: cancelEffective, addDays: addDays, termsRules: termsRules, memberRules: memberRules, offerPlan: offerPlan, complimentary: complimentary, refundFor: refundFor, referralRewardMonth: referralRewardMonth, monthlyFee: monthlyFee, endOfMonth: endOfMonth, addMonths: addMonths, PREPAID: PREPAID, PREPAID_OFFERED: PREPAID_OFFERED, ANNUAL_BENEFITS: ANNUAL_BENEFITS, prepaidQuote: prepaidQuote, isPrepaid: isPrepaid, prepaidRefund: prepaidRefund, memberBenefits: memberBenefits, MEMBER_DETAILING: MEMBER_DETAILING, MEMBER_WAIT_DAYS: MEMBER_WAIT_DAYS, REFERRAL: REFERRAL, referralReward: referralReward, isNew: isNew, initialCharge: initialCharge, firstOfNext: firstOfNext, ym: ym, round2: round2, createdMs: createdMs, TIER_WASHES: TIER_WASHES, tierOf: tierOf, washesPerYear: washesPerYear, perWash: perWash, monthly: monthly, hasCustom: hasCustom, flags: flags };
 })();
 if (typeof self !== 'undefined') self.VesselCare = VesselCare;

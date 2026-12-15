@@ -75,6 +75,13 @@
 
   /* first-wash dates: weekdays from two business days out, up to one month from today (the same limit the Command Center
      applies), skipping the days closed every year (shared membership rules); Operations confirms against real capacity */
+  /* the one availability record, read live from the Command Center (Operations): every closed day (yearly holidays and
+     one-off closures) and every fully booked day. If it can't be read, the yearly holidays from the shared rules still apply. */
+  const AV = /(^|\.)bilbosmarine\.com$/.test(location.hostname) ? { p: 'bilbos-marine-command-center', db: '(default)' } : { p: 'bilbos-cc-test', db: 'staging' };
+  let avail = null;
+  fetch('https://firestore.googleapis.com/v1/projects/' + AV.p + '/databases/' + encodeURIComponent(AV.db) + '/documents/public_availability/current')
+    .then((r) => r.ok ? r.json() : null).then((d) => { const j = d && d.fields && d.fields.json && JSON.parse(d.fields.json.stringValue); if (j && j.v === 1) { avail = { closed: new Set(j.closed.map((x) => x.date)), full: new Set(j.full) }; if (document.querySelector('#dates [data-d]')) drawDates(); } }).catch(() => {});
+  const unavailable = (k) => !!avail && (avail.closed.has(k) || avail.full.has(k));
   function holiday(d) {
     const m = d.getMonth() + 1, day = d.getDate(), w = d.getDay(), dim = new Date(d.getFullYear(), m, 0).getDate();
     return (window.BM_RULES.closedEveryYear || []).some((h) => h.month === m && (h.day ? h.day === day : h.weekday === w && (h.nth === -1 ? day + 7 > dim : Math.ceil(day / 7) === h.nth)));
@@ -87,7 +94,7 @@
   function choices() {
     const out = []; const d = new Date(); d.setHours(12, 0, 0, 0); let skip = 2; const end = lastDay();
     while (skip > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) skip--; }
-    while (d <= end && out.length < 23) { if (d.getDay() % 6 && !holiday(d)) out.push(new Date(d)); d.setDate(d.getDate() + 1); }
+    while (d <= end && out.length < 23) { if (d.getDay() % 6 && !holiday(d) && !unavailable(iso(d))) out.push(new Date(d)); d.setDate(d.getDate() + 1); }
     return out;
   }
   const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -118,13 +125,14 @@
   const sd = (s) => new Date(s + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   const ld = (s) => new Date(s + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   const mn = (ym) => new Date(ym + '-15T12:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-  function plannedRows(t, row) {
+  function plannedRows(t, row) {   // amount due today, complimentary washes, paid washes in today's payment, next automatic payment
     const o = planFor(t); if (!o) return '';
     const n = o.freeWashes, w = n === 1 ? 'wash' : 'washes';
-    return '<div class="rc-h"><span>Your dates (if your first wash is ' + sd(st.dates[0]) + ')</span></div>' +
-      row('Free ' + w + ' (' + n + ')', o.freeDates.map(sd).join(', ')) +
-      (o.prepaid ? row('Your payment covers', '12 paid months, ' + mn(o.paidMonth) + ' to ' + mn(o.renewal.slice(0, 7)) + ' (' + (n * 12) + ' washes, ' + n + ' a month)') + row('In all', '13 months of care, ' + (n * 13) + ' washes') + row('Renewal', 'we check in before ' + ld(o.renewal) + '; nothing renews by itself')
-        : row('Your first payment covers', mn(o.paidMonth) + ': ' + n + ' ' + w + ' (' + o.firstPaidDates.map(sd).join(', ') + ')') + row('Next payment', BM.money(o.fee) + ' on ' + ld(o.nextBill) + ', then the 1st of each month (' + n + ' ' + w + ' every calendar month)'));
+    return '<div class="rc-h"><span>What today\'s payment includes (first wash ' + sd(st.dates[0]) + ')</span></div>' +
+      row('Amount due today', BM.money(o.initial.amount)) +
+      row('Complimentary ' + w + ' (' + n + ')', o.freeDates.map(sd).join(', ')) +
+      (o.prepaid ? row('Paid washes included', (n * 12) + ' over 12 months, ' + n + ' every calendar month, through ' + ld(o.renewal)) + row('In all', '13 months of care, ' + (n * 13) + ' washes') + row('Next payment', 'None this year; we check in before ' + ld(o.renewal) + ', nothing renews by itself')
+        : row('Paid ' + w + ' included (' + n + ')', o.firstPaidDates.map(sd).join(', ')) + row('Next automatic payment', BM.money(o.fee) + ' on ' + ld(o.nextBill) + ', then the 1st of each month (' + n + ' ' + w + ' every calendar month)'));
   }
   function drawSum() {
     const t = tierObj(); if (!t) return; const p = BM.price(t, ft()), c = contact();
@@ -142,7 +150,7 @@
       plannedRows(t, row);
     authText();
     if (q().term > 1) { const x = q(); $('#firstCharge').innerHTML = '<b>What happens next.</b> Nothing is charged today. We confirm your first wash date and send you a secure request from Boatyard, our payment provider. Your yearly payment of <b>' + BM.money(x.total) + '</b> covers 13 months of care: your free first month, then ' + x.washes + ' paid washes. Your first wash is confirmed once it\'s paid. We\'ll remind you 30 days before your year ends; nothing renews or charges automatically. Your yearly payment isn\'t refundable. If you sell or replace your boat, it moves to your new boat, and you can pause once for up to a month.'; return; }
-    $('#firstCharge').innerHTML = '<b>What happens next.</b> Nothing is charged today. We confirm your first wash date and send you a secure request from Boatyard, our payment provider. Your first payment is <b>' + BM.money(p.monthly) + '</b>: your first ' + (t.freeWashes === 1 ? 'wash is' : t.freeWashes + ' washes are') + ' free, and this payment covers your next ' + t.freeWashes + ' (your second month), with no break in between. Your first wash is confirmed once it\'s paid. ' +
+    $('#firstCharge').innerHTML = '<b>What happens next.</b> Nothing is charged today. We confirm your first wash date and send you a secure request from Boatyard, our payment provider. Your first payment is <b>' + BM.money(p.monthly) + '</b>: it includes your first ' + t.freeWashes + ' complimentary wash' + (t.freeWashes === 1 ? '' : 'es') + ' and your next ' + t.freeWashes + ' paid wash' + (t.freeWashes === 1 ? '' : 'es') + ', with no break in between (the dates are listed above). Your first wash is confirmed once it\'s paid. ' +
       'After that, ' + BM.money(p.monthly) + ' is billed in advance on the 1st of each month until you cancel. Payments aren\'t refunded: cancel anytime before your next billing date and you keep the month you\'ve paid for.';
   }
 
