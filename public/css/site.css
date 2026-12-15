@@ -1155,3 +1155,4 @@ html.wl-on .wl { visibility: visible; transform: none; transition: none; }
 .rv-card figcaption, .rv-feat figcaption { display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
 .rv-card figcaption b { color: var(--head); } .rv-card figcaption span { color: #5B7387; }
 @media (max-width: 860px) { .rv-top { grid-template-columns: 1fr; } }
+.rv-n { color: #F5B83D !important; font-size: clamp(34px, 3.4vw, 46px) !important; letter-spacing: .04em !important; }

@@ -40,11 +40,11 @@ def reviews():
     star = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z" fill="currentColor"/></svg>'
     stars = lambda n: '<span class="rv-stars" aria-label="' + str(n) + ' out of 5 stars">' + star * n + '</span>'
     feat = next((r for r in rv if r.get('featured')), rv[0])
-    cards = ''.join(f'<figure class="rv-card">{stars(r.get("stars", 5))}<blockquote>{html.escape(r["text"])}</blockquote><figcaption><b>{html.escape(r["name"])}</b><span>{html.escape(r.get("source", "Google review"))} · {html.escape(r.get("date", ""))}</span></figcaption></figure>' for r in rv if r is not feat)
+    cards = ''.join(f'<figure class="rv-card">{stars(r.get("stars", 5))}<blockquote>{html.escape(r["text"])}</blockquote><figcaption><b>{html.escape(r["name"])}</b><span>{html.escape(r.get("source", "Google review"))}</span></figcaption></figure>' for r in rv if r is not feat)
     return (f'''<section class="band rv-band" id="reviews"><div class="wrap">
 <span class="kicker">Reviews</span><h2>Boat owners say it <span>best.</span></h2>
-<div class="rv-top"><figure class="rv-feat">{stars(feat.get("stars", 5))}<blockquote>{html.escape(feat["text"])}</blockquote><figcaption><b>{html.escape(feat["name"])}</b><span>{html.escape(feat.get("source", "Google review"))} · {html.escape(feat.get("date", ""))}</span></figcaption></figure>
-<div class="rv-sum"><b class="rv-n">{len(rv)}</b><span>five-star Google reviews shown here</span><div class="rv-nav"><button type="button" class="rv-btn" data-rv="-1" aria-label="Previous reviews">←</button><button type="button" class="rv-btn" data-rv="1" aria-label="More reviews">→</button></div></div></div>
+<div class="rv-top"><figure class="rv-feat">{stars(feat.get("stars", 5))}<blockquote>{html.escape(feat["text"])}</blockquote><figcaption><b>{html.escape(feat["name"])}</b><span>{html.escape(feat.get("source", "Google review"))}</span></figcaption></figure>
+<div class="rv-sum"><b class="rv-n">★★★★★</b><span>What boat owners say on Google</span><div class="rv-nav"><button type="button" class="rv-btn" data-rv="-1" aria-label="Previous reviews">←</button><button type="button" class="rv-btn" data-rv="1" aria-label="More reviews">→</button></div></div></div>
 <div class="rv-strip" tabindex="0" aria-label="More reviews">{cards}</div>
 </div></section>
 <script>document.querySelectorAll('[data-rv]').forEach(function (b) {{ b.addEventListener('click', function () {{ var s = document.querySelector('.rv-strip'); s.scrollBy({{ left: (s.clientWidth * .8) * +b.dataset.rv, behavior: 'smooth' }}); }}); }});</script>''')
