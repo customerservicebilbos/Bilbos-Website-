@@ -1377,3 +1377,10 @@ html.wl-on .wl { visibility: visible; transform: none; transition: none; }
   #payoff .po .po-who { color: var(--sky) !important; font-size: 13px !important; margin-top: 6px !important; }
 }
 @media (max-width: 600px) { .hero.has-offer .offer-h { display: block !important; font-size: 30px !important; line-height: 1.05 !important; margin: 12px 0 0 !important; } .hero.has-offer .oc-big { font-size: 34px !important; margin: 18px 0 18px !important; color: var(--sky) !important; } }
+/* plan choice in the offer card */
+.oc-plans button { font: inherit; text-align: left; cursor: pointer; padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(131, 201, 237, .25); background: rgba(255, 255, 255, .04); transition: border-color .2s, background .2s, transform .15s; }
+.oc-plans button:hover { border-color: rgba(131, 201, 237, .6); }
+.oc-plans button:active { transform: scale(.97); }
+.oc-plans button.g, .oc-plans button[aria-checked=true] { border-color: var(--sky); background: rgba(131, 201, 237, .16); box-shadow: inset 0 0 0 1px var(--sky); }
+@media (max-width: 600px) { .hero.has-offer .oc-plans { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; margin: 0 0 18px !important; }
+  .oc-plans button { text-align: center; padding: 10px 6px; } .oc-plans b { font-size: 15px !important; } .oc-plans span { font-size: 12.5px !important; } }

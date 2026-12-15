@@ -52,7 +52,7 @@ window.BM = (function () {
     let amt;
     if (!ft) amt = '<p class="pc-price"><b>$' + t.perFt + '</b><span>per foot, per wash</span></p><div class="pc-win pc-win-s"><span>New members</span><b>First month free</b></div><p class="pc-sub">Enter your boat length to see your price and your savings.</p>';
     else if (q.term > 1) amt = '<p class="pc-price"><b>' + money(q.total) + '</b><span> for the year</span></p>' +
-      '<p class="pc-pay">13 months of care · like ' + money(q.eqAll) + ' a month</p>' +
+      '<p class="pc-pay">13 months of care · ' + money(q.eqAll) + ' a month</p>' +
       '<div class="pc-win"><span>' + (t.id === 'gold' ? 'Best value · ' : '') + 'You save</span><b>' + money(q.totalSave) + '</b><small>First month free ' + money(q.free) + ' + paying for the year ' + money(q.save) + '</small></div>';
     else amt = '<p class="pc-price"><b>' + money(p.monthly) + '</b><span>/month</span></p><div class="pc-win"><span>First month free · you save</span><b>' + money(p.monthly) + '</b></div><p class="pc-sub">' + money(p.per) + ' a wash · one-time wash ' + money(ONE_TIME.classic * ft) + '</p>' +
       (term > 1 && !ok ? '<p class="pc-note">Billed monthly. Yearly isn\'t offered on Platinum.</p>' : '') +
@@ -90,7 +90,7 @@ window.BM = (function () {
     });
   }
   /* the first charge, collected before the first wash: the washes left in that calendar month on the plan's cadence,
-     never more than one month's fee. The Command Center recalculates it from the date actually reserved. */
+     never more than one month's price. The Command Center recalculates it from the date actually reserved. */
   function firstCharge(t, ft) {   // launch offer: the first payment is one month's price, for the second month; the first month is free
     const p = price(t, ft); return { amount: p.monthly, free: p.monthly };
   }
