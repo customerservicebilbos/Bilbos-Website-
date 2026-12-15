@@ -89,23 +89,38 @@
 .done .ok { width: 64px; height: 64px; border-radius: 50%; background: var(--sky); display: grid; place-items: center; margin: 0 auto 18px; }
 </style>
 
-<section class="vc-hero">
-  <div class="wrap">
-    <div>
+<section class="hero has-offer vc-top">
+  <div class="wrap hero-grid">
+    <div class="hero-main">
       <div class="hi" id="hi"></div>
       <span class="kicker">Vessel Care membership</span>
       <h1>Your boat. <span>Always taken care&nbsp;of.</span></h1>
-      <p class="lead"><b>Two months of boat care. Pay for one.</b> Join Vessel Care and your first month is free. Professional maintenance washes at your marina, dock or lift, scheduled and managed for you.</p>
-      <div class="cta-row"><a class="btn btn-sky btn-lg" href="#join">See my price</a></div>
-      <p class="hero-note">January: 20 spots for new boats.</p>
+      <p class="lead">Professional boat washes at your marina, dock or lift, scheduled and managed for you.</p>
+      <ul class="checks">
+        <li>Washes on a set schedule</li>
+        <li>Before-and-after photos and a condition check every visit</li>
+        <li>Text Customer Care to move a date or ask for extra attention</li>
+        <li>If anything's not right, we fix it free</li>
+        <li>No contract: cancel before your next renewal</li>
+      </ul>
+      <div class="cta-row"><a class="btn btn-sky btn-lg" href="#offer">Claim my free month</a></div>
     </div>
-    <ul class="checks">
-      <li>Washes scheduled automatically</li>
-      <li>Before-and-after photos and a condition check every visit</li>
-      <li>Text Customer Care to move a date or ask for extra attention</li>
-      <li>If anything's not right, we fix it free</li>
-      <li>No contract: cancel before your next renewal</li>
-    </ul>
+    <div class="offer-stage">
+    <aside class="offer" id="offer" aria-label="New member offer">
+      <span class="offer-tag">New member offer</span>
+      <h2 class="offer-h">Two months of boat care. <span>Pay for one.</span></h2>
+      <p>Join Vessel Care and your first month is free.</p>
+      <div class="offer-calc">
+        <label for="offerFt">How long is your boat?</label>
+        <div class="oc-row"><button type="button" data-oc="-1" aria-label="Shorter">−</button><input id="offerFt" type="number" inputmode="numeric" min="10" max="120" value="35" aria-label="Boat length in feet"><button type="button" data-oc="1" aria-label="Longer">+</button><em>feet</em></div>
+        <div class="oc-out" aria-live="polite"><span>Your free month on Gold</span><b id="offerVal">$530.83</b><small id="offerAll">On Silver $280 · on Platinum $840</small></div>
+      </div>
+      <a class="btn btn-sky btn-lg" id="offerGo" href="/vessel-care?plan=gold&amp;ft=35#join">Claim my free month</a>
+      <p class="offer-fine">No contract. Cancel anytime. <a href="/#how-offer">How it works</a></p>
+      <a class="offer-text" href="sms:+17283006612?&amp;body=FREE%20MONTH">Rather text? Text <b>FREE MONTH</b> to (728) 300-6612</a>
+      <p class="offer-spots"><b>January: 20 spots for new boats.</b> We add a limited number of boats each month so every member keeps their schedule.</p>
+    </aside>
+    </div>
   </div>
 </section>
 
@@ -345,7 +360,8 @@
 </div>
 <div class="legal"><span>&copy; <span data-year>2026</span> Bilbo's Marine</span><span><a href="/terms">Membership terms</a> &nbsp;·&nbsp; <a href="/cancel">Cancel membership</a> &nbsp;·&nbsp; <a href="/privacy">Privacy and text messaging</a></span></div>
 </div></footer>
-<a class="m-cta" href="/vessel-care#join" id="mcta">See my price · first month free</a><script src="/js/site.js"></script><script src="/js/fx.js" defer></script>
+<a class="m-cta" href="/vessel-care#join" id="mcta">Claim my free month</a><script src="/js/site.js"></script><script src="/js/fx.js" defer></script>
+<script src="/js/offer.js"></script>
 <script src="/js/enroll.js"></script>
 <script src="/js/onetime.js"></script>
 </body></html>

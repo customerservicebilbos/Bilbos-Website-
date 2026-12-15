@@ -145,7 +145,7 @@ FOOTER = '''<footer class="ftr"><div class="wrap">
 </div>
 <div class="legal"><span>&copy; <span data-year>2026</span> Bilbo's Marine</span><span><a href="/terms">Membership terms</a> &nbsp;·&nbsp; <a href="/cancel">Cancel membership</a> &nbsp;·&nbsp; <a href="/privacy">Privacy and text messaging</a></span></div>
 </div></footer>
-<a class="m-cta" href="/vessel-care#join" id="mcta">See my price · first month free</a>'''
+<a class="m-cta" href="/vessel-care#join" id="mcta">Claim my free month</a>'''
 
 def build():
     for name, (title, desc, active) in PAGES.items():

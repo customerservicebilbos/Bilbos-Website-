@@ -1074,3 +1074,9 @@ footer p, footer li, footer span, footer a, .ft p, .ft li, .ft span, .ft a { col
 /* scroll reveal */
 .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .rv.in { opacity: 1; transform: none; }
+/* Vessel Care page top, with the offer */
+.hero.has-offer.vc-top h1 { font-size: clamp(40px, 5vw, 68px) !important; }
+.vc-top .checks { list-style: none; padding: 0; margin: 22px 0 6px; }
+.vc-top .checks li { position: relative; padding-left: 32px; margin: 0 0 10px; color: rgba(234, 246, 252, .85) !important; font-size: 17px; }
+.vc-top .checks li::before { content: '✓'; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--sky); background: rgba(131, 201, 237, .16); }
+.vc-top .hi { color: var(--head); }
