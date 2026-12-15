@@ -869,3 +869,9 @@ h1, h2, .offer-h, .pc h3 { letter-spacing: -.035em !important; }
 .pc.rec .pc-win span { color: var(--sky) !important; } .pc.rec .pc-win b { color: #fff !important; } .pc.rec .pc-win small { color: rgba(234, 246, 252, .7) !important; }
 .bill-sel .bs span { border-radius: 14px !important; }
 .sum .win { background: var(--deep) !important; } .sum .win span { color: #fff !important; } .sum .win span:last-child { color: var(--sky) !important; font-size: 26px !important; }
+/* large white logo, behind the glass offer panel */
+.hero.has-offer .offer-stage { position: relative; }
+.hero.has-offer .offer { position: relative; z-index: 1; }
+.hero-mark { position: absolute; z-index: 0; top: -110px; right: -120px; width: clamp(300px, 30vw, 440px); height: auto; opacity: .95; pointer-events: none;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .35)); }
+@media (max-width: 900px) { .hero-mark { display: none; } }
