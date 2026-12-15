@@ -19,11 +19,28 @@
         <div class="oc-out" aria-live="polite"><span>Your free month on Gold</span><b id="offerVal">$530.83</b><small id="offerAll">On Silver $280 · on Platinum $840</small></div>
       </div>
       <a class="btn btn-sky btn-lg" id="offerGo" href="/vessel-care?plan=gold&amp;ft=35#join">Claim my free month</a>
-      <p class="offer-fine">No contract. Cancel anytime.</p>
+      <p class="offer-fine">No contract. Cancel anytime. <a href="#how-offer">How it works</a></p>
       <p class="offer-spots"><b>January: 20 spots for new boats.</b> We add a limited number of boats each month so every member keeps their schedule.</p>
     </aside>
-    <canvas class="wash-grime" aria-hidden="true"></canvas><canvas class="wash-fx" aria-hidden="true"></canvas>
     </div>
+  </div>
+</section>
+
+<section class="band how-offer" id="how-offer">
+  <div class="wrap">
+    <span class="kicker">The new member offer</span>
+    <h2>How it works. <span>No catch.</span></h2>
+    <ol class="ho-steps">
+      <li><b class="ho-n">1</b><h3>You join and pay for one month.</h3><p>That's your plan's normal monthly price. <span class="ho-ex">On a 35 ft boat on Gold: <b data-ho="pay">$530.83</b>.</span></p></li>
+      <li><b class="ho-n">2</b><h3>Your first month is free.</h3><p>We start washing your boat right away. You don't pay anything for this month.</p></li>
+      <li><b class="ho-n">3</b><h3>Your payment covers month two.</h3><p>So you get two months of boat care for the price of one. <span class="ho-ex">You save <b data-ho="save">$530.83</b>.</span></p></li>
+      <li><b class="ho-n">4</b><h3>Then it's month to month.</h3><p>You're billed on the 1st of each month. Stop anytime. No contract.</p></li>
+    </ol>
+    <div class="ho-more">
+      <p><b>Rather pay once?</b> Pay for the year and get 13 months of care for the price of about 10 or 11.</p>
+      <p><b>Change your mind in the first month?</b> You can cancel. If you want money back, we refund your payment minus the washes you've already had.</p>
+    </div>
+    <div class="cta-row"><a class="btn btn-navy btn-lg" href="#plans">See my price</a></div>
   </div>
 </section>
 
@@ -124,14 +141,27 @@
   </div>
 </section>
 <!--scripts-->
-<script src="/js/wash.js" defer></script>
 <script>
 {
   const inp = document.getElementById('offerFt'), val = document.getElementById('offerVal'), all = document.getElementById('offerAll'), go = document.getElementById('offerGo');
   const T = (id) => BM.TIERS.find((t) => t.id === id);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let shown = 0, raf = 0, first = true;
+  const roll = (to) => {   // the free month rolls up to its amount: from $0 on the first visit, then from the last amount
+    cancelAnimationFrame(raf);
+    let seen = false; try { seen = !!sessionStorage.getItem('bm-boot'); } catch (e) {}
+    if (calm || (first && seen)) { shown = to; val.textContent = BM.money(to); first = false; return; }
+    const from = first ? 0 : shown, dur = first ? 1100 : 420, t0 = performance.now(), delay = first ? 450 : 0; first = false;
+    try { sessionStorage.setItem('bm-boot', '1'); } catch (e) {}
+    const step = (now) => { const k = Math.min(1, Math.max(0, (now - t0 - delay) / dur)), e = 1 - Math.pow(1 - k, 3); shown = from + (to - from) * e;
+      val.textContent = k < 1 ? '$' + shown.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : BM.money(to); if (k < 1) raf = requestAnimationFrame(step); else shown = to; };
+    raf = requestAnimationFrame(step); };
+  try { if (!calm && !sessionStorage.getItem('bm-boot')) document.getElementById('offer').classList.add('boot'); } catch (e) {}
   const draw = () => { const n = Math.max(10, Math.min(120, Math.round(parseFloat(inp.value) || 0)));
     if (!(parseFloat(inp.value) >= 10)) { val.textContent = '—'; all.textContent = 'Enter a length from 10 to 120 feet.'; return; }
-    val.textContent = BM.money(BM.price(T('gold'), n).monthly);
+    const target = BM.price(T('gold'), n).monthly; roll(target);
+    document.querySelectorAll('[data-ho=pay],[data-ho=save]').forEach((x) => { x.textContent = BM.money(target); });
+    document.querySelectorAll('.ho-ex').forEach((x) => { x.firstChild.textContent = x.firstChild.textContent.replace(/\d+ ft/, n + ' ft'); });
     all.textContent = 'On Silver ' + BM.money(BM.price(T('silver'), n).monthly) + ' · on Platinum ' + BM.money(BM.price(T('platinum'), n).monthly);
     go.href = '/vessel-care?plan=gold&ft=' + n + '#join';
     const ft = document.getElementById('ft'); if (ft && ft.value !== String(n)) { ft.value = n; ft.dispatchEvent(new Event('input')); } };

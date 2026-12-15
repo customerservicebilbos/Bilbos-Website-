@@ -891,3 +891,24 @@ h1, h2, .offer-h, .pc h3 { letter-spacing: -.035em !important; }
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   filter: blur(12px); opacity: .85; animation: edge-run 5s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .hero.has-offer .offer::after { animation: none; } }
+/* first open: the offer card switches on (one fast lap of the edge light), then settles into its slow loop */
+.hero.has-offer .offer.boot::before, .hero.has-offer .offer.boot::after { animation: edge-run .9s cubic-bezier(.55, 0, .25, 1) 1, edge-run 5s linear .9s infinite; }
+.hero.has-offer .offer.boot { animation: boot-in .6s ease-out both, backlight 4.5s ease-in-out .6s infinite; }
+@keyframes boot-in { from { opacity: .35; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.oc-out b { font-variant-numeric: tabular-nums; }
+.offer-fine a { color: var(--sky) !important; font-weight: 700; margin-left: 4px; }
+
+/* how the offer works */
+.how-offer { background: #fff; }
+.how-offer h2 span { color: var(--sky-deep); }
+.ho-steps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: none; }
+.ho-steps li { border: 1px solid #D7E6F1; border-radius: 22px; padding: 22px 20px; background: linear-gradient(180deg, #F6FBFE, #fff); }
+.ho-n { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--deep); color: var(--sky); font-size: 18px; margin-bottom: 14px; }
+.ho-steps h3 { font-size: 20px; line-height: 1.2; margin: 0 0 8px; color: var(--navy); }
+.ho-steps p { margin: 0; font-size: 15.5px; }
+.ho-ex { display: block; margin-top: 8px; font-weight: 700; color: var(--navy); }
+.ho-ex b { color: var(--sky-deep); }
+.ho-more { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ho-more p { margin: 0; padding: 16px 18px; border-radius: 16px; background: var(--ice); font-size: 15.5px; }
+@media (max-width: 900px) { .ho-steps { grid-template-columns: 1fr 1fr; } .ho-more { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .ho-steps { grid-template-columns: 1fr; } }
