@@ -912,3 +912,6 @@ h1, h2, .offer-h, .pc h3 { letter-spacing: -.035em !important; }
 .ho-more p { margin: 0; padding: 16px 18px; border-radius: 16px; background: var(--ice); font-size: 15.5px; }
 @media (max-width: 900px) { .ho-steps { grid-template-columns: 1fr 1fr; } .ho-more { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .ho-steps { grid-template-columns: 1fr; } }
+.offer-text { display: block; margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; border: 1px dashed rgba(131, 201, 237, .5); text-align: center; color: #fff !important; text-decoration: none; font-size: 15px; }
+.offer-text b { color: var(--sky); letter-spacing: .04em; }
+.offer-text:hover { border-style: solid; border-color: var(--sky); }

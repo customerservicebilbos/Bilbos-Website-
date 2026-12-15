@@ -10,6 +10,12 @@
 [functions."recover-submissions"]
   schedule = "*/10 * * * *"
 
+# Short link for content and the "Text FREE MONTH" reply (Dec 2026): lands on the offer, tagged so sign-ups show where they came from
+[[redirects]]
+  from = "/free"
+  to = "/?utm_source=text&utm_campaign=free_month"
+  status = 302
+
 [[redirects]]
   from = "/join"
   to = "/vessel-care#join"
