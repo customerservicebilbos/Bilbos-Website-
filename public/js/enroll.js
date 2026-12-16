@@ -94,7 +94,7 @@
   function choices() {
     const out = []; const d = new Date(); d.setHours(12, 0, 0, 0); let skip = 2; const end = lastDay();
     while (skip > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) skip--; }
-    while (d <= end && out.length < 23) { if (d.getDay() % 6 && !holiday(d) && !unavailable(iso(d))) out.push(new Date(d)); d.setDate(d.getDate() + 1); }
+    while (d <= end && out.length < 23) { if (d.getDay() % 6 && d.getDate() !== 1 && !holiday(d) && !unavailable(iso(d))) out.push(new Date(d)); d.setDate(d.getDate() + 1); }
     return out;
   }
   const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
