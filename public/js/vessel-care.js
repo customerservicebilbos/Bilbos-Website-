@@ -340,7 +340,7 @@ var VesselCare = (function () {
     var closed = [], full = [], byDate = {}; (oneOffs || []).forEach(function (x) { if (x && x.date) byDate[x.date] = 'Closed'; });
     for (var i = 0; i <= 400; i++) { var d = addDays(today, i), y = yearlyClosure(d); if (y || byDate[d]) closed.push({ date: d, note: y || byDate[d] }); }
     for (var k = 1; k <= 45; k++) { var x = addDays(today, k), w = new Date(x + 'T12:00:00Z').getUTCDay(); if (w === 0 || w === 6 || yearlyClosure(x) || byDate[x]) continue; if (washesOn(x) >= cap) full.push(x); }
-    return { v: 1, from: today, through: addDays(today, 400), closed: closed, full: full, cap: cap };
+    return { v: 1, from: today, through: addDays(today, 400), closed: closed, full: full };   // capacity is used above to find full days, never published
   }
   function referralRewardMonth(referrerMonthly) { var r = RULES.referral.month50; return round2(Math.min(r.cap, num(referrerMonthly) * r.pct / 100)); }
   function firstOfNext(d) { var y = +String(d).slice(0, 4), mo = +String(d).slice(5, 7); mo++; if (mo > 12) { mo = 1; y++; } return y + '-' + (mo < 10 ? '0' : '') + mo + '-01'; }
