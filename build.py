@@ -19,6 +19,7 @@ PAGES = {
     'contact': ("Contact | Bilbo's Marine", "Call (561) 810-9890 or send a message. Serving boats from Fort Lauderdale to Jupiter.", 'contact'),
     'thanks': ("Thank you | Bilbo's Marine", "We received your message.", ''),
     'terms': ("Vessel Care Membership Terms | Bilbo's Marine", "Membership terms for Bilbo's Marine Vessel Care.", ''),
+    'terms-2026-12d': ("Vessel Care Membership Terms (VC-TERMS-2026-12D) | Bilbo's Marine", "Earlier Vessel Care membership terms, kept on record for members who accepted them.", ''),
     'terms-2026-12c': ("Vessel Care Membership Terms (VC-TERMS-2026-12C) | Bilbo's Marine", "Earlier Vessel Care membership terms, kept on record for members who accepted them.", ''),
     'terms-2026-12b': ("Vessel Care Membership Terms (VC-TERMS-2026-12B) | Bilbo's Marine", "Earlier Vessel Care membership terms, kept on record for members who accepted them.", ''),
     'manage': ("Manage My Service | Bilbo's Marine", "Vessel Care members: move a wash, update billing, change your plan or cancel.", ''),

@@ -26,7 +26,7 @@
     if (v.boat) form.boat_name.value = v.boat;
     if (v.first) form.first_name.value = v.first;
   }
-  $('#len').addEventListener('input', () => drawPick());
+  $('#len').addEventListener('input', () => { drawPick(); const v = ft(); if (v >= 10 && v <= 120 && $('#len').getAttribute('aria-invalid') === 'true') err(''); });   // a fixed length clears its own error (only when the error shown is the length one)
   document.addEventListener('bm:billing', () => { if (st.step === 1) drawPick(); authText(); });
   const term = () => BM.TERM[BM.getBilling()] || 1;
   const q = () => { const t = tierObj(); return t ? BM.quote(t, ft(), term()) : null; };   // monthly when the plan has no prepaid option
@@ -94,7 +94,8 @@
   function choices() {
     const out = []; const d = new Date(); d.setHours(12, 0, 0, 0); let skip = 2; const end = lastDay();
     while (skip > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) skip--; }
-    while (d <= end && out.length < 23) { if (d.getDay() % 6 && !holiday(d) && !unavailable(iso(d))) out.push(new Date(d)); d.setDate(d.getDate() + 1); }
+    const no1 = (window.BM_RULES.terms.versions[window.BM_RULES.terms.current] || {}).noWashOnDayOfMonth;   // new members: never the 1st (billing day)
+    while (d <= end && out.length < 23) { if (d.getDay() % 6 && !holiday(d) && !unavailable(iso(d)) && d.getDate() !== no1) out.push(new Date(d)); d.setDate(d.getDate() + 1); }
     return out;
   }
   const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
