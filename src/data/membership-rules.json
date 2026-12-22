@@ -1,6 +1,6 @@
 {
   "about": "The one source of truth for Vessel Care membership rules. The Command Center and the website both use this file; change it here only.",
-  "updated": "2026-12-15",
+  "updated": "2026-12-22",
   "tiers": {
     "silver": {
       "name": "Silver",
@@ -124,10 +124,16 @@
       "afterPayments": 2,
       "yearlyAfterMonths": 1,
       "basis": "50% of the referring member's monthly membership payment (a yearly member: their yearly price / 12; anyone else: their monthly price), earned after the friend's second payment (a yearly friend: one month into their paid year)"
+    },
+    "month50a60": {
+      "pct": 50,
+      "cap": 200,
+      "activeDays": 60,
+      "basis": "50% of the referring member's monthly-equivalent payment (monthly price; a prepaid member: their prepaid price / the term's months), up to $200, earned once the friend has 60 active membership days counted from when their service starts (the complimentary month included, paused days not), their required payment made and no billed month unpaid, applied once as a credit to an eligible future invoice"
     }
   },
   "terms": {
-    "current": "VC-TERMS-2026-12E",
+    "current": "VC-TERMS-2026-12F",
     "versions": {
       "VC-TERMS-2026-12B": {
         "offer": null,
@@ -200,6 +206,34 @@
           }
         },
         "noWashOnDayOfMonth": 1
+      },
+      "VC-TERMS-2026-12F": {
+        "offer": "firstMonthFree",
+        "prepaidTerms": [
+          6,
+          12
+        ],
+        "refunds": "none",
+        "referral": "month50a60",
+        "pauseDays": 30,
+        "transferToNewBoat": true,
+        "washSchedule": "per calendar month (tiers.washesPerMonth); paid months get exactly that many",
+        "firstWashWithinMonths": 1,
+        "failedPayments": {
+          "model": "paymentFirst",
+          "retryDays": [
+            3,
+            7
+          ],
+          "suspendOnDay": 8,
+          "cancelAfterUnpaidMonths": 2,
+          "flagUnpaid": {
+            "count": 2,
+            "withinMonths": 6
+          }
+        },
+        "noWashOnDayOfMonth": 1,
+        "offerWaitMonths": 12
       }
     }
   }
