@@ -129,7 +129,7 @@
       "pct": 50,
       "cap": 200,
       "activeDays": 60,
-      "basis": "50% of the referring member's monthly-equivalent payment (monthly price; a prepaid member: their prepaid price / the term's months), up to $200, earned once the friend has stayed active 60 days after their first payment with no unpaid month, applied once as a credit to an eligible future invoice"
+      "basis": "50% of the referring member's monthly-equivalent payment (monthly price; a prepaid member: their prepaid price / the term's months), up to $200, earned once the friend has 60 active membership days counted from when their service starts (the complimentary month included, paused days not), their required payment made and no billed month unpaid, applied once as a credit to an eligible future invoice"
     }
   },
   "terms": {

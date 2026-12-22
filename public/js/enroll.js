@@ -27,14 +27,19 @@
     if (v.first) form.first_name.value = v.first;
   }
   $('#len').addEventListener('input', () => { drawPick(); const v = ft(); if (v >= 10 && v <= 120 && $('#len').getAttribute('aria-invalid') === 'true') err(''); });   // a fixed length clears its own error (only when the error shown is the length one)
-  document.addEventListener('bm:billing', () => { if (st.step === 1) drawPick(); authText(); });
+  document.addEventListener('bm:billing', () => { if (st.step === 1) drawPick(); authText(); termsText(); });
   const term = () => BM.TERM[BM.getBilling()] || 1;
   const q = () => { const t = tierObj(); return t ? BM.quote(t, ft(), term()) : null; };   // monthly when the plan has no prepaid option
   /* prepaid wording by term (terms 12F: six months or a year; pause up to 30 days; a new boat may change the price) */
   const TW = (n) => n === 12 ? 'yearly' : 'six-month', TEND = (n) => n === 12 ? 'year' : 'term';
   const MOVE = 'If you sell or replace your boat, you can ask to move it to your new boat (the price may be adjusted for the new boat), and you can pause once for up to 30 days.';
   function authText() { const el = $('#authText'); if (!el) return; const x = q();
-    el.textContent = x && x.term > 1 ? 'I authorize Bilbo\'s Marine to charge my payment method on file with Boatyard ' + BM.money(x.total) + ', once, for my ' + TW(x.term) + ' membership: ' + x.months + ' months of care, the first month free (' + x.washes + ' paid washes plus my free first month). This payment isn\'t refundable. Nothing renews or is charged automatically after that.' : 'I authorize Bilbo\'s Marine to charge my payment method on file with Boatyard one month\'s price to start (it pays for my second month; my first month is free), and then the monthly membership price, in advance on the 1st of each month, until I cancel.'; }
+    el.textContent = x && x.term > 1 ? 'I authorize Bilbo\'s Marine to charge my payment method on file with Boatyard ' + BM.money(x.total) + ', once, for my ' + TW(x.term) + ' membership: ' + x.months + ' months of care, the first month free (' + x.washes + ' paid washes plus my free first month). This payment isn\'t refundable. Nothing renews or is charged automatically after that. If I join at regular price (no free month), I\'ll be asked to accept that price before any charge.' : 'I authorize Bilbo\'s Marine to charge my payment method on file with Boatyard one month\'s price to start (it pays for my second month; my first month is free), and then the monthly membership price, in advance on the 1st of each month, until I cancel. If I join at regular price (no free month), I\'ll be asked to accept that price before any charge.'; }
+  /* the terms box by term; and who joins at regular price (the free month is once per customer; the Command Center checks and holds it) */
+  function termsText() { const el = $('#termsText'); if (!el) return; const x = q();
+    el.textContent = x && x.term > 1 ? 'Paid once for ' + x.months + ' months of care (' + (x.term === 12 ? 'a year' : 'six months') + ' after my free month); not refundable; one pause of up to 30 days; nothing renews or charges automatically.' : 'Monthly: no commitment; cancel anytime before your next billing date on the 1st.'; }
+  const REG = (x, p) => '<br><b>Been a member before?</b> The free first month is once per customer, available again 12 months after a cancellation takes effect. If that\'s you, you join at regular price with no free month: ' +
+    (x && x.term > 1 ? 'your ' + TW(x.term) + ' payment covers ' + x.term + ' months of care, starting with your first month' : 'your first payment, ' + BM.money(p.monthly) + ', pays for your first month, then you\'re billed on the 1st') + '. We\'ll confirm your price and ask you to accept it before anything is charged or your service starts.';
   if (location.hash === '#join') requestAnimationFrame(() => { const j = document.getElementById('join'); if (j) scrollTo({ top: j.getBoundingClientRect().top + scrollY - 72, behavior: 'instant' }); });
 
   /* steps */
@@ -152,10 +157,10 @@
         : row('Your first two months', BM.money(2 * p.monthly)) + row('Your first month, free', '−' + BM.money(p.monthly), 'off') +
           row('Your first payment', BM.money(p.monthly) + ' (for your second month)', 'tot') + row('You save', BM.money(p.monthly), 'win') + row('Then', BM.money(p.monthly) + ' a month, billed on the 1st')) +
       plannedRows(t, row);
-    authText();
-    if (q().term > 1) { const x = q(); $('#firstCharge').innerHTML = '<b>What happens next.</b> Nothing is charged today. We confirm your first wash date and send you a secure request from Boatyard, our payment provider. Your ' + TW(x.term) + ' payment of <b>' + BM.money(x.total) + '</b> covers ' + x.months + ' months of care: your free first month, then ' + x.washes + ' paid washes. Your first wash is confirmed once it\'s paid. We\'ll remind you 30 days before your ' + TEND(x.term) + ' ends; nothing renews or charges automatically. Your payment isn\'t refundable. ' + MOVE; return; }
+    authText(); termsText();
+    if (q().term > 1) { const x = q(); $('#firstCharge').innerHTML = '<b>What happens next.</b> Nothing is charged today. We confirm your first wash date and send you a secure request from Boatyard, our payment provider. Your ' + TW(x.term) + ' payment of <b>' + BM.money(x.total) + '</b> covers ' + x.months + ' months of care: your free first month, then ' + x.washes + ' paid washes. Your first wash is confirmed once it\'s paid. We\'ll remind you 30 days before your ' + TEND(x.term) + ' ends; nothing renews or charges automatically. Your payment isn\'t refundable. ' + MOVE + REG(x); return; }
     $('#firstCharge').innerHTML = '<b>What happens next.</b> Nothing is charged today. We confirm your first wash date and send you a secure request from Boatyard, our payment provider. Your first payment is <b>' + BM.money(p.monthly) + '</b>: it includes your first ' + t.freeWashes + ' complimentary wash' + (t.freeWashes === 1 ? '' : 'es') + ' and your next ' + t.freeWashes + ' paid wash' + (t.freeWashes === 1 ? '' : 'es') + ', with no break in between (the dates are listed above). Your first wash is confirmed once it\'s paid. ' +
-      'After that, ' + BM.money(p.monthly) + ' is billed in advance on the 1st of each month until you cancel. Payments aren\'t refunded: cancel anytime before your next billing date and you keep the month you\'ve paid for.';
+      'After that, ' + BM.money(p.monthly) + ' is billed in advance on the 1st of each month until you cancel. Payments aren\'t refunded: cancel anytime before your next billing date and you keep the month you\'ve paid for.' + REG(null, p);
   }
 
   function validate(n) {
