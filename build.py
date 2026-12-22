@@ -19,6 +19,7 @@ PAGES = {
     'contact': ("Contact | Bilbo's Marine", "Call (561) 810-9890 or send a message. Serving boats from Fort Lauderdale to Jupiter.", 'contact'),
     'thanks': ("Thank you | Bilbo's Marine", "We received your message.", ''),
     'terms': ("Vessel Care Membership Terms | Bilbo's Marine", "Membership terms for Bilbo's Marine Vessel Care.", ''),
+    'terms-2026-12e': ("Vessel Care Membership Terms (VC-TERMS-2026-12E) | Bilbo's Marine", "Earlier Vessel Care membership terms, kept on record for members who accepted them.", ''),
     'terms-2026-12d': ("Vessel Care Membership Terms (VC-TERMS-2026-12D) | Bilbo's Marine", "Earlier Vessel Care membership terms, kept on record for members who accepted them.", ''),
     'terms-2026-12c': ("Vessel Care Membership Terms (VC-TERMS-2026-12C) | Bilbo's Marine", "Earlier Vessel Care membership terms, kept on record for members who accepted them.", ''),
     'terms-2026-12b': ("Vessel Care Membership Terms (VC-TERMS-2026-12B) | Bilbo's Marine", "Earlier Vessel Care membership terms, kept on record for members who accepted them.", ''),
@@ -81,13 +82,13 @@ def length_ctl(m):
 
 PAYOFF = """<section class="band payoff" id="payoff"><div class="wrap">
 <span class="kicker">Member benefits</span><h2>Membership pays off.</h2>
-<p class="lead">Every new member's first month is free. After that, members pay less per wash than a one-time wash and save on detailing. Pay for the year and you save more: Gold yearly is our best value.</p>
+<p class="lead">Every new member's first month is free. After that, members pay less per wash than a one-time wash and save on detailing. Pay for six months or the year and you save more: Gold yearly is our best value.</p>
 <div class="po-grid">
 <div class="po"><b class="po-big">1 month free</b><h3>Your first month</h3><p>Two months of boat care, pay for one. Your first payment covers your second month.</p><p class="po-who">Every new member, every plan</p></div>
-<div class="po"><b class="po-big">50% off</b><h3>Referral rewards</h3><p>Refer a friend and get 50% off your next month, up to $200, after their second payment. They get their first month free and skip the waitlist.</p><p class="po-who">All members</p></div>
+<div class="po"><b class="po-big">50% off</b><h3>Referral rewards</h3><p>Refer a friend and get a credit of half a month, up to $200, once they've been a paying member for 60 days. They get their first month free and skip the waitlist.</p><p class="po-who">All members</p></div>
 <div class="po"><b class="po-big">Up to 40%</b><h3>Preferred wash pricing</h3><p>$8, $7 or $6 per foot per wash, against $10 for a one-time Classic wash.</p><p class="po-who">Every plan, any billing</p></div>
-<div class="po"><b class="po-big">13 months</b><h3>Pay for the year</h3><p>One payment, 13 months of care, and your rate is locked for the year. Gold saves 15%, Silver 10%.</p><p class="po-who">Silver and Gold</p></div>
-<div class="po po-gold"><b class="po-big">Up to 10%</b><h3>Off eligible detailing</h3><p>Clean &amp; Protect, Correct &amp; Protect or Restore &amp; Protect: 5% for every member (monthly members after 60 days), 7.5% with Silver yearly, 10% with Gold yearly.</p><p class="po-who">All members</p></div>
+<div class="po"><b class="po-big">Up to 13 months</b><h3>Pay up front</h3><p>One payment for six months (7 months of care) or the year (13 months of care). Six months: Gold saves 8%, Silver 5%. A year: Gold 15%, Silver 10%.</p><p class="po-who">Silver and Gold</p></div>
+<div class="po po-gold"><b class="po-big">Up to 10%</b><h3>Off eligible detailing</h3><p>Clean &amp; Protect, Correct &amp; Protect or Restore &amp; Protect: 5% for every member (monthly members after 60 days, prepaid right away), 7.5% with Silver yearly, 10% with Gold yearly.</p><p class="po-who">All members</p></div>
 <div class="po po-gold"><b class="po-big">Up to 7.5%</b><h3>Off ceramic coating</h3><p>Lock in the finish: 7.5% off with Gold, 5% with Silver.</p><p class="po-who">Yearly members</p></div>
 </div>
 <p class="fine">Detailing and ceramic coating savings apply to eligible services for active members in good standing; prepaid members save right away, monthly members after 60 days of paid membership. Ceramic coating savings are for yearly members. Referral rewards apply after your friend's second payment, up to $200 each. They don't apply to subcontractor services, hauling, parts or specialty work, and can't be combined with other promotions. See the <a href="/terms">membership terms</a>.</p>
@@ -192,7 +193,10 @@ def check_pages(R):
             if int(m.group(1)) != cap: bad.append(name + ': referral cap $' + m.group(1))
         if 'VC-TERMS-' in t and R['terms']['current'] not in t and name == 'terms': bad.append('terms page does not show ' + R['terms']['current'])
         if name.startswith('terms-'): continue   # earlier terms are kept exactly as accepted
-        for w in ('6 months', '6-month', 'prorated refund'): 
+        if 6 not in R['terms']['versions'][R['terms']['current']].get('prepaidTerms', []):   # six months is offered again from 12F
+            for w in ('6 months', '6-month'):
+                if w in t: bad.append(name + ': still mentions "' + w + '"')
+        for w in ('prorated refund',): 
             if w in t: bad.append(name + ': still mentions "' + w + '"')
     if bad: sys.exit('build stopped: pages disagree with the membership rules: ' + '; '.join(bad))
 

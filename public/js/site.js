@@ -18,11 +18,11 @@ window.BM = (function () {
      12-month prepaid members also get % off eligible detailing and ceramic coating. Same numbers as the Command Center (shared/vessel-care.js). */
   const PREPAY = {}; TIERS.forEach((t) => { PREPAY[t.id] = {}; if (R.prepaidOffered[t.id]) CUR.prepaidTerms.forEach((n) => { PREPAY[t.id][n] = R.prepaidPct[t.id][String(n)]; }); });   // only the terms offered now
   const ANNUAL = { silver: R.annualBenefits.silver, gold: R.annualBenefits.gold };
-  const TERM = { monthly: 1, prepaid_12: 12 };   // launch offer (Dec 14 2026 preview): monthly or yearly only
+  const TERM = { monthly: 1, prepaid_6: 6, prepaid_12: 12 };   // terms 12F (Bryce, Dec 21 2026): monthly, six months or a year
   const offered = (t, term) => term === 1 || PREPAY[t.id][term] != null;
   function quote(t, ft, term) {   // what this plan costs on this billing option
     const per = r2(t.perFt * ft), monthly = r2(per * t.washesYear / 12);
-    /* Launch offer: every new member's first month is free; they pay for their second month to start. Yearly = 12 paid months + the free month. */
+    /* Launch offer: every new member's first month is free; they pay for their second month to start. Prepaid = 6 or 12 paid months + the free month. */
     if (term === 1 || !offered(t, term)) return { term: 1, per, monthly, washes: null, total: null, save: 0, pct: 0, eff: per, free: monthly, first: monthly, totalSave: monthly };
     const pct = PREPAY[t.id][term], washes = Math.round(t.washesYear * term / 12), full = r2(per * washes), total = r2(full * (1 - pct / 100));
     return { term, pct, per, monthly, washes, full, total, save: r2(full - total), eff: r2(total / washes), eq: r2(total / term), free: monthly, months: term + 1, regular: r2(full + monthly), totalSave: r2(full - total + monthly), eqAll: r2(total / (term + 1)) };
@@ -34,7 +34,7 @@ window.BM = (function () {
   /* the one billing selector */
   function billingSelector() {
     return '<fieldset class="bill-sel"><legend>How would you like to pay?</legend><div class="bs-opts">' +
-      [['monthly', 'Monthly', 'First month free · cancel anytime'], ['prepaid_12', 'Yearly', '13 months of care · one payment']]
+      [['monthly', 'Monthly', 'First month free · cancel anytime'], ['prepaid_6', 'Six months', '7 months of care · one payment'], ['prepaid_12', 'Yearly', '13 months of care · one payment']].filter(([v]) => v === 'monthly' || CUR.prepaidTerms.indexOf(TERM[v]) >= 0)
         .map(([v, a, b]) => '<label class="bs' + (v === 'prepaid_12' ? ' best' : '') + '"><input type="radio" name="billing" value="' + v + '"' + (v === billing ? ' checked' : '') + '><span><b>' + a + '</b><small>' + b + '</small></span></label>').join('') + '</div></fieldset>';
   }
   document.addEventListener('change', (e) => { if (e.target.name === 'billing') setBilling(e.target.value); });
@@ -45,6 +45,7 @@ window.BM = (function () {
     else out.push(term === 1 ? '5% off eligible detailing after 60 days' : '5% off eligible detailing');   // monthly: after 60 paid days; prepaid: right away
     return out;
   }
+  const forTerm = (n) => n === 12 ? 'for the year' : 'for ' + n + ' months';
   const price = (t, ft) => { const per = r2(t.perFt * ft); return { per, monthly: r2(per * t.washesYear / 12) }; };
   /* one plan card, used on the home page and as stage 1 of enrollment. `ft` 0 = no length yet. */
   function card(t, ft, o = {}) {
@@ -54,12 +55,12 @@ window.BM = (function () {
     const head = '<span class="pc-line">' + t.line + '</span><h3>' + t.name + '</h3>' + fq;
     let amt;
     if (!ft) amt = '<p class="pc-price"><b>$' + t.perFt + '</b><span>per foot, per wash</span></p><div class="pc-win pc-win-s"><span>New members</span><b>First month free</b></div><p class="pc-sub">Enter your boat length to see your price and your savings.</p>';
-    else if (q.term > 1) amt = '<p class="pc-price"><b>' + money(q.total) + '</b><span> for the year</span></p>' +
-      '<p class="pc-pay">13 months of care · ' + money(q.eqAll) + ' a month</p>' +
-      '<div class="pc-win"><span>' + (t.id === 'gold' ? 'Best value · ' : '') + 'You save</span><b>' + money(q.totalSave) + '</b><small>First month free ' + money(q.free) + ' + paying for the year ' + money(q.save) + '</small></div>';
+    else if (q.term > 1) amt = '<p class="pc-price"><b>' + money(q.total) + '</b><span> ' + forTerm(q.term) + '</span></p>' +
+      '<p class="pc-pay">' + q.months + ' months of care · ' + money(q.eqAll) + ' a month</p>' +
+      '<div class="pc-win"><span>' + (t.id === 'gold' && q.term === 12 ? 'Best value · ' : '') + 'You save</span><b>' + money(q.totalSave) + '</b><small>First month free ' + money(q.free) + ' + paying ' + forTerm(q.term) + ' ' + money(q.save) + '</small></div>';
     else amt = '<p class="pc-price"><b>' + money(p.monthly) + '</b><span>/month</span></p><div class="pc-win"><span>First month free · you save</span><b>' + money(p.monthly) + '</b></div><p class="pc-sub">' + money(p.per) + ' a wash · one-time wash ' + money(ONE_TIME.classic * ft) + '</p>' +
-      (term > 1 && !ok ? '<p class="pc-note">Billed monthly. Yearly isn\'t offered on Platinum.</p>' : '') +
-      (term === 1 && PREPAY[t.id][12] ? (() => { const a = quote(t, ft, 12); return '<p class="pc-note">Pay for the year and save <b>' + money(a.save) + '</b> more</p>'; })() : '');
+      (term > 1 && !ok ? '<p class="pc-note">Billed monthly. Prepaid isn\'t offered on Platinum.</p>' : '') +
+      (term === 1 && PREPAY[t.id][12] ? (() => { const a = quote(t, ft, 12), b = PREPAY[t.id][6] != null ? quote(t, ft, 6) : null; return '<p class="pc-note">' + (b ? 'Pay for six months and save <b>' + money(b.save) + '</b>, or for the year and save <b>' + money(a.save) + '</b>' : 'Pay for the year and save <b>' + money(a.save) + '</b> more') + '</p>'; })() : '');
     const pk = ok ? perks(t, term) : []; amt += pk.length ? '<ul class="pc-perks">' + pk.map((x) => '<li>' + x + '</li>').join('') + '</ul>' : '';
     const act = o.button ? '<span class="pc-cta">' + (sel ? 'Selected' : 'Choose ' + t.name) + '</span>' : '<a class="btn ' + (t.pop ? 'btn-navy' : 'btn-line') + '" href="' + o.href(t) + '">Choose ' + t.name + '</a>';
     const inner = head + amt + '<p class="pc-fit">' + t.fit + '</p>' + act;
@@ -146,5 +147,5 @@ window.BM = (function () {
       el.classList.add('rv'); el.style.transitionDelay = Math.min(sib, 5) * 70 + 'ms'; io.observe(el); });
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   } } catch (e) {}
-  return { TIERS, ONE_TIME, PREPAY, ANNUAL, TERM, quote, offered, perks, getBilling, setBilling, billingSelector, save, money, price, card, place, lengths, firstCharge, esc, source, submit };
+  return { TIERS, ONE_TIME, PREPAY, ANNUAL, TERM, forTerm, quote, offered, perks, getBilling, setBilling, billingSelector, save, money, price, card, place, lengths, firstCharge, esc, source, submit };
 })();
